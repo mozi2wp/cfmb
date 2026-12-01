@@ -105,13 +105,13 @@ class Connections_Controller {
 		$side       = (string) $request['side'];
 
 		if ( ! $connection || ! is_user_logged_in() ) {
-			return new WP_Error( 'cfmb_connection_missing', __( 'That connection no longer exists. Reload the page.', 'custom-fields-meta-box' ), array( 'status' => 404 ) );
+			return new WP_Error( 'cfmb_connection_missing', __( 'That connection no longer exists. Reload the page.', 'cfmb-kit' ), array( 'status' => 404 ) );
 		}
 
 		$ref = $connection->ref( $side, (int) $request['object'] );
 
 		if ( ! $connection->accepts( $side, $ref ) ) {
-			return new WP_Error( 'cfmb_connection_object', __( 'This item can\'t use that connection.', 'custom-fields-meta-box' ), array( 'status' => 400 ) );
+			return new WP_Error( 'cfmb_connection_object', __( 'This item can\'t use that connection.', 'cfmb-kit' ), array( 'status' => 400 ) );
 		}
 
 		switch ( $ref->kind() ) {
@@ -184,7 +184,15 @@ class Connections_Controller {
 	 * @return array{ids: int[], more: bool}
 	 */
 	private function posts( array $types, string $search, int $page ): array {
-		$types = $types ? $types : array_values( array_diff( get_post_types( array( 'show_ui' => true ) ), array( 'wp_block', 'wp_navigation', 'wp_template', 'wp_template_part' ) ) );
+		$types = Object_Access::viewable_post_types( $types ? $types : array_values( array_diff( get_post_types( array( 'show_ui' => true ) ), array( 'wp_block', 'wp_navigation', 'wp_template', 'wp_template_part' ) ) ) );
+
+		if ( ! $types ) {
+			return array(
+				'ids'  => array(),
+				'more' => false,
+			);
+		}
+
 		$query = new WP_Query(
 			array(
 				'post_type'              => $types,

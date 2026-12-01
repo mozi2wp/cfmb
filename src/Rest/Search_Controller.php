@@ -153,19 +153,30 @@ class Search_Controller {
 	}
 
 	/**
-	 * Signed-in users, or a front-end form an add-on vouches for.
+	 * Signed-in users who can read the site, or a front-end form an add-on
+	 * vouches for, and only for a field of an active group. What each kind
+	 * of result needs on top of that is checked per item in the callback:
+	 * Object_Access::can_view_post() for posts (edit rights for post types
+	 * that are not publicly viewable), assign_terms for terms and term
+	 * filters, and list_users or edit access to the object for users.
 	 *
 	 * @param WP_REST_Request $request Request.
-	 * @return bool
+	 * @return bool|WP_Error
 	 */
-	public function can_search( WP_REST_Request $request ): bool {
-		if ( is_user_logged_in() ) {
+	public function can_search( WP_REST_Request $request ) {
+		list( $group, $field ) = $this->field_for( $request );
+
+		if ( ! $group || ! $field ) {
+			return is_user_logged_in()
+				? new WP_Error( 'cfmb_search_field', __( 'That field no longer exists. Reload the page.', 'cfmb-kit' ), array( 'status' => 404 ) )
+				: false;
+		}
+
+		if ( is_user_logged_in() && current_user_can( 'read' ) ) {
 			return true;
 		}
 
-		list( $group, $field ) = $this->field_for( $request );
-
-		return $group && $field && Form_Access::allows( 'search', $request, $group, $field );
+		return Form_Access::allows( 'search', $request, $group, $field );
 	}
 
 	/**
@@ -192,7 +203,7 @@ class Search_Controller {
 		$type                  = $field ? $this->values->type_of( $field ) : null;
 
 		if ( ! $group || ! $field || ! $type ) {
-			return new WP_Error( 'cfmb_search_field', __( 'That field no longer exists. Reload the page.', 'custom-fields-meta-box' ), array( 'status' => 404 ) );
+			return new WP_Error( 'cfmb_search_field', __( 'That field no longer exists. Reload the page.', 'cfmb-kit' ), array( 'status' => 404 ) );
 		}
 
 		$search = sanitize_text_field( (string) $request['search'] );
@@ -208,18 +219,18 @@ class Search_Controller {
 		}
 
 		if ( $type instanceof Relationship_Field && $request['filters'] ) {
-			return $this->term_filters( $type, $field );
+			return $this->term_filters( $type, $field, $form );
 		}
 
 		if ( $type instanceof Post_Field ) {
-			return $this->posts( $type, $field, $search, $page, sanitize_key( (string) $request['post_type'] ), (string) $request['term'] );
+			return $this->posts( $type, $field, $search, $page, sanitize_key( (string) $request['post_type'] ), (string) $request['term'], $form );
 		}
 
-		return new WP_Error( 'cfmb_search_field', __( 'That field does not search for content.', 'custom-fields-meta-box' ), array( 'status' => 400 ) );
+		return new WP_Error( 'cfmb_search_field', __( 'That field does not search for content.', 'cfmb-kit' ), array( 'status' => 400 ) );
 	}
 
 	/**
-	 * Posts the user can read.
+	 * Posts the user may see (see Object_Access::can_view_post()).
 	 *
 	 * @param Post_Field $type      Field type.
 	 * @param Field      $field     Field definition.
@@ -227,17 +238,27 @@ class Search_Controller {
 	 * @param int        $page      Page number.
 	 * @param string     $post_type Optional narrowing to one allowed type.
 	 * @param string     $term      Optional narrowing to one term, as "taxonomy:id".
+	 * @param bool       $form      Whether a front-end form shows this field (cfmb/rest/form_access).
 	 * @return WP_REST_Response
 	 */
-	private function posts( Post_Field $type, Field $field, string $search, int $page, string $post_type, string $term = '' ): WP_REST_Response {
-		$allowed = $type->post_types( $field );
+	private function posts( Post_Field $type, Field $field, string $search, int $page, string $post_type, string $term = '', bool $form = false ): WP_REST_Response {
+		$allowed = Object_Access::viewable_post_types( $type->post_types( $field ) );
 		$types   = '' !== $post_type && in_array( $post_type, $allowed, true ) ? array( $post_type ) : $allowed;
 		$args    = array();
+
+		if ( ! $types ) {
+			return rest_ensure_response(
+				array(
+					'items' => array(),
+					'more'  => false,
+				)
+			);
+		}
 
 		if ( '' !== $term ) {
 			list( $taxonomy, $term_id ) = explode( ':', $term );
 
-			if ( in_array( $taxonomy, $this->filter_taxonomies( $allowed ), true ) ) {
+			if ( in_array( $taxonomy, $this->filter_taxonomies( $allowed, $form ), true ) ) {
 				$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Only when the editor picks a term filter.
 					array(
 						'taxonomy' => $taxonomy,
@@ -264,7 +285,7 @@ class Search_Controller {
 
 		$items = array();
 		foreach ( $query->posts as $post ) {
-			if ( $post instanceof WP_Post && current_user_can( 'read_post', $post->ID ) ) {
+			if ( $post instanceof WP_Post && Object_Access::can_view_post( $post ) ) {
 				$items[] = Post_Field::summary( $post );
 			}
 		}
@@ -292,7 +313,7 @@ class Search_Controller {
 		$taxonomy = get_taxonomy( $type->taxonomy( $field ) );
 
 		if ( ! $taxonomy || ( ! $form && ! current_user_can( $taxonomy->cap->assign_terms ) ) ) {
-			return new WP_Error( 'cfmb_search_forbidden', __( 'You are not allowed to choose these terms.', 'custom-fields-meta-box' ), array( 'status' => 403 ) );
+			return new WP_Error( 'cfmb_search_forbidden', __( 'You are not allowed to choose these terms.', 'cfmb-kit' ), array( 'status' => 403 ) );
 		}
 
 		$per_page = $all ? 1000 : self::PER_PAGE;
@@ -341,7 +362,7 @@ class Search_Controller {
 		$full = current_user_can( 'list_users' );
 
 		if ( ! $full && ! $editable ) {
-			return new WP_Error( 'cfmb_search_forbidden', __( 'You are not allowed to browse users.', 'custom-fields-meta-box' ), array( 'status' => 403 ) );
+			return new WP_Error( 'cfmb_search_forbidden', __( 'You are not allowed to browse users.', 'cfmb-kit' ), array( 'status' => 403 ) );
 		}
 
 		$args = array(
@@ -403,16 +424,19 @@ class Search_Controller {
 
 	/**
 	 * Terms for the Relationship field's taxonomy filter: every taxonomy with
-	 * an admin screen used by the allowed post types.
+	 * an admin screen used by the allowed post types, and only those the
+	 * current user may assign terms in. Other taxonomies are left out, so
+	 * their terms are never listed.
 	 *
 	 * @param Relationship_Field $type  Field type.
 	 * @param Field              $field Field definition.
+	 * @param bool               $form  Whether a front-end form shows this field (cfmb/rest/form_access).
 	 * @return WP_REST_Response
 	 */
-	private function term_filters( Relationship_Field $type, Field $field ): WP_REST_Response {
+	private function term_filters( Relationship_Field $type, Field $field, bool $form = false ): WP_REST_Response {
 		$filters = array();
 
-		foreach ( $this->filter_taxonomies( $type->post_types( $field ) ) as $name ) {
+		foreach ( $this->filter_taxonomies( Object_Access::viewable_post_types( $type->post_types( $field ) ), $form ) as $name ) {
 			$taxonomy = get_taxonomy( $name );
 			$terms    = get_terms(
 				array(
@@ -438,17 +462,24 @@ class Search_Controller {
 	}
 
 	/**
-	 * Taxonomies posts of the given types can be filtered by.
+	 * Taxonomies posts of the given types can be filtered by: those with an
+	 * admin screen whose terms the current user may assign. A front-end form
+	 * an add-on vouches for may use the public ones as well.
 	 *
 	 * @param string[] $post_types Post types.
+	 * @param bool     $form       Whether a front-end form shows this field (cfmb/rest/form_access).
 	 * @return string[]
 	 */
-	private function filter_taxonomies( array $post_types ): array {
+	private function filter_taxonomies( array $post_types, bool $form = false ): array {
 		$names = array();
 
 		foreach ( $post_types as $post_type ) {
 			foreach ( get_object_taxonomies( $post_type, 'objects' ) as $taxonomy ) {
-				if ( $taxonomy->show_ui && 'post_format' !== $taxonomy->name ) {
+				if ( ! $taxonomy->show_ui || 'post_format' === $taxonomy->name ) {
+					continue;
+				}
+
+				if ( current_user_can( $taxonomy->cap->assign_terms ) || ( $form && $taxonomy->public ) ) {
 					$names[ $taxonomy->name ] = true;
 				}
 			}

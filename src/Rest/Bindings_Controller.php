@@ -99,11 +99,11 @@ class Bindings_Controller {
 	public function can_use( WP_REST_Request $request ) {
 		$post = (int) $request['post'];
 
-		if ( ( current_user_can( 'edit_posts' ) || current_user_can( 'edit_theme_options' ) ) && ( ! $post || current_user_can( 'read_post', $post ) ) ) {
+		if ( ( current_user_can( 'edit_posts' ) || current_user_can( 'edit_theme_options' ) ) && ( ! $post || Object_Access::can_view_post( $post ) ) ) {
 			return true;
 		}
 
-		return new WP_Error( 'rest_forbidden', __( 'You are not allowed to preview field values.', 'custom-fields-meta-box' ), array( 'status' => rest_authorization_required_code() ) );
+		return new WP_Error( 'rest_forbidden', __( 'You are not allowed to preview field values.', 'cfmb-kit' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**

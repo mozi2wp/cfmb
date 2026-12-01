@@ -1,4 +1,4 @@
-=== CFMB - Custom Fields Meta Box ===
+=== CFMB Kit ===
 Contributors: mozi2wp
 Tags: custom fields, meta box, custom post types, repeater, options page
 Requires at least: 6.6
@@ -12,7 +12,7 @@ Free custom fields and meta boxes with repeater, flexible content, gallery, cust
 
 == Description ==
 
-**CFMB - Custom Fields Meta Box** is a free WordPress custom fields plugin. Add meta boxes with your own fields to posts, pages, custom post types, taxonomies, users, comments, menus, widgets and options pages, then show the values in your theme, in Gutenberg blocks and in page builders like Elementor and Bricks.
+**CFMB Kit** is a free WordPress custom fields plugin. Add meta boxes with your own fields to posts, pages, custom post types, taxonomies, users, comments, menus, widgets and options pages, then show the values in your theme, in Gutenberg blocks and in page builders like Elementor and Bricks.
 
 Fields that other plugins sell in a Pro version are free here: the **Repeater field**, **flexible content layouts**, the **Gallery field**, **options pages**, **custom blocks** and **custom post types and taxonomies**. Nothing is locked, limited or time-limited.
 
@@ -83,9 +83,9 @@ The Switch Assistant moves field groups, post types, taxonomies, options pages a
 
 Does your theme call `get_field()` and `have_rows()`? Install the free [CFMB Compatibility Mode](https://wordpress.org/plugins/cfmb-compatibility-mode/) plugin and those calls keep working while you update your templates.
 
-= CFMB Pro =
+= CFMB Kit Pro =
 
-Everything above is free and stays free. [CFMB Pro](https://mozi2wp.com/cfmb-pro) is a separate plugin that adds new features, such as custom table storage, safe field renames, field history, front-end forms, member pages and a query builder. It never unlocks code inside this plugin.
+Everything above is free and stays free. CFMB Kit Pro is a separate plugin that adds new features, such as custom table storage, safe field renames, field history, front-end forms, member pages and a query builder. It never unlocks code inside this plugin.
 
 = Privacy and outside services =
 
@@ -110,7 +110,7 @@ The full JavaScript and SCSS source is in the `assets/src` folder, and the `buil
 
 == Installation ==
 
-1. In your WordPress admin, go to Plugins > Add New, search for "CFMB Custom Fields Meta Box", then install and activate it.
+1. In your WordPress admin, go to Plugins > Add New, search for "CFMB Kit", then install and activate it.
 2. Go to CFMB > Field Groups and click "Add field group".
 3. Add your fields, choose where the meta box shows under Location, and save.
 4. Open a matching edit screen to fill in the fields.
@@ -123,7 +123,7 @@ To show a custom field value in your theme:
 
 = Is CFMB really free? =
 
-Yes. Every feature in this plugin is free, with no locked fields, no limits and no trial period. CFMB Pro is a separate plugin with extra features.
+Yes. Every feature in this plugin is free, with no locked fields, no limits and no trial period. CFMB Kit Pro is a separate plugin with extra features.
 
 = Is CFMB a free alternative to ACF Pro? =
 
@@ -239,9 +239,9 @@ The links stay in the table, but deleted, draft and private items never show on 
 
 = Can I keep field groups in Git? =
 
-Yes, with Schema Sync. Each time you save a field group, post type, taxonomy or options page, CFMB writes it to `wp-content/uploads/cfmb-json/{key}.json`. Commit that file, or copy it into a `cfmb-json` folder in your theme, and deploy it. On the other site, CFMB > Sync shows what changed. Pull a newer file into the database, write a newer database copy to its file, or review a side-by-side diff when both changed. A file changed outside CFMB is never overwritten on save.
+Yes, with Schema Sync. Each time you save a field group, post type, taxonomy or options page, CFMB writes it to `wp-content/uploads/cfmb-kit/json/{key}.json` (in your uploads folder, wherever it is). Commit that file, or copy it into a `cfmb-json` folder in your theme, and deploy it. On the other site, CFMB > Sync shows what changed. Pull a newer file into the database, write a newer database copy to its file, or review a side-by-side diff when both changed. A file changed outside CFMB is never overwritten on save.
 
-The folder gets an `.htaccess` file so Apache doesn't serve it. On nginx, block `/wp-content/uploads/cfmb-json/` in the server settings.
+The `cfmb-kit` folder gets `.htaccess` and `index.php` files so Apache doesn't serve or list it. On nginx, block `/wp-content/uploads/cfmb-kit/` in the server settings. `wp cfmb export` writes its JSON files to a new, randomly named folder in `wp-content/uploads/cfmb-kit/exports/`, or prints them with `--stdout`.
 
 = How do I reuse the same fields in several field groups? =
 
@@ -312,13 +312,14 @@ Administrators, through the `manage_options` capability. Change it with the `cfm
 
 = 1.0.0 =
 * First release on WordPress.org.
-* New name: "CFMB - Custom Fields Meta Box", slug `custom-fields-meta-box`. The `cfmb_` functions, `cfmb/` hooks, options and tables are unchanged.
+* Plugin name: "CFMB Kit", slug `cfmb-kit`. The `cfmb_` functions, `cfmb/` hooks, options and tables are unchanged.
 * Compatibility Mode moved into its own plugin, CFMB Compatibility Mode.
 * Admin screens: icons from the WordPress icon set, a type icon on each field row, colours that follow the admin colour scheme, and settings on cards.
 * Date fields show the saved date in every time zone, instead of the day before for editors east of the site's time zone.
 * Font Awesome Free 6.6 and later work in the Icon field.
 * Database queries name tables and columns through `%i` placeholders.
 * Release builds ship only the production autoloader.
+* Schema Sync files and WP-CLI exports are saved in the plugin's own folder in uploads, `cfmb-kit/`, which is closed to direct web access.
 
 == Upgrade Notice ==
 

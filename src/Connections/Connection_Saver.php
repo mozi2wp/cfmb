@@ -7,6 +7,7 @@
 
 namespace CFMB\Connections;
 
+use CFMB\Rest\Object_Access;
 use CFMB\Storage\Object_Ref;
 use WP_Post;
 
@@ -173,7 +174,7 @@ class Connection_Saver {
 	public static function can_pick( string $kind, int $id ): bool {
 		switch ( $kind ) {
 			case 'post':
-				return current_user_can( 'read_post', $id );
+				return Object_Access::can_view_post( $id );
 
 			case 'term':
 				$term     = get_term( $id );

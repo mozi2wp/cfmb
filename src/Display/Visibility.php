@@ -7,6 +7,7 @@
 
 namespace CFMB\Display;
 
+use CFMB\Rest\Object_Access;
 use CFMB\Schema\Field;
 use CFMB\Storage\Object_Ref;
 use WP_Comment;
@@ -110,7 +111,7 @@ class Visibility {
 			return 0 === $parent || $this->can_read_post( $parent );
 		}
 
-		return is_post_publicly_viewable( $post ) || current_user_can( 'read_post', $post->ID );
+		return Object_Access::can_view_post( $post );
 	}
 
 	/**
