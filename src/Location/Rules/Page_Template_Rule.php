@@ -34,7 +34,7 @@ class Page_Template_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Template', 'custom-fields-meta-box' );
+		return __( 'Template', 'cfmb-kit' );
 	}
 
 	/**
@@ -43,7 +43,7 @@ class Page_Template_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function category(): string {
-		return __( 'Post', 'custom-fields-meta-box' );
+		return __( 'Post', 'cfmb-kit' );
 	}
 
 	/**
@@ -52,7 +52,7 @@ class Page_Template_Rule extends Abstract_Rule {
 	 * @return array<string, string>
 	 */
 	public function choices(): array {
-		$choices = array( 'default' => __( 'Default template', 'custom-fields-meta-box' ) );
+		$choices = array( 'default' => __( 'Default template', 'cfmb-kit' ) );
 		$theme   = wp_get_theme();
 
 		foreach ( array_keys( Post_Type_Rule::editable_post_types() ) as $post_type ) {

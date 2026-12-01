@@ -33,7 +33,7 @@ class User_Form_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'User form', 'custom-fields-meta-box' );
+		return __( 'User form', 'cfmb-kit' );
 	}
 
 	/**
@@ -42,7 +42,7 @@ class User_Form_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function category(): string {
-		return __( 'User', 'custom-fields-meta-box' );
+		return __( 'User', 'cfmb-kit' );
 	}
 
 	/**
@@ -52,9 +52,9 @@ class User_Form_Rule extends Abstract_Rule {
 	 */
 	public function choices(): array {
 		return array(
-			self::ALL => __( 'Add and edit', 'custom-fields-meta-box' ),
-			'add'     => __( 'Add new user', 'custom-fields-meta-box' ),
-			'edit'    => __( 'Profile and edit user', 'custom-fields-meta-box' ),
+			self::ALL => __( 'Add and edit', 'cfmb-kit' ),
+			'add'     => __( 'Add new user', 'cfmb-kit' ),
+			'edit'    => __( 'Profile and edit user', 'cfmb-kit' ),
 		);
 	}
 

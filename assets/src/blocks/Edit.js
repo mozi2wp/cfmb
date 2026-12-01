@@ -132,7 +132,7 @@ function FormHost( {
 			<p>
 				{ __(
 					'The field editor could not load. Reload the page.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 			</p>
 		);
@@ -143,7 +143,7 @@ function FormHost( {
 			<p className="cfmb-block-form__empty">
 				{ __(
 					'This block has no fields yet. Add fields to its field group under CFMB.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 			</p>
 		);
@@ -328,7 +328,7 @@ export default function createEdit( name, definition ) {
 						error?.message ||
 							__(
 								'The block could not be loaded.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							)
 					)
 				)
@@ -384,7 +384,7 @@ export default function createEdit( name, definition ) {
 								error?.message ||
 									__(
 										'The preview could not be loaded.',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									)
 							)
 						);
@@ -448,7 +448,7 @@ export default function createEdit( name, definition ) {
 						error?.message ||
 							__(
 								'The changes could not be applied. Try again.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							)
 					)
 				)
@@ -502,7 +502,7 @@ export default function createEdit( name, definition ) {
 						<p>
 							{ __(
 								'These values were not saved:',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</p>
 						<ul>
@@ -537,7 +537,7 @@ export default function createEdit( name, definition ) {
 			canvas = (
 				<Placeholder
 					icon={ uiIcon( 'warning' ) }
-					label={ __( 'Template missing', 'custom-fields-meta-box' ) }
+					label={ __( 'Template missing', 'cfmb-kit' ) }
 					instructions={ definition.templateError }
 				/>
 			);
@@ -565,11 +565,11 @@ export default function createEdit( name, definition ) {
 					icon={ uiIcon( 'edit' ) }
 					label={ __(
 						'Nothing to show yet',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					instructions={ __(
 						"Fill in the block's fields in the sidebar, or switch to editing the fields here.",
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				/>
 			);
@@ -596,11 +596,11 @@ export default function createEdit( name, definition ) {
 								mode === 'edit'
 									? __(
 											'Show preview',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 									  )
 									: __(
 											'Edit fields in the block',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 									  )
 							}
 							onClick={ switchMode }
@@ -626,7 +626,7 @@ export default function createEdit( name, definition ) {
 								<p>
 									{ __(
 										'The fields are shown in the block. Use the preview button in the toolbar to see the result.',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 								</p>
 							</PanelBody>

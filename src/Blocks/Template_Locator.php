@@ -69,7 +69,7 @@ class Template_Locator {
 				return array(
 					'path'  => '',
 					/* translators: %s: file path */
-					'error' => sprintf( __( 'The template %s is outside the folders CFMB may load templates from (your theme, the plugins folder, or a folder added with the cfmb/blocks/template_paths filter).', 'custom-fields-meta-box' ), $this->display_path( $candidate ) ),
+					'error' => sprintf( __( 'The template %s is outside the folders CFMB may load templates from (your theme, the plugins folder, or a folder added with the cfmb/blocks/template_paths filter).', 'cfmb-kit' ), $this->display_path( $candidate ) ),
 				);
 			}
 
@@ -83,14 +83,14 @@ class Template_Locator {
 			return array(
 				'path'  => '',
 				/* translators: %s: file path */
-				'error' => sprintf( __( 'The template file %s was not found.', 'custom-fields-meta-box' ), $configured ),
+				'error' => sprintf( __( 'The template file %s was not found.', 'cfmb-kit' ), $configured ),
 			);
 		}
 
 		return array(
 			'path'  => '',
 			/* translators: 1: file name, 2: folder name */
-			'error' => sprintf( __( 'Add a template for this block: %1$s in the %2$s folder of your theme.', 'custom-fields-meta-box' ), $slug . '.php', self::FOLDER ),
+			'error' => sprintf( __( 'Add a template for this block: %1$s in the %2$s folder of your theme.', 'cfmb-kit' ), $slug . '.php', self::FOLDER ),
 		);
 	}
 
@@ -137,30 +137,51 @@ class Template_Locator {
 	}
 
 	/**
-	 * Public URL of a file inside wp-content or the WordPress folder.
+	 * Public URL of a file in one of the places templates may live: the
+	 * child or parent theme, the must-use plugins folder, the plugins folder
+	 * or the uploads folder. Each folder is paired with the URL WordPress
+	 * reports for it, so custom content, plugin and must-use plugin URLs
+	 * and multisite setups get the right address.
 	 *
 	 * @param string $file Absolute path.
-	 * @return string Empty when the file is not reachable over the web.
+	 * @return string Empty when the file is not in one of those folders.
 	 */
 	public function url( string $file ): string {
-		$file = wp_normalize_path( $file );
-		$maps = array(
-			wp_normalize_path( get_stylesheet_directory() ) => get_stylesheet_directory_uri(),
-			wp_normalize_path( get_template_directory() ) => get_template_directory_uri(),
-			wp_normalize_path( WP_PLUGIN_DIR )            => plugins_url(),
-			wp_normalize_path( WP_CONTENT_DIR )           => content_url(),
-			wp_normalize_path( ABSPATH )                  => site_url(),
+		$file    = wp_normalize_path( $file );
+		$uploads = wp_upload_dir( null, false );
+		$maps    = array(
+			array( get_stylesheet_directory(), get_stylesheet_directory_uri() ),
+			array( get_template_directory(), get_template_directory_uri() ),
 		);
 
-		foreach ( $maps as $dir => $url ) {
-			$dir = untrailingslashit( $dir );
+		// Must-use plugins first: their folder and URL can be moved apart from the plugins folder.
+		if ( defined( 'WPMU_PLUGIN_DIR' ) && defined( 'WPMU_PLUGIN_URL' ) ) {
+			$maps[] = array( WPMU_PLUGIN_DIR, WPMU_PLUGIN_URL );
+		}
 
-			if ( 0 === strpos( $this->comparable( $file ), $this->comparable( $dir ) . '/' ) ) {
-				return untrailingslashit( $url ) . substr( $file, strlen( $dir ) );
+		$maps[] = array( WP_PLUGIN_DIR, plugins_url() );
+
+		if ( empty( $uploads['error'] ) ) {
+			$maps[] = array( (string) $uploads['basedir'], (string) $uploads['baseurl'] );
+		}
+
+		foreach ( $maps as list( $dir, $url ) ) {
+			$dir = untrailingslashit( wp_normalize_path( (string) $dir ) );
+
+			if ( '' !== $dir && '' !== (string) $url && 0 === strpos( $this->comparable( $file ), $this->comparable( $dir ) . '/' ) ) {
+				return untrailingslashit( (string) $url ) . substr( $file, strlen( $dir ) );
 			}
 		}
 
-		return '';
+		/**
+		 * Filters the URL of a Field Block asset (the .css or .js file next to
+		 * a template) that is not in the theme, a plugins folder or uploads,
+		 * such as one in a folder added with `cfmb/blocks/template_paths`.
+		 *
+		 * @param string $url  Empty: the asset is not loaded.
+		 * @param string $file Absolute, normalized file path.
+		 */
+		return (string) apply_filters( 'cfmb/blocks/asset_url', '', $file ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
 	}
 
 	/**
@@ -251,15 +272,32 @@ class Template_Locator {
 	}
 
 	/**
-	 * Path relative to wp-content for messages, so full server paths are not shown.
+	 * Path for messages, relative to the theme or plugins folder it is in,
+	 * so full server paths are not shown.
 	 *
 	 * @param string $file Path.
 	 * @return string
 	 */
 	private function display_path( string $file ): string {
-		$file    = wp_normalize_path( $file );
-		$content = untrailingslashit( wp_normalize_path( WP_CONTENT_DIR ) );
+		$file  = wp_normalize_path( $file );
+		$bases = array(
+			array( get_stylesheet_directory(), 'themes/' . get_stylesheet() ),
+			array( get_template_directory(), 'themes/' . get_template() ),
+			array( WP_PLUGIN_DIR, 'plugins' ),
+		);
 
-		return 0 === strpos( $file, $content . '/' ) ? 'wp-content' . substr( $file, strlen( $content ) ) : basename( $file );
+		if ( defined( 'WPMU_PLUGIN_DIR' ) ) {
+			$bases[] = array( WPMU_PLUGIN_DIR, 'mu-plugins' );
+		}
+
+		foreach ( $bases as list( $dir, $label ) ) {
+			$dir = untrailingslashit( wp_normalize_path( (string) $dir ) );
+
+			if ( '' !== $dir && 0 === strpos( $this->comparable( $file ), $this->comparable( $dir ) . '/' ) ) {
+				return $label . substr( $file, strlen( $dir ) );
+			}
+		}
+
+		return wp_basename( $file );
 	}
 }

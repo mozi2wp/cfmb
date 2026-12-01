@@ -267,7 +267,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Let add-ons such as CFMB Pro hook in once every plugin file is loaded.
+	 * Let add-ons such as CFMB Kit Pro hook in once every plugin file is loaded.
 	 *
 	 * @return void
 	 */

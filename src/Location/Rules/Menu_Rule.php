@@ -33,7 +33,7 @@ class Menu_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Menu', 'custom-fields-meta-box' );
+		return __( 'Menu', 'cfmb-kit' );
 	}
 
 	/**
@@ -42,7 +42,7 @@ class Menu_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function category(): string {
-		return __( 'Forms', 'custom-fields-meta-box' );
+		return __( 'Forms', 'cfmb-kit' );
 	}
 
 	/**
@@ -51,12 +51,12 @@ class Menu_Rule extends Abstract_Rule {
 	 * @return array<string, string>
 	 */
 	public function choices(): array {
-		$choices = array( self::ALL => __( 'Any menu', 'custom-fields-meta-box' ) );
+		$choices = array( self::ALL => __( 'Any menu', 'cfmb-kit' ) );
 
 		foreach ( get_registered_nav_menus() as $location => $description ) {
 			$choices[ 'location/' . $location ] = sprintf(
 				/* translators: %s: theme menu location, such as "Primary" */
-				__( 'Menu in location: %s', 'custom-fields-meta-box' ),
+				__( 'Menu in location: %s', 'cfmb-kit' ),
 				$description
 			);
 		}

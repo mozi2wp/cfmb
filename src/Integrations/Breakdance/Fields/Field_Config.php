@@ -90,7 +90,7 @@ trait Field_Config {
 	 * @return string
 	 */
 	public function category(): string {
-		return __( 'CFMB', 'custom-fields-meta-box' );
+		return __( 'CFMB', 'cfmb-kit' );
 	}
 
 	/**

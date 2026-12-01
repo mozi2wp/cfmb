@@ -103,8 +103,8 @@ class Menu {
 		$capability = cfmb_admin_capability();
 
 		add_menu_page(
-			__( 'Field Groups', 'custom-fields-meta-box' ),
-			__( 'CFMB', 'custom-fields-meta-box' ),
+			__( 'Field Groups', 'cfmb-kit' ),
+			__( 'CFMB', 'cfmb-kit' ),
 			$capability,
 			self::SLUG,
 			array( $this->builder, 'render' ),
@@ -113,13 +113,13 @@ class Menu {
 		);
 
 		$pages = array(
-			'cfmb'               => __( 'Field Groups', 'custom-fields-meta-box' ),
-			'cfmb-post-types'    => __( 'Post Types', 'custom-fields-meta-box' ),
-			'cfmb-taxonomies'    => __( 'Taxonomies', 'custom-fields-meta-box' ),
-			'cfmb-options-pages' => __( 'Options Pages', 'custom-fields-meta-box' ),
-			'cfmb-connections'   => __( 'Connections', 'custom-fields-meta-box' ),
-			'cfmb-sync'          => __( 'Sync', 'custom-fields-meta-box' ),
-			'cfmb-switch'        => __( 'Switch Assistant', 'custom-fields-meta-box' ),
+			'cfmb'               => __( 'Field Groups', 'cfmb-kit' ),
+			'cfmb-post-types'    => __( 'Post Types', 'cfmb-kit' ),
+			'cfmb-taxonomies'    => __( 'Taxonomies', 'cfmb-kit' ),
+			'cfmb-options-pages' => __( 'Options Pages', 'cfmb-kit' ),
+			'cfmb-connections'   => __( 'Connections', 'cfmb-kit' ),
+			'cfmb-sync'          => __( 'Sync', 'cfmb-kit' ),
+			'cfmb-switch'        => __( 'Switch Assistant', 'cfmb-kit' ),
 		);
 
 		foreach ( $pages as $slug => $title ) {
@@ -132,8 +132,8 @@ class Menu {
 
 		$hook = add_submenu_page(
 			self::SLUG,
-			__( 'CFMB Settings', 'custom-fields-meta-box' ),
-			__( 'Settings', 'custom-fields-meta-box' ),
+			__( 'CFMB Settings', 'cfmb-kit' ),
+			__( 'Settings', 'cfmb-kit' ),
 			$capability,
 			Settings_Screen::SLUG,
 			array( $this->settings, 'render' )
@@ -146,8 +146,8 @@ class Menu {
 		if ( ! Go_Pro_Screen::pro_active() ) {
 			$hook = add_submenu_page(
 				self::SLUG,
-				__( 'CFMB Pro', 'custom-fields-meta-box' ),
-				__( 'Go Pro', 'custom-fields-meta-box' ),
+				__( 'CFMB Kit Pro', 'cfmb-kit' ),
+				__( 'Go Pro', 'cfmb-kit' ),
 				$capability,
 				Go_Pro_Screen::SLUG,
 				array( $this->go_pro, 'render' )

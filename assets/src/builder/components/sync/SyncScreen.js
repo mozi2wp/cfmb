@@ -16,61 +16,61 @@ import { errorSnackbar, snackbar } from '../../notices';
 import DiffModal from './DiffModal';
 
 const KIND_LABELS = {
-	group: __( 'Field group', 'custom-fields-meta-box' ),
-	post_type: __( 'Post type', 'custom-fields-meta-box' ),
-	taxonomy: __( 'Taxonomy', 'custom-fields-meta-box' ),
-	options_page: __( 'Options page', 'custom-fields-meta-box' ),
-	connection: __( 'Connection', 'custom-fields-meta-box' ),
+	group: __( 'Field group', 'cfmb-kit' ),
+	post_type: __( 'Post type', 'cfmb-kit' ),
+	taxonomy: __( 'Taxonomy', 'cfmb-kit' ),
+	options_page: __( 'Options page', 'cfmb-kit' ),
+	connection: __( 'Connection', 'cfmb-kit' ),
 };
 
 const STATUS = {
 	conflict: {
-		label: __( 'Both changed', 'custom-fields-meta-box' ),
+		label: __( 'Both changed', 'cfmb-kit' ),
 		help: __(
 			'The database and the file changed since the last sync. Review to merge them.',
-			'custom-fields-meta-box'
+			'cfmb-kit'
 		),
 		tone: 'error',
 	},
 	file_changed: {
-		label: __( 'File is newer', 'custom-fields-meta-box' ),
+		label: __( 'File is newer', 'cfmb-kit' ),
 		help: __(
 			'The file changed, for example after a deploy. Pull it to update the database.',
-			'custom-fields-meta-box'
+			'cfmb-kit'
 		),
 		tone: 'warning',
 	},
 	file_only: {
-		label: __( 'Only in a file', 'custom-fields-meta-box' ),
+		label: __( 'Only in a file', 'cfmb-kit' ),
 		help: __(
 			'Active from the file. Import it to edit it in the builder.',
-			'custom-fields-meta-box'
+			'cfmb-kit'
 		),
 		tone: 'warning',
 	},
 	db_changed: {
-		label: __( 'Database is newer', 'custom-fields-meta-box' ),
+		label: __( 'Database is newer', 'cfmb-kit' ),
 		help: __(
 			'Saved since the file was written. Push to update the file.',
-			'custom-fields-meta-box'
+			'cfmb-kit'
 		),
 		tone: 'warning',
 	},
 	no_file: {
-		label: __( 'No file yet', 'custom-fields-meta-box' ),
-		help: __( 'Push to write its file.', 'custom-fields-meta-box' ),
+		label: __( 'No file yet', 'cfmb-kit' ),
+		help: __( 'Push to write its file.', 'cfmb-kit' ),
 		tone: 'info',
 	},
 	synced: {
-		label: __( 'In sync', 'custom-fields-meta-box' ),
+		label: __( 'In sync', 'cfmb-kit' ),
 		help: '',
 		tone: 'success',
 	},
 	code: {
-		label: __( 'Registered in code', 'custom-fields-meta-box' ),
+		label: __( 'Registered in code', 'cfmb-kit' ),
 		help: __(
 			'Defined with a cfmb_register_*() call. Import it to edit it in the builder.',
-			'custom-fields-meta-box'
+			'cfmb-kit'
 		),
 		tone: 'info',
 	},
@@ -116,7 +116,7 @@ export default function SyncScreen() {
 					error.message ||
 						__(
 							'The sync state could not be loaded.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						)
 				)
 			);
@@ -150,7 +150,7 @@ export default function SyncScreen() {
 				error.message ||
 					__(
 						'That did not work. Please try again.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 			);
 		} finally {
@@ -182,7 +182,7 @@ export default function SyncScreen() {
 							'%d item updated.',
 							'%d items updated.',
 							result.rows.length,
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						result.rows.length
 					)
@@ -244,7 +244,7 @@ export default function SyncScreen() {
 			case 'conflict':
 				return [
 					{
-						label: __( 'Review', 'custom-fields-meta-box' ),
+						label: __( 'Review', 'cfmb-kit' ),
 						onClick: () => setReviewing( row ),
 						primary: true,
 					},
@@ -252,31 +252,31 @@ export default function SyncScreen() {
 			case 'file_changed':
 				return [
 					{
-						label: __( 'Pull from file', 'custom-fields-meta-box' ),
+						label: __( 'Pull from file', 'cfmb-kit' ),
 						onClick: () => apply( 'pull', item ),
 						primary: true,
 					},
 					{
-						label: __( 'Review', 'custom-fields-meta-box' ),
+						label: __( 'Review', 'cfmb-kit' ),
 						onClick: () => setReviewing( row ),
 					},
 				];
 			case 'db_changed':
 				return [
 					{
-						label: __( 'Write file', 'custom-fields-meta-box' ),
+						label: __( 'Write file', 'cfmb-kit' ),
 						onClick: () => apply( 'push', item ),
 						primary: true,
 					},
 					{
-						label: __( 'Review', 'custom-fields-meta-box' ),
+						label: __( 'Review', 'cfmb-kit' ),
 						onClick: () => setReviewing( row ),
 					},
 				];
 			case 'no_file':
 				return [
 					{
-						label: __( 'Write file', 'custom-fields-meta-box' ),
+						label: __( 'Write file', 'cfmb-kit' ),
 						onClick: () => apply( 'push', item ),
 						primary: true,
 					},
@@ -285,7 +285,7 @@ export default function SyncScreen() {
 			case 'code':
 				return [
 					{
-						label: __( 'Import', 'custom-fields-meta-box' ),
+						label: __( 'Import', 'cfmb-kit' ),
 						onClick: () => apply( 'pull', item ),
 						primary: row.status === 'file_only',
 					},
@@ -302,7 +302,7 @@ export default function SyncScreen() {
 				isDismissible={ false }
 				actions={ [
 					{
-						label: __( 'Try again', 'custom-fields-meta-box' ),
+						label: __( 'Try again', 'cfmb-kit' ),
 						onClick: load,
 					},
 				] }
@@ -316,7 +316,7 @@ export default function SyncScreen() {
 		return (
 			<div className="cfmb-list__loading">
 				<Spinner />{ ' ' }
-				{ __( 'Checking files…', 'custom-fields-meta-box' ) }
+				{ __( 'Checking files…', 'cfmb-kit' ) }
 			</div>
 		);
 	}
@@ -328,7 +328,7 @@ export default function SyncScreen() {
 		<div className="cfmb-list cfmb-sync">
 			<div className="cfmb-list__header">
 				<h1 className="wp-heading-inline">
-					{ __( 'Sync', 'custom-fields-meta-box' ) }
+					{ __( 'Sync', 'cfmb-kit' ) }
 				</h1>
 			</div>
 
@@ -336,18 +336,18 @@ export default function SyncScreen() {
 				<p>
 					{ __(
 						'Field groups, post types, taxonomies and options pages are saved as JSON files too, so they can go into version control and move between sites.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				</p>
 				<p>
-					{ __( 'Saved to:', 'custom-fields-meta-box' ) }{ ' ' }
+					{ __( 'Saved to:', 'cfmb-kit' ) }{ ' ' }
 					<code>{ state.saveDir }</code>
 					{ state.loadDirs.length > 1 && (
 						<>
 							<br />
 							{ __(
 								'Also read from:',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }{ ' ' }
 							{ state.loadDirs
 								.filter( ( dir ) => dir.path !== state.saveDir )
@@ -361,10 +361,10 @@ export default function SyncScreen() {
 					<Notice status="info" isDismissible={ false }>
 						{ __(
 							'Files are not written when you save. Push changes here, or turn on "Write the file each time something is saved" in Settings.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }{ ' ' }
 						<a href={ config.settingsUrl }>
-							{ __( 'Settings', 'custom-fields-meta-box' ) }
+							{ __( 'Settings', 'cfmb-kit' ) }
 						</a>
 					</Notice>
 				) }
@@ -372,7 +372,7 @@ export default function SyncScreen() {
 
 			{ pending.length === 0 && (
 				<Notice status="success" isDismissible={ false }>
-					{ __( 'Everything is in sync.', 'custom-fields-meta-box' ) }
+					{ __( 'Everything is in sync.', 'cfmb-kit' ) }
 				</Notice>
 			) }
 
@@ -384,7 +384,7 @@ export default function SyncScreen() {
 				>
 					{ __(
 						'Pull selected from files',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				</Button>
 				<Button
@@ -392,21 +392,21 @@ export default function SyncScreen() {
 					disabled={ busy || ! pushable.length }
 					onClick={ () => apply( 'push', pushable ) }
 				>
-					{ __( 'Write selected files', 'custom-fields-meta-box' ) }
+					{ __( 'Write selected files', 'cfmb-kit' ) }
 				</Button>
 				<Button
 					variant="tertiary"
 					disabled={ busy || ! selected.size }
 					onClick={ () => exportSelected( 'json' ) }
 				>
-					{ __( 'Download JSON', 'custom-fields-meta-box' ) }
+					{ __( 'Download JSON', 'cfmb-kit' ) }
 				</Button>
 				<Button
 					variant="tertiary"
 					disabled={ busy || ! selected.size }
 					onClick={ () => exportSelected( 'php' ) }
 				>
-					{ __( 'Get PHP code', 'custom-fields-meta-box' ) }
+					{ __( 'Get PHP code', 'cfmb-kit' ) }
 				</Button>
 				{ busy && <Spinner /> }
 			</div>
@@ -421,7 +421,7 @@ export default function SyncScreen() {
 									<span className="screen-reader-text">
 										{ __(
 											'Select all',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										) }
 									</span>
 								}
@@ -439,16 +439,16 @@ export default function SyncScreen() {
 							/>
 						</td>
 						<th scope="col" className="column-primary">
-							{ __( 'Title', 'custom-fields-meta-box' ) }
+							{ __( 'Title', 'cfmb-kit' ) }
 						</th>
 						<th scope="col">
-							{ __( 'State', 'custom-fields-meta-box' ) }
+							{ __( 'State', 'cfmb-kit' ) }
 						</th>
 						<th scope="col">
-							{ __( 'File', 'custom-fields-meta-box' ) }
+							{ __( 'File', 'cfmb-kit' ) }
 						</th>
 						<th scope="col">
-							{ __( 'Actions', 'custom-fields-meta-box' ) }
+							{ __( 'Actions', 'cfmb-kit' ) }
 						</th>
 					</tr>
 				</thead>
@@ -529,7 +529,7 @@ export default function SyncScreen() {
 						snackbar(
 							__(
 								'Merged and saved to the database and the file.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							)
 						);
 					} }
@@ -538,7 +538,7 @@ export default function SyncScreen() {
 
 			{ phpCode && (
 				<Modal
-					title={ __( 'PHP code', 'custom-fields-meta-box' ) }
+					title={ __( 'PHP code', 'cfmb-kit' ) }
 					onRequestClose={ () => setPhpCode( '' ) }
 					size="large"
 					className="cfmb-php-export"
@@ -546,7 +546,7 @@ export default function SyncScreen() {
 					<p>
 						{ __(
 							"Put this in your theme's functions.php or a plugin. Items registered in code show here as read-only. Remove them from the database (or keep them inactive) to avoid two copies.",
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 					</p>
 					<textarea
@@ -567,7 +567,7 @@ export default function SyncScreen() {
 								)
 							}
 						>
-							{ __( 'Download', 'custom-fields-meta-box' ) }
+							{ __( 'Download', 'cfmb-kit' ) }
 						</Button>
 						<Button
 							variant="primary"
@@ -578,13 +578,13 @@ export default function SyncScreen() {
 										snackbar(
 											__(
 												'Copied.',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											)
 										)
 									)
 							}
 						>
-							{ __( 'Copy', 'custom-fields-meta-box' ) }
+							{ __( 'Copy', 'cfmb-kit' ) }
 						</Button>
 					</div>
 				</Modal>

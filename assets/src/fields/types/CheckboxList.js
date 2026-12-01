@@ -35,7 +35,7 @@ export default function CheckboxList( { field, id, value, onChange } ) {
 								)
 							}
 						/>
-						{ __( 'Select all', 'custom-fields-meta-box' ) }
+						{ __( 'Select all', 'cfmb-kit' ) }
 					</label>
 				</li>
 			) }

@@ -34,7 +34,7 @@ class Field_Tag extends Tag {
 	 * @return string
 	 */
 	public function get_title() {
-		return __( 'CFMB Field', 'custom-fields-meta-box' );
+		return __( 'CFMB Field', 'cfmb-kit' );
 	}
 
 	/**
@@ -66,16 +66,16 @@ class Field_Tag extends Tag {
 		$this->add_control(
 			'separator',
 			array(
-				'label'       => __( 'Separator between items', 'custom-fields-meta-box' ),
+				'label'       => __( 'Separator between items', 'cfmb-kit' ),
 				'type'        => Controls_Manager::TEXT,
-				'description' => __( 'For fields with several values. Leave empty for the default.', 'custom-fields-meta-box' ),
+				'description' => __( 'For fields with several values. Leave empty for the default.', 'cfmb-kit' ),
 			)
 		);
 
 		$this->add_control(
 			'size',
 			array(
-				'label'   => __( 'Image size', 'custom-fields-meta-box' ),
+				'label'   => __( 'Image size', 'cfmb-kit' ),
 				'type'    => Controls_Manager::TEXT,
 				'default' => '',
 			)
@@ -93,6 +93,6 @@ class Field_Tag extends Tag {
 			'separator' => (string) $this->get_settings( 'separator' ),
 		);
 
-		echo $this->tag_values()->html( $this->field_path(), $this->field_object(), $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the Formatter.
+		echo wp_kses( $this->tag_values()->html( $this->field_path(), $this->field_object(), $args ), cfmb_kses_allowed_html() );
 	}
 }

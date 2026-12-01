@@ -67,7 +67,7 @@ function typeError( field, value, enforceRequired ) {
 						'Use %d character or fewer.',
 						'Use %d characters or fewer.',
 						limit,
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					limit
 				);
@@ -79,7 +79,7 @@ function typeError( field, value, enforceRequired ) {
 				? null
 				: __(
 						'Enter an email address, like name@example.com.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 				  );
 		case 'url':
 		case 'oembed':
@@ -90,7 +90,7 @@ function typeError( field, value, enforceRequired ) {
 			} catch ( e ) {
 				return __(
 					'Enter a full web address, like https://example.com.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				);
 			}
 		case 'number':
@@ -100,7 +100,7 @@ function typeError( field, value, enforceRequired ) {
 				String( value ).trim() === '' ||
 				! Number.isFinite( number )
 			) {
-				return __( 'Enter a number.', 'custom-fields-meta-box' );
+				return __( 'Enter a number.', 'cfmb-kit' );
 			}
 			if (
 				settings.min !== '' &&
@@ -111,7 +111,7 @@ function typeError( field, value, enforceRequired ) {
 				return sprintf(
 					/* translators: %s: min */ __(
 						'Enter a number of %s or more.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					settings.min
 				);
@@ -125,7 +125,7 @@ function typeError( field, value, enforceRequired ) {
 				return sprintf(
 					/* translators: %s: max */ __(
 						'Enter a number of %s or less.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					settings.max
 				);
@@ -138,7 +138,7 @@ function typeError( field, value, enforceRequired ) {
 				? null
 				: __(
 						'Enter a color as a hex code, like #1e90ff.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 				  );
 		}
 		case 'date':
@@ -150,7 +150,7 @@ function typeError( field, value, enforceRequired ) {
 				return sprintf(
 					/* translators: %s: value */ __(
 						'Choose a date on or after %s.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					formatDate( format, min )
 				);
@@ -160,7 +160,7 @@ function typeError( field, value, enforceRequired ) {
 				return sprintf(
 					/* translators: %s: value */ __(
 						'Choose a date on or before %s.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					formatDate( format, max )
 				);
@@ -171,7 +171,7 @@ function typeError( field, value, enforceRequired ) {
 			return ! value.url && value.title
 				? __(
 						'Add the address the link points to.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 				  )
 				: null;
 		case 'map': {
@@ -180,7 +180,7 @@ function typeError( field, value, enforceRequired ) {
 			if ( hasLat !== hasLng ) {
 				return __(
 					'Enter both latitude and longitude, or pick the place on the map.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				);
 			}
 			if (
@@ -192,7 +192,7 @@ function typeError( field, value, enforceRequired ) {
 			) {
 				return __(
 					'Latitude must be between -90 and 90, longitude between -180 and 180.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				);
 			}
 			return null;
@@ -206,14 +206,14 @@ function typeError( field, value, enforceRequired ) {
 					'Add at least %d image.',
 					'Add at least %d images.',
 					count( settings.min ),
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				/* translators: %d: maximum number of images */
 				_n(
 					'Use %d image or fewer.',
 					'Use %d images or fewer.',
 					count( settings.max ),
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				)
 			);
 		case 'relationship':
@@ -225,14 +225,14 @@ function typeError( field, value, enforceRequired ) {
 					'Choose at least %d post.',
 					'Choose at least %d posts.',
 					count( settings.min ),
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				/* translators: %d: maximum number of posts */
 				_n(
 					'Choose %d post or fewer.',
 					'Choose %d posts or fewer.',
 					count( settings.max ),
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				)
 			);
 		case 'repeater':
@@ -260,7 +260,7 @@ function rowsError( field, value, enforceRequired ) {
 				'Add at least %d row.',
 				'Add at least %d rows.',
 				min,
-				'custom-fields-meta-box'
+				'cfmb-kit'
 			),
 			min
 		);
@@ -272,7 +272,7 @@ function rowsError( field, value, enforceRequired ) {
 				'Use %d row or fewer.',
 				'Use %d rows or fewer.',
 				max,
-				'custom-fields-meta-box'
+				'cfmb-kit'
 			),
 			max
 		);
@@ -297,7 +297,7 @@ function rowsError( field, value, enforceRequired ) {
 					'Add at least %1$d "%2$s" row.',
 					'Add at least %1$d "%2$s" rows.',
 					count( layout.min ),
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				count( layout.min ),
 				layout.label
@@ -310,7 +310,7 @@ function rowsError( field, value, enforceRequired ) {
 					'Use %1$d "%2$s" row or fewer.',
 					'Use %1$d "%2$s" rows or fewer.',
 					count( layout.max ),
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				count( layout.max ),
 				layout.label
@@ -332,7 +332,7 @@ function rowsError( field, value, enforceRequired ) {
 export function validateField( field, value, enforceRequired ) {
 	if ( isEmpty( field, value ) ) {
 		if ( enforceRequired && field.required ) {
-			return __( 'This field is required.', 'custom-fields-meta-box' );
+			return __( 'This field is required.', 'cfmb-kit' );
 		}
 		// Empty rows can still be below a minimum.
 		return structureOf( field ) && structureOf( field ) !== 'group'

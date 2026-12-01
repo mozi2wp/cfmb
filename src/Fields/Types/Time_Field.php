@@ -31,7 +31,7 @@ class Time_Field extends Date_Field {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Time', 'custom-fields-meta-box' );
+		return __( 'Time', 'cfmb-kit' );
 	}
 
 	/**
@@ -85,6 +85,6 @@ class Time_Field extends Date_Field {
 	 * @return string
 	 */
 	protected function invalid_message(): string {
-		return __( 'Enter a valid time.', 'custom-fields-meta-box' );
+		return __( 'Enter a valid time.', 'cfmb-kit' );
 	}
 }

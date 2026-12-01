@@ -54,7 +54,7 @@ class Elementor {
 	 * @return void
 	 */
 	public function register_tags( $manager ): void {
-		$manager->register_group( self::GROUP, array( 'title' => __( 'CFMB', 'custom-fields-meta-box' ) ) );
+		$manager->register_group( self::GROUP, array( 'title' => __( 'CFMB', 'cfmb-kit' ) ) );
 
 		foreach ( self::TAGS as $class ) {
 			$manager->register( new $class() );
@@ -71,7 +71,7 @@ class Elementor {
 		$manager->add_category(
 			self::GROUP,
 			array(
-				'title' => __( 'CFMB', 'custom-fields-meta-box' ),
+				'title' => __( 'CFMB', 'cfmb-kit' ),
 				'icon'  => 'eicon-database',
 			)
 		);

@@ -177,7 +177,7 @@ export function allLists( fields, prefix = '' ) {
 					id: '',
 					label: __(
 						'Top level of this group',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 				},
 		  ];
@@ -186,7 +186,7 @@ export function allLists( fields, prefix = '' ) {
 		const name =
 			field.label ||
 			field.name ||
-			__( '(no label)', 'custom-fields-meta-box' );
+			__( '(no label)', 'cfmb-kit' );
 		if ( holdsFields( field ) ) {
 			const label = prefix ? `${ prefix } › ${ name }` : name;
 			/* translators: %s: Group or Repeater field label */
@@ -195,7 +195,7 @@ export function allLists( fields, prefix = '' ) {
 				label: sprintf(
 					/* translators: %s: label */ __(
 						'Inside %s',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					label
 				),
@@ -213,7 +213,7 @@ export function allLists( fields, prefix = '' ) {
 					label: sprintf(
 						/* translators: %s: label */ __(
 							'Inside %s',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						label
 					),

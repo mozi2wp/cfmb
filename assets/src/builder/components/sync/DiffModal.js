@@ -8,16 +8,16 @@ import { __ } from '@wordpress/i18n';
 import { syncDiff, syncMerge } from '../../api';
 
 const STATUS = {
-	changed: __( 'Changed', 'custom-fields-meta-box' ),
-	only_db: __( 'Only in the database', 'custom-fields-meta-box' ),
-	only_file: __( 'Only in the file', 'custom-fields-meta-box' ),
+	changed: __( 'Changed', 'cfmb-kit' ),
+	only_db: __( 'Only in the database', 'cfmb-kit' ),
+	only_file: __( 'Only in the file', 'cfmb-kit' ),
 };
 
 function Value( { value } ) {
 	if ( value === null || value === undefined ) {
 		return (
 			<em className="cfmb-diff__missing">
-				{ __( 'Not there', 'custom-fields-meta-box' ) }
+				{ __( 'Not there', 'cfmb-kit' ) }
 			</em>
 		);
 	}
@@ -54,7 +54,7 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 					failure.message ||
 						__(
 							'The differences could not be loaded.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						)
 				)
 			);
@@ -78,7 +78,7 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 				failure.message ||
 					__(
 						'The merge could not be saved.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 			);
 			setSaving( false );
@@ -100,7 +100,7 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 
 			{ ! diff && ! error && (
 				<p>
-					<Spinner /> { __( 'Comparing…', 'custom-fields-meta-box' ) }
+					<Spinner /> { __( 'Comparing…', 'cfmb-kit' ) }
 				</p>
 			) }
 
@@ -108,7 +108,7 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 				<p>
 					{ __(
 						'No differences. Saving writes the file again.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				</p>
 			) }
@@ -118,7 +118,7 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 					<p className="cfmb-diff__intro">
 						{ __(
 							'Choose which copy to keep for each difference. The result is saved to the database and written to the sync file.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 					</p>
 					<div className="cfmb-diff__bulk">
@@ -128,7 +128,7 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 						>
 							{ __(
 								'Keep the database for all',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</Button>
 						<Button
@@ -137,7 +137,7 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 						>
 							{ __(
 								'Use the file for all',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</Button>
 					</div>
@@ -185,11 +185,11 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 													{ side === 'db'
 														? __(
 																'Database',
-																'custom-fields-meta-box'
+																'cfmb-kit'
 														  )
 														: __(
 																'File',
-																'custom-fields-meta-box'
+																'cfmb-kit'
 														  ) }
 												</span>
 												<Value
@@ -207,7 +207,7 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 
 			<div className="cfmb-confirm__actions">
 				<Button variant="tertiary" onClick={ onClose }>
-					{ __( 'Cancel', 'custom-fields-meta-box' ) }
+					{ __( 'Cancel', 'cfmb-kit' ) }
 				</Button>
 				<Button
 					variant="primary"
@@ -215,7 +215,7 @@ export default function DiffModal( { row, onClose, onMerged } ) {
 					disabled={ ! diff || saving }
 					onClick={ merge }
 				>
-					{ __( 'Save to both', 'custom-fields-meta-box' ) }
+					{ __( 'Save to both', 'cfmb-kit' ) }
 				</Button>
 			</div>
 		</Modal>

@@ -70,7 +70,7 @@ export default function TermChoices( {
 			<p className="cfmb-field__instructions">
 				{ __(
 					'There are no terms to choose from yet.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 			</p>
 		);
@@ -127,7 +127,7 @@ export default function TermChoices( {
 						className="button-link"
 						onClick={ () => onChange( null ) }
 					>
-						{ __( 'Clear choice', 'custom-fields-meta-box' ) }
+						{ __( 'Clear choice', 'cfmb-kit' ) }
 					</button>
 				</li>
 			) }

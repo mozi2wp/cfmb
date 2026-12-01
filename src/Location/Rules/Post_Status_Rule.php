@@ -33,7 +33,7 @@ class Post_Status_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Post status', 'custom-fields-meta-box' );
+		return __( 'Post status', 'cfmb-kit' );
 	}
 
 	/**
@@ -42,7 +42,7 @@ class Post_Status_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function category(): string {
-		return __( 'Post', 'custom-fields-meta-box' );
+		return __( 'Post', 'cfmb-kit' );
 	}
 
 	/**

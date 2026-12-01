@@ -43,7 +43,7 @@ class BlocksTest extends WP_UnitTestCase {
 	public function tear_down(): void {
 		foreach ( (array) glob( $this->folder . '/*' ) as $file ) {
 			if ( is_file( $file ) ) {
-				unlink( $file );
+				wp_delete_file( $file );
 			}
 		}
 
@@ -125,7 +125,7 @@ class BlocksTest extends WP_UnitTestCase {
 		$this->assertFalse( $locator->is_allowed( $outside ) );
 		$this->assertNotSame( '', $locator->locate( 'hero', $outside )['error'] );
 
-		unlink( $outside );
+		wp_delete_file( $outside );
 	}
 
 	public function test_inner_blocks_tag(): void {

@@ -132,7 +132,7 @@ class Bricks {
 			return $tags;
 		}
 
-		$group = __( 'CFMB', 'custom-fields-meta-box' );
+		$group = __( 'CFMB', 'cfmb-kit' );
 
 		foreach ( $this->catalog->grouped( 'text' ) as $section ) {
 			$suffix = $this->catalog->is_item_section( $section ) ? '' : $this->object_suffix( $section );
@@ -148,7 +148,7 @@ class Bricks {
 				$tags[] = array(
 					'name'  => '{' . $name . '}',
 					/* translators: 1: Field Group title, 2: field label. */
-					'label' => sprintf( __( '%1$s: %2$s', 'custom-fields-meta-box' ), $section['label'], $label ),
+					'label' => sprintf( __( '%1$s: %2$s', 'cfmb-kit' ), $section['label'], $label ),
 					'group' => $group,
 				);
 			}
@@ -231,7 +231,7 @@ class Bricks {
 
 			foreach ( $section['options'] as $path => $label ) {
 				/* translators: 1: Field Group title, 2: field label. */
-				$options['queryTypes'][ self::QUERY_PREFIX . $path . $suffix ] = sprintf( __( 'CFMB: %1$s › %2$s', 'custom-fields-meta-box' ), $section['label'], $label );
+				$options['queryTypes'][ self::QUERY_PREFIX . $path . $suffix ] = sprintf( __( 'CFMB: %1$s › %2$s', 'cfmb-kit' ), $section['label'], $label );
 			}
 		}
 
@@ -426,9 +426,9 @@ class Bricks {
 	 */
 	private function item_label( string $suffix ): string {
 		$labels = array(
-			'item_image'     => __( 'Loop item: Image', 'custom-fields-meta-box' ),
-			'item_image_url' => __( 'Loop item: Image URL', 'custom-fields-meta-box' ),
-			'item_post_url'  => __( 'Loop item: Post URL', 'custom-fields-meta-box' ),
+			'item_image'     => __( 'Loop item: Image', 'cfmb-kit' ),
+			'item_image_url' => __( 'Loop item: Image URL', 'cfmb-kit' ),
+			'item_post_url'  => __( 'Loop item: Post URL', 'cfmb-kit' ),
 		);
 
 		return $labels[ $suffix ] ?? $suffix;

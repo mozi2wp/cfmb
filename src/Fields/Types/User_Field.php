@@ -32,7 +32,7 @@ class User_Field extends Post_Field {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'User', 'custom-fields-meta-box' );
+		return __( 'User', 'cfmb-kit' );
 	}
 
 	/**
@@ -44,26 +44,26 @@ class User_Field extends Post_Field {
 		return array(
 			$this->setting(
 				'role',
-				__( 'Roles', 'custom-fields-meta-box' ),
+				__( 'Roles', 'cfmb-kit' ),
 				'checkboxes',
 				array(),
 				array(
 					'options' => self::role_options(),
-					'help'    => __( 'Leave all unchecked to allow every user.', 'custom-fields-meta-box' ),
+					'help'    => __( 'Leave all unchecked to allow every user.', 'cfmb-kit' ),
 				)
 			),
-			$this->setting( 'multiple', __( 'Allow several users', 'custom-fields-meta-box' ), 'toggle', false ),
+			$this->setting( 'multiple', __( 'Allow several users', 'cfmb-kit' ), 'toggle', false ),
 			$this->setting(
 				'return_format',
-				__( 'Template value', 'custom-fields-meta-box' ),
+				__( 'Template value', 'cfmb-kit' ),
 				'select',
 				'array',
 				array(
 					'advanced' => true,
 					'options'  => array(
-						'array'  => __( 'User details array', 'custom-fields-meta-box' ),
-						'object' => __( 'User object', 'custom-fields-meta-box' ),
-						'id'     => __( 'User ID', 'custom-fields-meta-box' ),
+						'array'  => __( 'User details array', 'cfmb-kit' ),
+						'object' => __( 'User object', 'cfmb-kit' ),
+						'id'     => __( 'User ID', 'cfmb-kit' ),
 					),
 				)
 			),
@@ -88,7 +88,7 @@ class User_Field extends Post_Field {
 			$user = get_userdata( (int) $id );
 
 			if ( ! $user instanceof WP_User || ! array_intersect( $roles, (array) $user->roles ) ) {
-				return __( 'One of the chosen users does not have an allowed role.', 'custom-fields-meta-box' );
+				return __( 'One of the chosen users does not have an allowed role.', 'cfmb-kit' );
 			}
 		}
 

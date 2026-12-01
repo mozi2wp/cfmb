@@ -87,18 +87,18 @@ class Post_Type_Schema extends Content_Schema {
 	 */
 	public function names(): array {
 		return array(
-			'singular'      => __( 'Post Type', 'custom-fields-meta-box' ),
-			'plural'        => __( 'Post Types', 'custom-fields-meta-box' ),
-			'add'           => __( 'Add post type', 'custom-fields-meta-box' ),
-			'title_label'   => __( 'Plural name', 'custom-fields-meta-box' ),
-			'title_example' => __( 'For example: Books', 'custom-fields-meta-box' ),
-			'name_label'    => __( 'Post type key', 'custom-fields-meta-box' ),
-			'name_help'     => __( 'Lowercase letters, numbers, dashes and underscores; up to 20 characters. Stored with every post of this type.', 'custom-fields-meta-box' ),
-			'title_missing' => __( 'Give the post type a plural name, such as Books.', 'custom-fields-meta-box' ),
-			'name_missing'  => __( 'Give the post type a key, such as book.', 'custom-fields-meta-box' ),
-			'empty_title'   => __( 'Create your first post type', 'custom-fields-meta-box' ),
-			'empty_text'    => __( 'A post type is a kind of content with its own menu, like Books or Events. Add fields to it with a field group.', 'custom-fields-meta-box' ),
-			'move'          => __( 'Move existing posts to the new key', 'custom-fields-meta-box' ),
+			'singular'      => __( 'Post Type', 'cfmb-kit' ),
+			'plural'        => __( 'Post Types', 'cfmb-kit' ),
+			'add'           => __( 'Add post type', 'cfmb-kit' ),
+			'title_label'   => __( 'Plural name', 'cfmb-kit' ),
+			'title_example' => __( 'For example: Books', 'cfmb-kit' ),
+			'name_label'    => __( 'Post type key', 'cfmb-kit' ),
+			'name_help'     => __( 'Lowercase letters, numbers, dashes and underscores; up to 20 characters. Stored with every post of this type.', 'cfmb-kit' ),
+			'title_missing' => __( 'Give the post type a plural name, such as Books.', 'cfmb-kit' ),
+			'name_missing'  => __( 'Give the post type a key, such as book.', 'cfmb-kit' ),
+			'empty_title'   => __( 'Create your first post type', 'cfmb-kit' ),
+			'empty_text'    => __( 'A post type is a kind of content with its own menu, like Books or Events. Add fields to it with a field group.', 'cfmb-kit' ),
+			'move'          => __( 'Move existing posts to the new key', 'cfmb-kit' ),
 		);
 	}
 
@@ -112,13 +112,13 @@ class Post_Type_Schema extends Content_Schema {
 	protected function name_error( string $name, string $previous ): ?string {
 		if ( in_array( $name, self::RESERVED, true ) || 0 === strpos( $name, 'wp_' ) || 0 === strpos( $name, 'cfmb_' ) ) {
 			/* translators: %s: post type key */
-			return sprintf( __( '"%s" is reserved by WordPress. Choose another key.', 'custom-fields-meta-box' ), $name );
+			return sprintf( __( '"%s" is reserved by WordPress. Choose another key.', 'cfmb-kit' ), $name );
 		}
 
 		// A post type registered by the theme or another plugin; ours are registered under their own name.
 		if ( $name !== $previous && post_type_exists( $name ) && ! Registrar::owns( 'post_type', $name ) ) {
 			/* translators: %s: post type key */
-			return sprintf( __( 'A post type called "%s" already exists, added by WordPress, your theme or another plugin. Choose another key.', 'custom-fields-meta-box' ), $name );
+			return sprintf( __( 'A post type called "%s" already exists, added by WordPress, your theme or another plugin. Choose another key.', 'cfmb-kit' ), $name );
 		}
 
 		return null;
@@ -130,17 +130,17 @@ class Post_Type_Schema extends Content_Schema {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public function settings(): array {
-		$follows_public = __( 'Same as Public', 'custom-fields-meta-box' );
+		$follows_public = __( 'Same as Public', 'cfmb-kit' );
 
 		return array(
-			$this->setting( 'singular', __( 'Singular name', 'custom-fields-meta-box' ), 'text', '', array( 'help' => __( 'For example: Book', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'description', __( 'Description', 'custom-fields-meta-box' ), 'textarea' ),
-			$this->setting( 'public', __( 'Public', 'custom-fields-meta-box' ), 'toggle', true, array( 'help' => __( 'Visitors can see these posts on the site, and editors manage them in the admin.', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'hierarchical', __( 'Parent and child posts', 'custom-fields-meta-box' ), 'toggle', false, array( 'help' => __( 'Like pages: each post can have a parent.', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'supports', __( 'Editor features', 'custom-fields-meta-box' ), 'checkboxes', array( 'title', 'editor', 'thumbnail' ), array( 'options' => self::supports_options() ) ),
+			$this->setting( 'singular', __( 'Singular name', 'cfmb-kit' ), 'text', '', array( 'help' => __( 'For example: Book', 'cfmb-kit' ) ) ),
+			$this->setting( 'description', __( 'Description', 'cfmb-kit' ), 'textarea' ),
+			$this->setting( 'public', __( 'Public', 'cfmb-kit' ), 'toggle', true, array( 'help' => __( 'Visitors can see these posts on the site, and editors manage them in the admin.', 'cfmb-kit' ) ) ),
+			$this->setting( 'hierarchical', __( 'Parent and child posts', 'cfmb-kit' ), 'toggle', false, array( 'help' => __( 'Like pages: each post can have a parent.', 'cfmb-kit' ) ) ),
+			$this->setting( 'supports', __( 'Editor features', 'cfmb-kit' ), 'checkboxes', array( 'title', 'editor', 'thumbnail' ), array( 'options' => self::supports_options() ) ),
 			$this->setting(
 				'taxonomies',
-				__( 'Taxonomies', 'custom-fields-meta-box' ),
+				__( 'Taxonomies', 'cfmb-kit' ),
 				'checkboxes',
 				array(),
 				array(
@@ -148,38 +148,38 @@ class Post_Type_Schema extends Content_Schema {
 					'free'    => true,
 				)
 			),
-			$this->setting( 'menu_icon', __( 'Menu icon', 'custom-fields-meta-box' ), 'dashicon', 'dashicons-admin-post', array( 'help' => __( 'A Dashicons name such as dashicons-book, an image URL, or an SVG data URL.', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'has_archive', __( 'Archive page', 'custom-fields-meta-box' ), 'toggle', false, array( 'help' => __( 'A page that lists all posts of this type.', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'show_in_rest', __( 'Block editor and REST API', 'custom-fields-meta-box' ), 'toggle', true, array( 'help' => __( 'Edit with the block editor and read the posts through the REST API. Off uses the classic editor.', 'custom-fields-meta-box' ) ) ),
+			$this->setting( 'menu_icon', __( 'Menu icon', 'cfmb-kit' ), 'dashicon', 'dashicons-admin-post', array( 'help' => __( 'A Dashicons name such as dashicons-book, an image URL, or an SVG data URL.', 'cfmb-kit' ) ) ),
+			$this->setting( 'has_archive', __( 'Archive page', 'cfmb-kit' ), 'toggle', false, array( 'help' => __( 'A page that lists all posts of this type.', 'cfmb-kit' ) ) ),
+			$this->setting( 'show_in_rest', __( 'Block editor and REST API', 'cfmb-kit' ), 'toggle', true, array( 'help' => __( 'Edit with the block editor and read the posts through the REST API. Off uses the classic editor.', 'cfmb-kit' ) ) ),
 
-			$this->setting( 'labels', __( 'Labels', 'custom-fields-meta-box' ), 'labels', array(), $this->advanced( 'labels', array( 'labels' => $this->label_templates() ) ) ),
+			$this->setting( 'labels', __( 'Labels', 'cfmb-kit' ), 'labels', array(), $this->advanced( 'labels', array( 'labels' => $this->label_templates() ) ) ),
 
-			$this->setting( 'publicly_queryable', __( 'Has its own URLs', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
-			$this->setting( 'exclude_from_search', __( 'Hide from site search', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( __( 'Opposite of Public', 'custom-fields-meta-box' ) ) ) ) ),
-			$this->setting( 'show_ui', __( 'Show in the admin', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
-			$this->setting( 'show_in_menu', __( 'Show in the admin menu', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'visibility' ) ),
-			$this->setting( 'menu_parent', __( 'Place under another menu', 'custom-fields-meta-box' ), 'text', '', $this->advanced( 'visibility', array( 'help' => __( 'Optional. The parent menu page, such as tools.php or edit.php?post_type=page. Empty gives it its own menu.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'menu_position', __( 'Menu position', 'custom-fields-meta-box' ), 'number', '', $this->advanced( 'visibility', array( 'help' => __( 'Optional. 5 is below Posts, 20 below Pages, 60 below Appearance.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'show_in_nav_menus', __( 'Can be added to menus', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
-			$this->setting( 'show_in_admin_bar', __( 'Show in the toolbar "New" menu', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( __( 'Same as the admin menu', 'custom-fields-meta-box' ) ) ) ) ),
+			$this->setting( 'publicly_queryable', __( 'Has its own URLs', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
+			$this->setting( 'exclude_from_search', __( 'Hide from site search', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( __( 'Opposite of Public', 'cfmb-kit' ) ) ) ) ),
+			$this->setting( 'show_ui', __( 'Show in the admin', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
+			$this->setting( 'show_in_menu', __( 'Show in the admin menu', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'visibility' ) ),
+			$this->setting( 'menu_parent', __( 'Place under another menu', 'cfmb-kit' ), 'text', '', $this->advanced( 'visibility', array( 'help' => __( 'Optional. The parent menu page, such as tools.php or edit.php?post_type=page. Empty gives it its own menu.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'menu_position', __( 'Menu position', 'cfmb-kit' ), 'number', '', $this->advanced( 'visibility', array( 'help' => __( 'Optional. 5 is below Posts, 20 below Pages, 60 below Appearance.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'show_in_nav_menus', __( 'Can be added to menus', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
+			$this->setting( 'show_in_admin_bar', __( 'Show in the toolbar "New" menu', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( __( 'Same as the admin menu', 'cfmb-kit' ) ) ) ) ),
 
-			$this->setting( 'rewrite', __( 'Pretty URLs', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'urls' ) ),
-			$this->setting( 'rewrite_slug', __( 'URL slug', 'custom-fields-meta-box' ), 'slug', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the post type key.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'rewrite_with_front', __( 'Start URLs with the permalink base', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'urls', array( 'help' => __( 'For a permalink structure like /blog/%postname%/, URLs start with /blog/.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'rewrite_feeds', __( 'Feed URLs', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'urls', array( 'options' => self::tristate_options( __( 'Same as Archive page', 'custom-fields-meta-box' ) ) ) ) ),
-			$this->setting( 'rewrite_pages', __( 'Paged URLs', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'urls' ) ),
-			$this->setting( 'archive_slug', __( 'Archive URL slug', 'custom-fields-meta-box' ), 'slug', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the URL slug.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'query_var', __( 'Query variable', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'urls', array( 'help' => __( 'Allows URLs like ?book=my-book.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'query_var_name', __( 'Query variable name', 'custom-fields-meta-box' ), 'text', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the post type key.', 'custom-fields-meta-box' ) ) ) ),
+			$this->setting( 'rewrite', __( 'Pretty URLs', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'urls' ) ),
+			$this->setting( 'rewrite_slug', __( 'URL slug', 'cfmb-kit' ), 'slug', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the post type key.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'rewrite_with_front', __( 'Start URLs with the permalink base', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'urls', array( 'help' => __( 'For a permalink structure like /blog/%postname%/, URLs start with /blog/.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'rewrite_feeds', __( 'Feed URLs', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'urls', array( 'options' => self::tristate_options( __( 'Same as Archive page', 'cfmb-kit' ) ) ) ) ),
+			$this->setting( 'rewrite_pages', __( 'Paged URLs', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'urls' ) ),
+			$this->setting( 'archive_slug', __( 'Archive URL slug', 'cfmb-kit' ), 'slug', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the URL slug.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'query_var', __( 'Query variable', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'urls', array( 'help' => __( 'Allows URLs like ?book=my-book.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'query_var_name', __( 'Query variable name', 'cfmb-kit' ), 'text', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the post type key.', 'cfmb-kit' ) ) ) ),
 
-			$this->setting( 'capability_type', __( 'Capability type', 'custom-fields-meta-box' ), 'text', 'post', $this->advanced( 'permissions', array( 'help' => __( 'Base for capability names. "post" uses the same permissions as posts; "book" creates edit_books, publish_books and so on.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'capability_plural', __( 'Plural capability type', 'custom-fields-meta-box' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional, for irregular plurals.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'map_meta_cap', __( 'Map meta capabilities', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'permissions', array( 'help' => __( 'Leave on unless you manage every capability yourself.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'can_export', __( 'Include in Tools > Export', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'permissions' ) ),
-			$this->setting( 'delete_with_user', __( 'Delete posts with their author', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'permissions', array( 'options' => self::tristate_options( __( 'If the post type supports authors', 'custom-fields-meta-box' ) ) ) ) ),
+			$this->setting( 'capability_type', __( 'Capability type', 'cfmb-kit' ), 'text', 'post', $this->advanced( 'permissions', array( 'help' => __( 'Base for capability names. "post" uses the same permissions as posts; "book" creates edit_books, publish_books and so on.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'capability_plural', __( 'Plural capability type', 'cfmb-kit' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional, for irregular plurals.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'map_meta_cap', __( 'Map meta capabilities', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'permissions', array( 'help' => __( 'Leave on unless you manage every capability yourself.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'can_export', __( 'Include in Tools > Export', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'permissions' ) ),
+			$this->setting( 'delete_with_user', __( 'Delete posts with their author', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'permissions', array( 'options' => self::tristate_options( __( 'If the post type supports authors', 'cfmb-kit' ) ) ) ) ),
 
-			$this->setting( 'rest_base', __( 'REST base', 'custom-fields-meta-box' ), 'slug', '', $this->advanced( 'rest', array( 'help' => __( 'Optional. Defaults to the post type key.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'rest_namespace', __( 'REST namespace', 'custom-fields-meta-box' ), 'slug', '', $this->advanced( 'rest', array( 'help' => __( 'Optional. Defaults to wp/v2.', 'custom-fields-meta-box' ) ) ) ),
+			$this->setting( 'rest_base', __( 'REST base', 'cfmb-kit' ), 'slug', '', $this->advanced( 'rest', array( 'help' => __( 'Optional. Defaults to the post type key.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'rest_namespace', __( 'REST namespace', 'cfmb-kit' ), 'slug', '', $this->advanced( 'rest', array( 'help' => __( 'Optional. Defaults to wp/v2.', 'cfmb-kit' ) ) ) ),
 		);
 	}
 
@@ -207,17 +207,17 @@ class Post_Type_Schema extends Content_Schema {
 	 */
 	private static function supports_options(): array {
 		return array(
-			'title'           => __( 'Title', 'custom-fields-meta-box' ),
-			'editor'          => __( 'Content editor', 'custom-fields-meta-box' ),
-			'thumbnail'       => __( 'Featured image', 'custom-fields-meta-box' ),
-			'excerpt'         => __( 'Excerpt', 'custom-fields-meta-box' ),
-			'author'          => __( 'Author', 'custom-fields-meta-box' ),
-			'comments'        => __( 'Comments', 'custom-fields-meta-box' ),
-			'revisions'       => __( 'Revisions', 'custom-fields-meta-box' ),
-			'page-attributes' => __( 'Page attributes (order and parent)', 'custom-fields-meta-box' ),
-			'custom-fields'   => __( 'Core custom fields panel', 'custom-fields-meta-box' ),
-			'trackbacks'      => __( 'Trackbacks', 'custom-fields-meta-box' ),
-			'post-formats'    => __( 'Post formats', 'custom-fields-meta-box' ),
+			'title'           => __( 'Title', 'cfmb-kit' ),
+			'editor'          => __( 'Content editor', 'cfmb-kit' ),
+			'thumbnail'       => __( 'Featured image', 'cfmb-kit' ),
+			'excerpt'         => __( 'Excerpt', 'cfmb-kit' ),
+			'author'          => __( 'Author', 'cfmb-kit' ),
+			'comments'        => __( 'Comments', 'cfmb-kit' ),
+			'revisions'       => __( 'Revisions', 'cfmb-kit' ),
+			'page-attributes' => __( 'Page attributes (order and parent)', 'cfmb-kit' ),
+			'custom-fields'   => __( 'Core custom fields panel', 'cfmb-kit' ),
+			'trackbacks'      => __( 'Trackbacks', 'cfmb-kit' ),
+			'post-formats'    => __( 'Post formats', 'cfmb-kit' ),
 		);
 	}
 
@@ -246,59 +246,59 @@ class Post_Type_Schema extends Content_Schema {
 	public function label_templates(): array {
 		return array(
 			// Names are used as typed, so they are not translated.
-			'name'                     => array( __( 'Name', 'custom-fields-meta-box' ), '%2$s' ),
-			'singular_name'            => array( __( 'Singular name', 'custom-fields-meta-box' ), '%1$s' ),
-			'menu_name'                => array( __( 'Menu name', 'custom-fields-meta-box' ), '%2$s' ),
+			'name'                     => array( __( 'Name', 'cfmb-kit' ), '%2$s' ),
+			'singular_name'            => array( __( 'Singular name', 'cfmb-kit' ), '%1$s' ),
+			'menu_name'                => array( __( 'Menu name', 'cfmb-kit' ), '%2$s' ),
 			/* translators: %2$s: plural name */
-			'all_items'                => array( __( 'All items', 'custom-fields-meta-box' ), __( 'All %2$s', 'custom-fields-meta-box' ) ),
+			'all_items'                => array( __( 'All items', 'cfmb-kit' ), __( 'All %2$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'add_new'                  => array( __( 'Add new', 'custom-fields-meta-box' ), __( 'Add New %1$s', 'custom-fields-meta-box' ) ),
+			'add_new'                  => array( __( 'Add new', 'cfmb-kit' ), __( 'Add New %1$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'add_new_item'             => array( __( 'Add new item', 'custom-fields-meta-box' ), __( 'Add New %1$s', 'custom-fields-meta-box' ) ),
+			'add_new_item'             => array( __( 'Add new item', 'cfmb-kit' ), __( 'Add New %1$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'edit_item'                => array( __( 'Edit item', 'custom-fields-meta-box' ), __( 'Edit %1$s', 'custom-fields-meta-box' ) ),
+			'edit_item'                => array( __( 'Edit item', 'cfmb-kit' ), __( 'Edit %1$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'new_item'                 => array( __( 'New item', 'custom-fields-meta-box' ), __( 'New %1$s', 'custom-fields-meta-box' ) ),
+			'new_item'                 => array( __( 'New item', 'cfmb-kit' ), __( 'New %1$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'view_item'                => array( __( 'View item', 'custom-fields-meta-box' ), __( 'View %1$s', 'custom-fields-meta-box' ) ),
+			'view_item'                => array( __( 'View item', 'cfmb-kit' ), __( 'View %1$s', 'cfmb-kit' ) ),
 			/* translators: %2$s: plural name */
-			'view_items'               => array( __( 'View items', 'custom-fields-meta-box' ), __( 'View %2$s', 'custom-fields-meta-box' ) ),
+			'view_items'               => array( __( 'View items', 'cfmb-kit' ), __( 'View %2$s', 'cfmb-kit' ) ),
 			/* translators: %2$s: plural name */
-			'search_items'             => array( __( 'Search items', 'custom-fields-meta-box' ), __( 'Search %2$s', 'custom-fields-meta-box' ) ),
+			'search_items'             => array( __( 'Search items', 'cfmb-kit' ), __( 'Search %2$s', 'cfmb-kit' ) ),
 			/* translators: %4$s: plural name in lowercase */
-			'not_found'                => array( __( 'Not found', 'custom-fields-meta-box' ), __( 'No %4$s found.', 'custom-fields-meta-box' ) ),
+			'not_found'                => array( __( 'Not found', 'cfmb-kit' ), __( 'No %4$s found.', 'cfmb-kit' ) ),
 			/* translators: %4$s: plural name in lowercase */
-			'not_found_in_trash'       => array( __( 'Not found in Trash', 'custom-fields-meta-box' ), __( 'No %4$s found in Trash.', 'custom-fields-meta-box' ) ),
+			'not_found_in_trash'       => array( __( 'Not found in Trash', 'cfmb-kit' ), __( 'No %4$s found in Trash.', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'parent_item_colon'        => array( __( 'Parent item', 'custom-fields-meta-box' ), __( 'Parent %1$s:', 'custom-fields-meta-box' ) ),
+			'parent_item_colon'        => array( __( 'Parent item', 'cfmb-kit' ), __( 'Parent %1$s:', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'archives'                 => array( __( 'Archives', 'custom-fields-meta-box' ), __( '%1$s Archives', 'custom-fields-meta-box' ) ),
+			'archives'                 => array( __( 'Archives', 'cfmb-kit' ), __( '%1$s Archives', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'attributes'               => array( __( 'Attributes', 'custom-fields-meta-box' ), __( '%1$s Attributes', 'custom-fields-meta-box' ) ),
+			'attributes'               => array( __( 'Attributes', 'cfmb-kit' ), __( '%1$s Attributes', 'cfmb-kit' ) ),
 			/* translators: %3$s: singular name in lowercase */
-			'insert_into_item'         => array( __( 'Insert into item', 'custom-fields-meta-box' ), __( 'Insert into %3$s', 'custom-fields-meta-box' ) ),
+			'insert_into_item'         => array( __( 'Insert into item', 'cfmb-kit' ), __( 'Insert into %3$s', 'cfmb-kit' ) ),
 			/* translators: %3$s: singular name in lowercase */
-			'uploaded_to_this_item'    => array( __( 'Uploaded to this item', 'custom-fields-meta-box' ), __( 'Uploaded to this %3$s', 'custom-fields-meta-box' ) ),
+			'uploaded_to_this_item'    => array( __( 'Uploaded to this item', 'cfmb-kit' ), __( 'Uploaded to this %3$s', 'cfmb-kit' ) ),
 			/* translators: %4$s: plural name in lowercase */
-			'filter_items_list'        => array( __( 'Filter list', 'custom-fields-meta-box' ), __( 'Filter %4$s list', 'custom-fields-meta-box' ) ),
+			'filter_items_list'        => array( __( 'Filter list', 'cfmb-kit' ), __( 'Filter %4$s list', 'cfmb-kit' ) ),
 			/* translators: %2$s: plural name */
-			'items_list_navigation'    => array( __( 'List navigation', 'custom-fields-meta-box' ), __( '%2$s list navigation', 'custom-fields-meta-box' ) ),
+			'items_list_navigation'    => array( __( 'List navigation', 'cfmb-kit' ), __( '%2$s list navigation', 'cfmb-kit' ) ),
 			/* translators: %2$s: plural name */
-			'items_list'               => array( __( 'List', 'custom-fields-meta-box' ), __( '%2$s list', 'custom-fields-meta-box' ) ),
+			'items_list'               => array( __( 'List', 'cfmb-kit' ), __( '%2$s list', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'item_published'           => array( __( 'Published', 'custom-fields-meta-box' ), __( '%1$s published.', 'custom-fields-meta-box' ) ),
+			'item_published'           => array( __( 'Published', 'cfmb-kit' ), __( '%1$s published.', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'item_published_privately' => array( __( 'Published privately', 'custom-fields-meta-box' ), __( '%1$s published privately.', 'custom-fields-meta-box' ) ),
+			'item_published_privately' => array( __( 'Published privately', 'cfmb-kit' ), __( '%1$s published privately.', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'item_reverted_to_draft'   => array( __( 'Reverted to draft', 'custom-fields-meta-box' ), __( '%1$s reverted to draft.', 'custom-fields-meta-box' ) ),
+			'item_reverted_to_draft'   => array( __( 'Reverted to draft', 'cfmb-kit' ), __( '%1$s reverted to draft.', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'item_scheduled'           => array( __( 'Scheduled', 'custom-fields-meta-box' ), __( '%1$s scheduled.', 'custom-fields-meta-box' ) ),
+			'item_scheduled'           => array( __( 'Scheduled', 'cfmb-kit' ), __( '%1$s scheduled.', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'item_updated'             => array( __( 'Updated', 'custom-fields-meta-box' ), __( '%1$s updated.', 'custom-fields-meta-box' ) ),
+			'item_updated'             => array( __( 'Updated', 'cfmb-kit' ), __( '%1$s updated.', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'item_link'                => array( __( 'Navigation link block title', 'custom-fields-meta-box' ), __( '%1$s Link', 'custom-fields-meta-box' ) ),
+			'item_link'                => array( __( 'Navigation link block title', 'cfmb-kit' ), __( '%1$s Link', 'cfmb-kit' ) ),
 			/* translators: %3$s: singular name in lowercase */
-			'item_link_description'    => array( __( 'Navigation link block description', 'custom-fields-meta-box' ), __( 'A link to a %3$s.', 'custom-fields-meta-box' ) ),
+			'item_link_description'    => array( __( 'Navigation link block description', 'cfmb-kit' ), __( 'A link to a %3$s.', 'cfmb-kit' ) ),
 		);
 	}
 

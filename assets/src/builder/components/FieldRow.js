@@ -30,12 +30,12 @@ function MoveModal( { field, listId, onClose } ) {
 				sprintf(
 					/* translators: %s: field label */ __(
 						'Move "%s"',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
-					field.label || __( '(no label)', 'custom-fields-meta-box' )
+					field.label || __( '(no label)', 'cfmb-kit' )
 				)
 			}
-			confirmLabel={ __( 'Move', 'custom-fields-meta-box' ) }
+			confirmLabel={ __( 'Move', 'cfmb-kit' ) }
 			onConfirm={ () => {
 				if ( options.length ) {
 					builder.moveField(
@@ -53,7 +53,7 @@ function MoveModal( { field, listId, onClose } ) {
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Move to', 'custom-fields-meta-box' ) }
+						label={ __( 'Move to', 'cfmb-kit' ) }
 						value={ target }
 						options={ options.map( ( list ) => ( {
 							value: list.id,
@@ -64,7 +64,7 @@ function MoveModal( { field, listId, onClose } ) {
 					<p className="description">
 						{ __(
 							'The field goes to the end of that list. Values already saved under its old place are not moved.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 					</p>
 				</>
@@ -72,7 +72,7 @@ function MoveModal( { field, listId, onClose } ) {
 				<p>
 					{ __(
 						'There is nowhere else to move this field. Add a Group, Repeater or Stacks field first.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				</p>
 			) }
@@ -104,7 +104,7 @@ export default function FieldRow( {
 	const [ moving, setMoving ] = useState( false );
 	const type = typesByName[ field.type ];
 	const bodyId = `cfmb-field-body-${ field.key }`;
-	const label = field.label || __( '(no label)', 'custom-fields-meta-box' );
+	const label = field.label || __( '(no label)', 'cfmb-kit' );
 	const childCount = holdsFields( field )
 		? ( field.fields || [] ).length
 		: ( field.layouts || [] ).reduce(
@@ -133,7 +133,7 @@ export default function FieldRow( {
 				<span
 					className="cfmb-field-row__handle"
 					draggable
-					title={ __( 'Drag to reorder', 'custom-fields-meta-box' ) }
+					title={ __( 'Drag to reorder', 'cfmb-kit' ) }
 					aria-hidden="true"
 					{ ...dragHandlers.handle }
 				>
@@ -160,7 +160,7 @@ export default function FieldRow( {
 								className="cfmb-field-row__required"
 								aria-label={ __(
 									'required',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							>
 								{ ' *' }
@@ -184,7 +184,7 @@ export default function FieldRow( {
 						<span className="cfmb-field-row__count">
 							{ sprintf(
 								/* translators: %d: number of sub-fields */
-								__( '%d inside', 'custom-fields-meta-box' ),
+								__( '%d inside', 'cfmb-kit' ),
 								childCount
 							) }
 						</span>
@@ -209,36 +209,36 @@ export default function FieldRow( {
 						sprintf(
 							/* translators: %s: label */ __(
 								'Actions for %s',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							label
 						)
 					}
 					controls={ [
 						{
-							title: __( 'Move up', 'custom-fields-meta-box' ),
+							title: __( 'Move up', 'cfmb-kit' ),
 							icon: uiIcon( 'arrow-up-alt' ),
 							isDisabled: index === 0,
 							onClick: () => onMove( -1 ),
 						},
 						{
-							title: __( 'Move down', 'custom-fields-meta-box' ),
+							title: __( 'Move down', 'cfmb-kit' ),
 							icon: uiIcon( 'arrow-down-alt' ),
 							isDisabled: index === count - 1,
 							onClick: () => onMove( 1 ),
 						},
 						{
-							title: __( 'Move to…', 'custom-fields-meta-box' ),
+							title: __( 'Move to…', 'cfmb-kit' ),
 							icon: uiIcon( 'migrate' ),
 							onClick: () => setMoving( true ),
 						},
 						{
-							title: __( 'Duplicate', 'custom-fields-meta-box' ),
+							title: __( 'Duplicate', 'cfmb-kit' ),
 							icon: uiIcon( 'admin-page' ),
 							onClick: onDuplicate,
 						},
 						{
-							title: __( 'Delete', 'custom-fields-meta-box' ),
+							title: __( 'Delete', 'cfmb-kit' ),
 							icon: uiIcon( 'trash' ),
 							onClick: onRemove,
 						},
@@ -260,11 +260,11 @@ export default function FieldRow( {
 								{ field.type === 'repeater'
 									? __(
 											'Fields in each row',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 									  )
 									: __(
 											'Fields in this group',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 									  ) }
 							</h3>
 							<FieldList
@@ -288,7 +288,7 @@ export default function FieldRow( {
 								) }
 								emptyText={ __(
 									'No sub-fields yet. Add one, or drag a field here.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							/>
 						</div>
@@ -310,7 +310,7 @@ export default function FieldRow( {
 							size="compact"
 							onClick={ onToggle }
 						>
-							{ __( 'Close field', 'custom-fields-meta-box' ) }
+							{ __( 'Close field', 'cfmb-kit' ) }
 						</Button>
 					</div>
 				</div>

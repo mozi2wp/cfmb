@@ -91,7 +91,7 @@ function usePresetGroups() {
 						error.message ||
 						__(
 							'Field groups could not be loaded.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 				} )
 			);
@@ -122,7 +122,7 @@ function PresetSourceControl( { setting, value, onChange } ) {
 				label={ setting.label }
 				help={ __(
 					'Its fields are inserted here and stay in sync with it. Tip: turn on "Use only as a preset" in that group\'s settings so it doesn\'t also show on its own.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				value={ value || '' }
 				options={ [
@@ -130,7 +130,7 @@ function PresetSourceControl( { setting, value, onChange } ) {
 						value: '',
 						label: __(
 							'— Choose a field group —',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 					},
 					...options.map( ( group ) => ( {
@@ -138,7 +138,7 @@ function PresetSourceControl( { setting, value, onChange } ) {
 						label: group.settings?.preset_only
 							? `${ group.title } (${ __(
 									'preset',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  ) })`
 							: group.title,
 					} ) ),
@@ -166,7 +166,7 @@ function PresetFieldsControl( { setting, value, onChange, field } ) {
 			<Notice status="warning" isDismissible={ false }>
 				{ __(
 					'That field group no longer exists. Choose another one.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 			</Notice>
 		);
@@ -255,7 +255,7 @@ export default function SettingControl( { setting, value, onChange, field } ) {
 							value: '',
 							label: __(
 								'First filled-in text field',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 						},
 						...subs.map( ( item ) => ( {

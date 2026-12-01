@@ -10,7 +10,7 @@
 $cfmb_tests_dir = getenv( 'WP_TESTS_DIR' ) ? getenv( 'WP_TESTS_DIR' ) : getenv( 'WP_PHPUNIT__DIR' );
 
 if ( ! $cfmb_tests_dir || ! file_exists( $cfmb_tests_dir . '/includes/functions.php' ) ) {
-	fwrite( STDERR, "Set WP_TESTS_DIR to the WordPress test library. wp-env sets it in the tests container.\n" );
+	fwrite( STDERR, "Set WP_TESTS_DIR to the WordPress test library. wp-env sets it in the tests container.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- WordPress is not loaded yet.
 	exit( 1 );
 }
 
@@ -34,7 +34,7 @@ tests_add_filter(
 tests_add_filter(
 	'muplugins_loaded',
 	static function () {
-		require dirname( __DIR__, 2 ) . '/custom-fields-meta-box.php';
+		require dirname( __DIR__, 2 ) . '/cfmb-kit.php';
 	}
 );
 

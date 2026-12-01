@@ -228,7 +228,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 					error.message ||
 						__(
 							'These rows could not be loaded. Reload the page and try again.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						)
 				)
 			)
@@ -306,7 +306,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 		expand( row._uid );
 		goToRow( rows.length );
 		focusRef.current = row._uid;
-		speak( __( 'Row added.', 'custom-fields-meta-box' ) );
+		speak( __( 'Row added.', 'cfmb-kit' ) );
 	};
 
 	const remove = ( uid ) => {
@@ -316,7 +316,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 		speak(
 			__(
 				'Row removed. Use Undo to bring it back.',
-				'custom-fields-meta-box'
+				'cfmb-kit'
 			)
 		);
 	};
@@ -336,7 +336,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 		} );
 		goToRow( removed.index );
 		setRemoved( null );
-		speak( __( 'Row restored.', 'custom-fields-meta-box' ) );
+		speak( __( 'Row restored.', 'cfmb-kit' ) );
 	};
 
 	const move = ( uid, target ) => {
@@ -357,7 +357,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 			sprintf(
 				/* translators: %d: new position number */ __(
 					'Row moved to position %d.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				to + 1
 			)
@@ -374,7 +374,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 		} );
 		expand( copy._uid );
 		goToRow( index + 1 );
-		speak( __( 'Row duplicated.', 'custom-fields-meta-box' ) );
+		speak( __( 'Row duplicated.', 'cfmb-kit' ) );
 	};
 
 	const copy = ( list ) => {
@@ -394,13 +394,13 @@ export default function Rows( { field, value, onChange, path, id } ) {
 							'%d row copied. Paste it into this field, or one with the same sub-fields, on any post.',
 							'%d rows copied. Paste them into this field, or one with the same sub-fields, on any post.',
 							loaded.length,
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						loaded.length
 				  )
 				: __(
 						'Rows could not be copied. Your browser blocks local storage.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 				  )
 		);
 	};
@@ -436,7 +436,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 					'%d row pasted.',
 					'%d rows pasted.',
 					pasted.length,
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				pasted.length
 			)
@@ -449,7 +449,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 			Number( layout.max );
 	const full = max > 0 && rows.length >= max;
 	const addLabel =
-		settings.button_label || __( 'Add row', 'custom-fields-meta-box' );
+		settings.button_label || __( 'Add row', 'cfmb-kit' );
 	const canPaste = fits && clipboard.rows.length > 0 && ! full;
 
 	const rowHasErrors = ( row, index ) => {
@@ -499,7 +499,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 		const broken = rowHasErrors( row, index );
 		const label = sprintf(
 			/* translators: %d: row number */
-			__( 'Row %d', 'custom-fields-meta-box' ),
+			__( 'Row %d', 'cfmb-kit' ),
 			index + 1
 		);
 
@@ -525,7 +525,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 						aria-hidden="true"
 						title={ __(
 							'Drag to reorder',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						onDragStart={ ( event ) => {
 							event.dataTransfer.effectAllowed = 'move';
@@ -564,7 +564,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 							<span className="cfmb-row__flag">
 								{ __(
 									'Needs attention',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							</span>
 						) }
@@ -582,7 +582,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 							sprintf(
 								/* translators: %s: label */ __(
 									'Actions for %s',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 								label
 							)
@@ -592,7 +592,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 							{
 								title: __(
 									'Move up',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 								icon: uiIcon( 'arrow-up-alt' ),
 								isDisabled: index === 0,
@@ -601,7 +601,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 							{
 								title: __(
 									'Move down',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 								icon: uiIcon( 'arrow-down-alt' ),
 								isDisabled: index === rows.length - 1,
@@ -610,7 +610,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 							{
 								title: __(
 									'Move to position…',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 								icon: uiIcon( 'sort' ),
 								isDisabled: rows.length < 2,
@@ -623,7 +623,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 							{
 								title: __(
 									'Duplicate',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 								icon: uiIcon( 'admin-page' ),
 								isDisabled:
@@ -633,13 +633,13 @@ export default function Rows( { field, value, onChange, path, id } ) {
 								onClick: () => duplicate( row._uid ),
 							},
 							{
-								title: __( 'Copy', 'custom-fields-meta-box' ),
+								title: __( 'Copy', 'cfmb-kit' ),
 								icon: uiIcon( 'clipboard' ),
 								isDisabled: row._unloaded,
 								onClick: () => copy( [ row ] ),
 							},
 							{
-								title: __( 'Remove', 'custom-fields-meta-box' ),
+								title: __( 'Remove', 'cfmb-kit' ),
 								icon: uiIcon( 'trash' ),
 								onClick: () => remove( row._uid ),
 							},
@@ -658,7 +658,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 						<label htmlFor={ `${ bodyId }-move` }>
 							{ __(
 								'Move to position',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</label>
 						<input
@@ -682,14 +682,14 @@ export default function Rows( { field, value, onChange, path, id } ) {
 							size="compact"
 							type="submit"
 						>
-							{ __( 'Move', 'custom-fields-meta-box' ) }
+							{ __( 'Move', 'cfmb-kit' ) }
 						</Button>
 						<Button
 							variant="tertiary"
 							size="compact"
 							onClick={ () => setMoving( null ) }
 						>
-							{ __( 'Cancel', 'custom-fields-meta-box' ) }
+							{ __( 'Cancel', 'cfmb-kit' ) }
 						</Button>
 					</form>
 				) }
@@ -700,7 +700,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 								<Spinner />{ ' ' }
 								{ __(
 									'Loading row…',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							</p>
 						) : (
@@ -734,7 +734,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 								'%d row',
 								'%d rows',
 								rows.length,
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							rows.length
 						) }
@@ -748,21 +748,21 @@ export default function Rows( { field, value, onChange, path, id } ) {
 							)
 						}
 					>
-						{ __( 'Expand all', 'custom-fields-meta-box' ) }
+						{ __( 'Expand all', 'cfmb-kit' ) }
 					</Button>
 					<Button
 						variant="link"
 						size="compact"
 						onClick={ () => setExpanded( new Set() ) }
 					>
-						{ __( 'Collapse all', 'custom-fields-meta-box' ) }
+						{ __( 'Collapse all', 'cfmb-kit' ) }
 					</Button>
 					<Button
 						variant="link"
 						size="compact"
 						onClick={ () => copy( rows ) }
 					>
-						{ __( 'Copy all', 'custom-fields-meta-box' ) }
+						{ __( 'Copy all', 'cfmb-kit' ) }
 					</Button>
 				</div>
 			) }
@@ -772,9 +772,9 @@ export default function Rows( { field, value, onChange, path, id } ) {
 					{ isStacks
 						? __(
 								'No rows yet. Add one of the layouts below.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 						  )
-						: __( 'No rows yet.', 'custom-fields-meta-box' ) }
+						: __( 'No rows yet.', 'cfmb-kit' ) }
 				</p>
 			) : (
 				<ol className="cfmb-rows__list">{ shown.map( renderRow ) }</ol>
@@ -783,7 +783,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 			{ loading && (
 				<p className="cfmb-rows__loading" role="status">
 					<Spinner />{ ' ' }
-					{ __( 'Loading rows…', 'custom-fields-meta-box' ) }
+					{ __( 'Loading rows…', 'cfmb-kit' ) }
 				</p>
 			) }
 			{ loadError && (
@@ -795,15 +795,15 @@ export default function Rows( { field, value, onChange, path, id } ) {
 			{ removed && (
 				<div className="cfmb-rows__undo" role="status">
 					<span>
-						{ __( 'Row removed.', 'custom-fields-meta-box' ) }
+						{ __( 'Row removed.', 'cfmb-kit' ) }
 					</span>
 					<Button variant="link" onClick={ undo }>
-						{ __( 'Undo', 'custom-fields-meta-box' ) }
+						{ __( 'Undo', 'cfmb-kit' ) }
 					</Button>
 					<Button
 						variant="link"
 						className="cfmb-rows__undo-dismiss"
-						label={ __( 'Dismiss', 'custom-fields-meta-box' ) }
+						label={ __( 'Dismiss', 'cfmb-kit' ) }
 						icon={ uiIcon( 'no-alt' ) }
 						size="small"
 						onClick={ () => setRemoved( null ) }
@@ -814,7 +814,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 			{ paginate && pageCount > 1 && (
 				<nav
 					className="cfmb-rows__pages"
-					aria-label={ __( 'Row pages', 'custom-fields-meta-box' ) }
+					aria-label={ __( 'Row pages', 'cfmb-kit' ) }
 				>
 					<Button
 						variant="tertiary"
@@ -822,14 +822,14 @@ export default function Rows( { field, value, onChange, path, id } ) {
 						icon={ uiIcon( 'arrow-left-alt2' ) }
 						label={ __(
 							'Previous page',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						disabled={ page === 0 }
 						onClick={ () => setPage( page - 1 ) }
 					/>
 					<label>
 						<span className="screen-reader-text">
-							{ __( 'Page', 'custom-fields-meta-box' ) }
+							{ __( 'Page', 'cfmb-kit' ) }
 						</span>
 						<select
 							className="cfmb-input cfmb-input--small"
@@ -846,7 +846,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 											/* translators: 1: page number, 2: number of pages */
 											__(
 												'Page %1$d of %2$d',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											index + 1,
 											pageCount
@@ -860,7 +860,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 						variant="tertiary"
 						size="compact"
 						icon={ uiIcon( 'arrow-right-alt2' ) }
-						label={ __( 'Next page', 'custom-fields-meta-box' ) }
+						label={ __( 'Next page', 'cfmb-kit' ) }
 						disabled={ page >= pageCount - 1 }
 						onClick={ () => setPage( page + 1 ) }
 					/>
@@ -873,11 +873,11 @@ export default function Rows( { field, value, onChange, path, id } ) {
 						icon={ uiIcon( 'plus-alt2' ) }
 						text={
 							settings.button_label ||
-							__( 'Add row', 'custom-fields-meta-box' )
+							__( 'Add row', 'cfmb-kit' )
 						}
 						label={ __(
 							'Choose a layout for the new row',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						toggleProps={ {
 							variant: 'secondary',
@@ -911,7 +911,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 								'Paste %d row',
 								'Paste %d rows',
 								clipboard.rows.length,
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							clipboard.rows.length
 						) }
@@ -919,7 +919,7 @@ export default function Rows( { field, value, onChange, path, id } ) {
 				) }
 				{ full && (
 					<span className="cfmb-rows__limit">
-						{ __( 'Row limit reached.', 'custom-fields-meta-box' ) }
+						{ __( 'Row limit reached.', 'cfmb-kit' ) }
 					</span>
 				) }
 			</div>

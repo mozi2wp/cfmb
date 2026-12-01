@@ -33,7 +33,7 @@ class Group_Field extends Structure_Base {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Group', 'custom-fields-meta-box' );
+		return __( 'Group', 'cfmb-kit' );
 	}
 
 	/**
@@ -54,13 +54,13 @@ class Group_Field extends Structure_Base {
 		return array(
 			$this->setting(
 				'display',
-				__( 'Display', 'custom-fields-meta-box' ),
+				__( 'Display', 'cfmb-kit' ),
 				'select',
 				'box',
 				array(
 					'options' => array(
-						'box'   => __( 'In a box', 'custom-fields-meta-box' ),
-						'plain' => __( 'Plain, like other fields', 'custom-fields-meta-box' ),
+						'box'   => __( 'In a box', 'cfmb-kit' ),
+						'plain' => __( 'Plain, like other fields', 'cfmb-kit' ),
 					),
 				)
 			),

@@ -25,7 +25,7 @@ export default function Map( props ) {
 			<div className="cfmb-map__inputs">
 				<div className="cfmb-map__address">
 					<label htmlFor={ id }>
-						{ __( 'Address', 'custom-fields-meta-box' ) }
+						{ __( 'Address', 'cfmb-kit' ) }
 					</label>
 					<input
 						id={ id }
@@ -39,7 +39,7 @@ export default function Map( props ) {
 				</div>
 				<div className="cfmb-map__coordinate">
 					<label htmlFor={ `${ id }-lat` }>
-						{ __( 'Latitude', 'custom-fields-meta-box' ) }
+						{ __( 'Latitude', 'cfmb-kit' ) }
 					</label>
 					<input
 						id={ `${ id }-lat` }
@@ -54,7 +54,7 @@ export default function Map( props ) {
 				</div>
 				<div className="cfmb-map__coordinate">
 					<label htmlFor={ `${ id }-lng` }>
-						{ __( 'Longitude', 'custom-fields-meta-box' ) }
+						{ __( 'Longitude', 'cfmb-kit' ) }
 					</label>
 					<input
 						id={ `${ id }-lng` }

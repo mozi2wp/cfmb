@@ -40,7 +40,7 @@ function labelFor( name, context ) {
 		: sprintf(
 				/* translators: %s: name */ __(
 					'Field: %s',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				name
 		  );
@@ -49,7 +49,7 @@ function labelFor( name, context ) {
 if ( typeof registerBlockBindingsSource === 'function' ) {
 	registerBlockBindingsSource( {
 		name: 'cfmb/field',
-		label: __( 'CFMB fields', 'custom-fields-meta-box' ),
+		label: __( 'CFMB fields', 'cfmb-kit' ),
 		usesContext: [ 'postId', 'postType' ],
 
 		getValues( args ) {

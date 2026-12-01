@@ -71,7 +71,7 @@ class Assets {
 			$dependencies = array_merge( $asset['dependencies'], self::EXTRA_DEPENDENCIES[ $bundle ] ?? array() );
 
 			wp_register_script( $handle, CFMB_URL . "build/{$bundle}.js", $dependencies, $asset['version'], true );
-			wp_set_script_translations( $handle, 'custom-fields-meta-box' );
+			wp_set_script_translations( $handle, 'cfmb-kit' );
 
 			if ( file_exists( CFMB_DIR . "build/{$bundle}.css" ) ) {
 				// The PHP screens use plain admin markup, so they skip the components stylesheet.

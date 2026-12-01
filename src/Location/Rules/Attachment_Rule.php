@@ -32,7 +32,7 @@ class Attachment_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Attachment', 'custom-fields-meta-box' );
+		return __( 'Attachment', 'cfmb-kit' );
 	}
 
 	/**
@@ -41,7 +41,7 @@ class Attachment_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function category(): string {
-		return __( 'Forms', 'custom-fields-meta-box' );
+		return __( 'Forms', 'cfmb-kit' );
 	}
 
 	/**
@@ -51,12 +51,12 @@ class Attachment_Rule extends Abstract_Rule {
 	 */
 	public function choices(): array {
 		return array(
-			self::ALL     => __( 'All media', 'custom-fields-meta-box' ),
-			'image'       => __( 'Images', 'custom-fields-meta-box' ),
-			'video'       => __( 'Videos', 'custom-fields-meta-box' ),
-			'audio'       => __( 'Audio', 'custom-fields-meta-box' ),
-			'application' => __( 'Documents and other files', 'custom-fields-meta-box' ),
-			'text'        => __( 'Text files', 'custom-fields-meta-box' ),
+			self::ALL     => __( 'All media', 'cfmb-kit' ),
+			'image'       => __( 'Images', 'cfmb-kit' ),
+			'video'       => __( 'Videos', 'cfmb-kit' ),
+			'audio'       => __( 'Audio', 'cfmb-kit' ),
+			'application' => __( 'Documents and other files', 'cfmb-kit' ),
+			'text'        => __( 'Text files', 'cfmb-kit' ),
 		);
 	}
 

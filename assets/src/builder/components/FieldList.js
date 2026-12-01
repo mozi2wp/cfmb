@@ -159,9 +159,9 @@ export default function FieldList( {
 		speak(
 			sprintf(
 				/* translators: 1: field label, 2: new position */
-				__( '%1$s moved to position %2$d.', 'custom-fields-meta-box' ),
+				__( '%1$s moved to position %2$d.', 'cfmb-kit' ),
 				fields[ index ].label ||
-					__( '(no label)', 'custom-fields-meta-box' ),
+					__( '(no label)', 'cfmb-kit' ),
 				target + 1
 			)
 		);
@@ -176,7 +176,7 @@ export default function FieldList( {
 				? sprintf(
 						/* translators: %s: source label */ __(
 							'%s (copy)',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						source.label
 				  )
@@ -205,13 +205,13 @@ export default function FieldList( {
 			sprintf(
 				/* translators: %s: value */ __(
 					'"%s" removed. Save to make it final.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
-				removed.label || __( '(no label)', 'custom-fields-meta-box' )
+				removed.label || __( '(no label)', 'cfmb-kit' )
 			),
 			[
 				{
-					label: __( 'Undo', 'custom-fields-meta-box' ),
+					label: __( 'Undo', 'cfmb-kit' ),
 					onClick: () =>
 						setFields( ( current ) => {
 							if (
@@ -364,7 +364,7 @@ export default function FieldList( {
 						{ emptyText ||
 							__(
 								'No fields yet. Add the first one, like "Subtitle" or "Price".',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 					</p>
 				</div>
@@ -403,8 +403,8 @@ export default function FieldList( {
 					onClick={ add }
 				>
 					{ depth > 0
-						? __( 'Add sub-field', 'custom-fields-meta-box' )
-						: __( 'Add field', 'custom-fields-meta-box' ) }
+						? __( 'Add sub-field', 'cfmb-kit' )
+						: __( 'Add field', 'cfmb-kit' ) }
 				</Button>
 			</div>
 		</div>

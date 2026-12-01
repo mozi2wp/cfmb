@@ -42,7 +42,7 @@ export default function ContentList( { kind, navigate } ) {
 					error.message ||
 						__(
 							'The list could not be loaded.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						)
 				)
 			);
@@ -62,7 +62,7 @@ export default function ContentList( { kind, navigate } ) {
 				error.message ||
 					__(
 						'That did not work. Please try again.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 			);
 		} finally {
@@ -85,11 +85,11 @@ export default function ContentList( { kind, navigate } ) {
 			snackbar(
 				saved.active
 					? /* translators: %s: title */ sprintf(
-							__( '"%s" is active.', 'custom-fields-meta-box' ),
+							__( '"%s" is active.', 'cfmb-kit' ),
 							saved.title
 					  )
 					: /* translators: %s: title */ sprintf(
-							__( '"%s" is inactive.', 'custom-fields-meta-box' ),
+							__( '"%s" is inactive.', 'cfmb-kit' ),
 							saved.title
 					  )
 			);
@@ -102,7 +102,7 @@ export default function ContentList( { kind, navigate } ) {
 			snackbar(
 				__(
 					'Copy created. It stays inactive until you turn it on.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				)
 			);
 		} );
@@ -121,7 +121,7 @@ export default function ContentList( { kind, navigate } ) {
 				sprintf(
 					/* translators: %s: item title */ __(
 						'"%s" imported. You can edit it here now.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					item.title
 				)
@@ -139,13 +139,13 @@ export default function ContentList( { kind, navigate } ) {
 				sprintf(
 					/* translators: %s: item title */ __(
 						'"%s" moved to the trash. Its content stays in the database.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					item.title
 				),
 				[
 					{
-						label: __( 'Undo', 'custom-fields-meta-box' ),
+						label: __( 'Undo', 'cfmb-kit' ),
 						onClick: () =>
 							run( item.key, async () => {
 								await restoreContent( kind.kind, item.key );
@@ -167,7 +167,7 @@ export default function ContentList( { kind, navigate } ) {
 				sprintf(
 					/* translators: %s: item title */ __(
 						'"%s" restored.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					item.title
 				)
@@ -186,7 +186,7 @@ export default function ContentList( { kind, navigate } ) {
 				sprintf(
 					/* translators: %s: item title */ __(
 						'"%s" deleted.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					item.title
 				)
@@ -212,7 +212,7 @@ export default function ContentList( { kind, navigate } ) {
 						aria-current={ view === 'any' ? 'page' : undefined }
 						onClick={ () => setView( 'any' ) }
 					>
-						{ __( 'All', 'custom-fields-meta-box' ) }
+						{ __( 'All', 'cfmb-kit' ) }
 					</Button>
 					{ ' | ' }
 				</li>
@@ -223,7 +223,7 @@ export default function ContentList( { kind, navigate } ) {
 						aria-current={ view === 'trash' ? 'page' : undefined }
 						onClick={ () => setView( 'trash' ) }
 					>
-						{ __( 'Trash', 'custom-fields-meta-box' ) }
+						{ __( 'Trash', 'cfmb-kit' ) }
 					</Button>
 				</li>
 			</ul>
@@ -234,7 +234,7 @@ export default function ContentList( { kind, navigate } ) {
 					isDismissible={ false }
 					actions={ [
 						{
-							label: __( 'Try again', 'custom-fields-meta-box' ),
+							label: __( 'Try again', 'cfmb-kit' ),
 							onClick: load,
 						},
 					] }
@@ -245,7 +245,7 @@ export default function ContentList( { kind, navigate } ) {
 
 			{ ! items && ! loadError && (
 				<div className="cfmb-list__loading">
-					<Spinner /> { __( 'Loading…', 'custom-fields-meta-box' ) }
+					<Spinner /> { __( 'Loading…', 'cfmb-kit' ) }
 				</div>
 			) }
 
@@ -255,7 +255,7 @@ export default function ContentList( { kind, navigate } ) {
 						<p>
 							{ __(
 								'The trash is empty.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</p>
 					) : (
@@ -291,7 +291,7 @@ export default function ContentList( { kind, navigate } ) {
 							<th scope="col">{ names.name_label }</th>
 							{ view !== 'trash' && (
 								<th scope="col" className="cfmb-list__narrow">
-									{ __( 'Active', 'custom-fields-meta-box' ) }
+									{ __( 'Active', 'cfmb-kit' ) }
 								</th>
 							) }
 						</tr>
@@ -335,7 +335,7 @@ export default function ContentList( { kind, navigate } ) {
 												>
 													{ __(
 														'Restore',
-														'custom-fields-meta-box'
+														'cfmb-kit'
 													) }
 												</Button>
 												<Button
@@ -347,7 +347,7 @@ export default function ContentList( { kind, navigate } ) {
 												>
 													{ __(
 														'Delete permanently',
-														'custom-fields-meta-box'
+														'cfmb-kit'
 													) }
 												</Button>
 											</>
@@ -362,11 +362,11 @@ export default function ContentList( { kind, navigate } ) {
 													{ local( item )
 														? __(
 																'View',
-																'custom-fields-meta-box'
+																'cfmb-kit'
 														  )
 														: __(
 																'Edit',
-																'custom-fields-meta-box'
+																'cfmb-kit'
 														  ) }
 												</Button>
 												{ local( item ) && (
@@ -378,7 +378,7 @@ export default function ContentList( { kind, navigate } ) {
 													>
 														{ __(
 															'Import to edit',
-															'custom-fields-meta-box'
+															'cfmb-kit'
 														) }
 													</Button>
 												) }
@@ -390,7 +390,7 @@ export default function ContentList( { kind, navigate } ) {
 												>
 													{ __(
 														'Duplicate',
-														'custom-fields-meta-box'
+														'cfmb-kit'
 													) }
 												</Button>
 												{ ! local( item ) && (
@@ -403,7 +403,7 @@ export default function ContentList( { kind, navigate } ) {
 													>
 														{ __(
 															'Trash',
-															'custom-fields-meta-box'
+															'cfmb-kit'
 														) }
 													</Button>
 												) }
@@ -427,7 +427,7 @@ export default function ContentList( { kind, navigate } ) {
 												sprintf(
 													/* translators: %s: item title */ __(
 														'Turn "%s" on',
-														'custom-fields-meta-box'
+														'cfmb-kit'
 													),
 													item.title
 												)
@@ -448,11 +448,11 @@ export default function ContentList( { kind, navigate } ) {
 				<ConfirmModal
 					title={ __(
 						'Delete permanently?',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					confirmLabel={ __(
 						'Delete permanently',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					isDestructive
 					onConfirm={ () => deleteForever( confirmDelete ) }
@@ -463,7 +463,7 @@ export default function ContentList( { kind, navigate } ) {
 							/* translators: %s: title */
 							__(
 								'"%s" will be deleted for good, along with its sync file in uploads. Posts, terms and values made with it stay in the database.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							confirmDelete.title
 						) }

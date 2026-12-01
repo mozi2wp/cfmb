@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Reads and writes raw field values for one object.
  *
- * Meta storage is the default. CFMB Pro's Table Storage implements this
+ * Meta storage is the default. CFMB Kit Pro's Table Storage implements this
  * same interface and is selected through the `cfmb/storage/store` filter.
  */
 interface Value_Store {

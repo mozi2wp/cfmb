@@ -9,7 +9,7 @@ import { rulesByParam } from '../config';
  */
 export default function locationSummary( location ) {
 	if ( ! Array.isArray( location ) || ! location.length ) {
-		return __( 'Not shown anywhere', 'custom-fields-meta-box' );
+		return __( 'Not shown anywhere', 'cfmb-kit' );
 	}
 
 	const sets = location.map( ( rules ) =>
@@ -21,14 +21,14 @@ export default function locationSummary( location ) {
 				);
 				return sprintf(
 					/* translators: 1: rule name, 2: operator, 3: value */
-					__( '%1$s %2$s %3$s', 'custom-fields-meta-box' ),
+					__( '%1$s %2$s %3$s', 'cfmb-kit' ),
 					type?.label || rule.param,
 					operator?.label || rule.operator,
 					rule.value
 				);
 			} )
-			.join( ` ${ __( 'and', 'custom-fields-meta-box' ) } ` )
+			.join( ` ${ __( 'and', 'cfmb-kit' ) } ` )
 	);
 
-	return sets.join( ` ${ __( 'or', 'custom-fields-meta-box' ) } ` );
+	return sets.join( ` ${ __( 'or', 'cfmb-kit' ) } ` );
 }

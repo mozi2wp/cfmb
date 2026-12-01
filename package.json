@@ -1,5 +1,5 @@
 {
-	"name": "custom-fields-meta-box",
+	"name": "cfmb-kit",
 	"version": "1.0.0",
 	"private": true,
 	"description": "Custom fields, meta boxes and content modeling for WordPress.",
@@ -18,7 +18,7 @@
 		"env": "wp-env",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"release": "composer install --no-dev --optimize-autoloader --no-scripts && npm run build && wp-scripts plugin-zip && composer install",
-		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/custom-fields-meta-box vendor/bin/phpunit"
+		"test:php": "wp-env run tests-cli --env-cwd=wp-content/plugins/cfmb-kit vendor/bin/phpunit"
 	},
 	"devDependencies": {
 		"@fortawesome/fontawesome-free": "^6.7.2",
@@ -36,7 +36,7 @@
 		"src",
 		"vendor/autoload.php",
 		"vendor/composer",
-		"custom-fields-meta-box.php",
+		"cfmb-kit.php",
 		"uninstall.php",
 		"composer.json",
 		"readme.txt",

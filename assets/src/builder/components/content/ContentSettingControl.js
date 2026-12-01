@@ -26,7 +26,7 @@ function LabelsControl( { setting, value, onChange, singular, plural } ) {
 			label={ setting.label }
 			help={ __(
 				'Leave a label empty to build it from the singular and plural names.',
-				'custom-fields-meta-box'
+				'cfmb-kit'
 			) }
 			className="cfmb-setting cfmb-setting--labels"
 		>
@@ -98,7 +98,7 @@ function FreeCheckboxes( { setting, value, onChange } ) {
 				value: item,
 				label: `${ item } ${ __(
 					'(not registered)',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }`,
 			} );
 		}

@@ -87,16 +87,16 @@ class Beaver {
 			return;
 		}
 
-		FLPageData::add_group( self::GROUP, array( 'label' => __( 'CFMB', 'custom-fields-meta-box' ) ) );
+		FLPageData::add_group( self::GROUP, array( 'label' => __( 'CFMB', 'cfmb-kit' ) ) );
 
 		$labels = array(
-			'cfmb_field'   => __( 'CFMB Field', 'custom-fields-meta-box' ),
-			'cfmb_url'     => __( 'CFMB URL', 'custom-fields-meta-box' ),
-			'cfmb_image'   => __( 'CFMB Image', 'custom-fields-meta-box' ),
-			'cfmb_gallery' => __( 'CFMB Gallery', 'custom-fields-meta-box' ),
-			'cfmb_number'  => __( 'CFMB Number', 'custom-fields-meta-box' ),
-			'cfmb_color'   => __( 'CFMB Color', 'custom-fields-meta-box' ),
-			'cfmb_date'    => __( 'CFMB Date', 'custom-fields-meta-box' ),
+			'cfmb_field'   => __( 'CFMB Field', 'cfmb-kit' ),
+			'cfmb_url'     => __( 'CFMB URL', 'cfmb-kit' ),
+			'cfmb_image'   => __( 'CFMB Image', 'cfmb-kit' ),
+			'cfmb_gallery' => __( 'CFMB Gallery', 'cfmb-kit' ),
+			'cfmb_number'  => __( 'CFMB Number', 'cfmb-kit' ),
+			'cfmb_color'   => __( 'CFMB Color', 'cfmb-kit' ),
+			'cfmb_date'    => __( 'CFMB Date', 'cfmb-kit' ),
 		);
 
 		foreach ( self::PROPERTIES as $name => $property ) {
@@ -278,12 +278,12 @@ class Beaver {
 		$settings = array(
 			'cfmb_field'  => array(
 				'type'    => 'select',
-				'label'   => __( 'Field', 'custom-fields-meta-box' ),
+				'label'   => __( 'Field', 'cfmb-kit' ),
 				'options' => $choices,
 			),
 			'cfmb_source' => array(
 				'type'    => 'select',
-				'label'   => __( 'Read from', 'custom-fields-meta-box' ),
+				'label'   => __( 'Read from', 'cfmb-kit' ),
 				'default' => '',
 				'options' => Field_Catalog::sources(),
 				'toggle'  => array(
@@ -293,34 +293,34 @@ class Beaver {
 			),
 			'cfmb_object' => array(
 				'type'        => 'text',
-				'label'       => __( 'Object', 'custom-fields-meta-box' ),
-				'description' => __( 'Options page ID, or post_12, term_5, user_3.', 'custom-fields-meta-box' ),
+				'label'       => __( 'Object', 'cfmb-kit' ),
+				'description' => __( 'Options page ID, or post_12, term_5, user_3.', 'cfmb-kit' ),
 			),
 		);
 
 		if ( in_array( $kind, array( 'text', 'date' ), true ) ) {
 			$settings['cfmb_before'] = array(
 				'type'  => 'text',
-				'label' => __( 'Before', 'custom-fields-meta-box' ),
+				'label' => __( 'Before', 'cfmb-kit' ),
 			);
 			$settings['cfmb_after']  = array(
 				'type'  => 'text',
-				'label' => __( 'After', 'custom-fields-meta-box' ),
+				'label' => __( 'After', 'cfmb-kit' ),
 			);
 		}
 
 		if ( 'date' === $kind ) {
 			$settings['cfmb_format'] = array(
 				'type'        => 'text',
-				'label'       => __( 'Date format', 'custom-fields-meta-box' ),
-				'description' => __( 'A PHP date format. Leave empty for the field\'s own.', 'custom-fields-meta-box' ),
+				'label'       => __( 'Date format', 'cfmb-kit' ),
+				'description' => __( 'A PHP date format. Leave empty for the field\'s own.', 'cfmb-kit' ),
 			);
 		}
 
 		if ( in_array( $kind, array( 'image', 'url' ), true ) ) {
 			$settings['cfmb_size'] = array(
 				'type'    => 'text',
-				'label'   => __( 'Image size', 'custom-fields-meta-box' ),
+				'label'   => __( 'Image size', 'cfmb-kit' ),
 				'default' => 'full',
 			);
 		}

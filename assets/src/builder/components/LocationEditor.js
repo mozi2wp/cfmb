@@ -63,7 +63,7 @@ function RuleValue( { rule, onChange } ) {
 		return (
 			<TextControl
 				{ ...common }
-				label={ __( 'Value', 'custom-fields-meta-box' ) }
+				label={ __( 'Value', 'cfmb-kit' ) }
 				hideLabelFromVision
 				value={ rule.value }
 				onChange={ onChange }
@@ -78,7 +78,7 @@ function RuleValue( { rule, onChange } ) {
 	return (
 		<SelectControl
 			{ ...common }
-			label={ __( 'Value', 'custom-fields-meta-box' ) }
+			label={ __( 'Value', 'cfmb-kit' ) }
 			hideLabelFromVision
 			value={ rule.value }
 			options={ [
@@ -108,7 +108,7 @@ function ParamSelect( { value, onChange } ) {
 	return (
 		<SelectControl
 			{ ...common }
-			label={ __( 'Rule', 'custom-fields-meta-box' ) }
+			label={ __( 'Rule', 'cfmb-kit' ) }
 			hideLabelFromVision
 			value={ value }
 			onChange={ onChange }
@@ -151,7 +151,7 @@ export default function LocationEditor( { location, onChange } ) {
 				<Notice status="warning" isDismissible={ false }>
 					{ __(
 						'This group has no location rules, so it does not show on any screen yet.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				</Notice>
 			) }
@@ -161,9 +161,9 @@ export default function LocationEditor( { location, onChange } ) {
 						{ setIndex === 0
 							? __(
 									'Show this group when',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  )
-							: __( 'or when', 'custom-fields-meta-box' ) }
+							: __( 'or when', 'cfmb-kit' ) }
 					</p>
 					{ set.map( ( rule, ruleIndex ) => {
 						const type = rulesByParam[ rule.param ];
@@ -173,7 +173,7 @@ export default function LocationEditor( { location, onChange } ) {
 									<span className="cfmb-rules__joiner">
 										{ __(
 											'and',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										) }
 									</span>
 								) }
@@ -191,7 +191,7 @@ export default function LocationEditor( { location, onChange } ) {
 									{ ...common }
 									label={ __(
 										'Comparison',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 									hideLabelFromVision
 									value={ rule.operator }
@@ -220,7 +220,7 @@ export default function LocationEditor( { location, onChange } ) {
 									icon={ uiIcon( 'no-alt' ) }
 									label={ __(
 										'Remove rule',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 									size="compact"
 									onClick={ () =>
@@ -252,7 +252,7 @@ export default function LocationEditor( { location, onChange } ) {
 							)
 						}
 					>
-						{ __( 'Add "and" rule', 'custom-fields-meta-box' ) }
+						{ __( 'Add "and" rule', 'cfmb-kit' ) }
 					</Button>
 				</div>
 			) ) }
@@ -263,8 +263,8 @@ export default function LocationEditor( { location, onChange } ) {
 				}
 			>
 				{ sets.length
-					? __( 'Add "or" group', 'custom-fields-meta-box' )
-					: __( 'Add a rule', 'custom-fields-meta-box' ) }
+					? __( 'Add "or" group', 'cfmb-kit' )
+					: __( 'Add a rule', 'cfmb-kit' ) }
 			</Button>
 		</div>
 	);

@@ -45,6 +45,147 @@ function cfmb_admin_capability(): string {
 }
 
 /**
+ * HTML tags and attributes allowed in field output printed by CFMB.
+ *
+ * The post allow-list, plus embeds (iframe), inline SVG icons and, in the
+ * "builder" context, the markup page builders print for saved templates
+ * (form controls, media and the template's own style tags).
+ *
+ * @param string $context "field" for field values, "builder" for page builder loops.
+ * @return array<string, array<string, bool>>
+ */
+function cfmb_kses_allowed_html( string $context = 'field' ): array {
+	$allowed = wp_kses_allowed_html( 'post' );
+	$common  = array(
+		'class'       => true,
+		'id'          => true,
+		'style'       => true,
+		'role'        => true,
+		'aria-hidden' => true,
+		'aria-label'  => true,
+	);
+
+	$allowed['iframe'] = array_merge(
+		$common,
+		array(
+			'src'             => true,
+			'width'           => true,
+			'height'          => true,
+			'title'           => true,
+			'frameborder'     => true,
+			'allow'           => true,
+			'allowfullscreen' => true,
+			'loading'         => true,
+			'referrerpolicy'  => true,
+			'sandbox'         => true,
+			'name'            => true,
+			'scrolling'       => true,
+			'marginwidth'     => true,
+			'marginheight'    => true,
+			'security'        => true,
+			'data-*'          => true,
+		)
+	);
+
+	foreach ( \CFMB\Admin\Ui_Icons::allowed_html() as $tag => $attributes ) {
+		$allowed[ $tag ] = array_merge( $allowed[ $tag ] ?? array(), $common, $attributes );
+	}
+
+	$allowed['svg']   = array_merge( $allowed['svg'], array( 'viewbox' => true, 'preserveaspectratio' => true, 'version' => true ) );
+	$allowed['g']     = array_merge( $common, array( 'fill' => true, 'transform' => true, 'opacity' => true ) );
+	$allowed['title'] = array();
+	$allowed['defs']  = array();
+	$allowed['use']   = array( 'href' => true, 'xlink:href' => true );
+
+	if ( 'builder' === $context ) {
+		$control = array_merge(
+			$common,
+			array(
+				'name'        => true,
+				'value'       => true,
+				'type'        => true,
+				'placeholder' => true,
+				'required'    => true,
+				'checked'     => true,
+				'selected'    => true,
+				'disabled'    => true,
+				'multiple'    => true,
+				'for'         => true,
+				'action'      => true,
+				'method'      => true,
+				'min'         => true,
+				'max'         => true,
+				'step'        => true,
+				'rows'        => true,
+				'cols'        => true,
+			)
+		);
+
+		foreach ( array( 'form', 'input', 'select', 'option', 'optgroup', 'textarea', 'button', 'label', 'fieldset', 'legend' ) as $tag ) {
+			$allowed[ $tag ] = array_merge( $allowed[ $tag ] ?? array(), $control );
+		}
+
+		foreach ( array( 'video', 'audio', 'source', 'track', 'picture' ) as $tag ) {
+			$allowed[ $tag ] = array_merge(
+				$allowed[ $tag ] ?? array(),
+				$common,
+				array(
+					'src'         => true,
+					'srcset'      => true,
+					'sizes'       => true,
+					'type'        => true,
+					'media'       => true,
+					'poster'      => true,
+					'controls'    => true,
+					'autoplay'    => true,
+					'muted'       => true,
+					'loop'        => true,
+					'playsinline' => true,
+					'preload'     => true,
+					'kind'        => true,
+					'label'       => true,
+					'srclang'     => true,
+					'width'       => true,
+					'height'      => true,
+				)
+			);
+		}
+
+		$allowed['style'] = array(
+			'id'    => true,
+			'media' => true,
+			'type'  => true,
+		);
+		$allowed['link']  = array(
+			'id'    => true,
+			'rel'   => true,
+			'href'  => true,
+			'media' => true,
+			'type'  => true,
+		);
+	}
+
+	/**
+	 * Filter the HTML allowed in field output.
+	 *
+	 * @param array<string, array<string, bool>> $allowed Allowed tags and attributes.
+	 * @param string                             $context "field" or "builder".
+	 */
+	return (array) apply_filters( 'cfmb/kses_allowed_html', $allowed, $context );
+}
+
+/**
+ * Escape field output with cfmb_kses_allowed_html().
+ *
+ * @param string $html    HTML to print.
+ * @param string $context "field" or "builder".
+ * @return string
+ */
+function cfmb_kses( string $html, string $context = 'field' ): string {
+	return wp_kses( $html, cfmb_kses_allowed_html( $context ) );
+}
+
+/**
  * Get a field value.
  *
  * @param string $name   Field name.
@@ -80,7 +221,7 @@ function cfmb_get_field( string $name, $object = null, bool $format = true ) {
  * @return void
  */
 function cfmb_the_field( string $name, $object = null ): void {
-	echo cfmb_get_field_html( $name, $object ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the field type's display().
+	echo wp_kses( cfmb_get_field_html( $name, $object ), cfmb_kses_allowed_html() );
 }
 
 /**
@@ -301,7 +442,7 @@ function cfmb_the_sub_field( string $name ): void {
 	$type  = $field ? cfmb()->get( Field_Values::class )->type_of( $field ) : null;
 
 	if ( $type ) {
-		echo $type->display( $value, $field ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by the field type's display().
+		echo wp_kses( (string) $type->display( $value, $field ), cfmb_kses_allowed_html() );
 		return;
 	}
 

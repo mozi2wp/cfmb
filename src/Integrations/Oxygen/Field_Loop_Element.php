@@ -40,7 +40,7 @@ class Field_Loop_Element extends OxyEl {
 	 * @return string
 	 */
 	public function name() {
-		return __( 'Field Loop', 'custom-fields-meta-box' );
+		return __( 'Field Loop', 'cfmb-kit' );
 	}
 
 	/**
@@ -75,7 +75,7 @@ class Field_Loop_Element extends OxyEl {
 		$this->addOptionControl(
 			array(
 				'type' => 'dropdown',
-				'name' => __( 'Loop over', 'custom-fields-meta-box' ),
+				'name' => __( 'Loop over', 'cfmb-kit' ),
 				'slug' => 'cfmb_field',
 			)
 		)->setValue( cfmb()->get( Field_Catalog::class )->flat( 'loop' ) );
@@ -83,20 +83,20 @@ class Field_Loop_Element extends OxyEl {
 		$this->addOptionControl(
 			array(
 				'type'    => 'dropdown',
-				'name'    => __( 'Read from', 'custom-fields-meta-box' ),
+				'name'    => __( 'Read from', 'cfmb-kit' ),
 				'slug'    => 'cfmb_source',
 				'default' => 'current',
 			)
 		)->setValue( $sources );
 
 		foreach ( array(
-			'cfmb_object'  => __( 'Object (options page ID, post_12, term_5, user_3)', 'custom-fields-meta-box' ),
-			'cfmb_layouts' => __( 'Only these Stacks layouts (comma separated)', 'custom-fields-meta-box' ),
-			'cfmb_limit'   => __( 'Number of items (0 for all)', 'custom-fields-meta-box' ),
-			'cfmb_offset'  => __( 'Skip first', 'custom-fields-meta-box' ),
-			'cfmb_empty'   => __( 'Text when there are no items', 'custom-fields-meta-box' ),
-			'cfmb_columns' => __( 'Columns (1-6)', 'custom-fields-meta-box' ),
-			'cfmb_gap'     => __( 'Gap (CSS length)', 'custom-fields-meta-box' ),
+			'cfmb_object'  => __( 'Object (options page ID, post_12, term_5, user_3)', 'cfmb-kit' ),
+			'cfmb_layouts' => __( 'Only these Stacks layouts (comma separated)', 'cfmb-kit' ),
+			'cfmb_limit'   => __( 'Number of items (0 for all)', 'cfmb-kit' ),
+			'cfmb_offset'  => __( 'Skip first', 'cfmb-kit' ),
+			'cfmb_empty'   => __( 'Text when there are no items', 'cfmb-kit' ),
+			'cfmb_columns' => __( 'Columns (1-6)', 'cfmb-kit' ),
+			'cfmb_gap'     => __( 'Gap (CSS length)', 'cfmb-kit' ),
 		) as $slug => $label ) {
 			$this->addOptionControl(
 				array(
@@ -134,7 +134,7 @@ class Field_Loop_Element extends OxyEl {
 		);
 
 		if ( ! $items ) {
-			echo Loop_Markup::empty( (string) ( $o['cfmb_empty'] ?? '' ), $editing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Loop_Markup.
+			echo wp_kses_post( Loop_Markup::empty( (string) ( $o['cfmb_empty'] ?? '' ), $editing ) );
 
 			return;
 		}
@@ -144,6 +144,6 @@ class Field_Loop_Element extends OxyEl {
 			static fn(): string => Loop_Markup::item( do_shortcode( $content ) )
 		);
 
-		echo Loop_Markup::grid( $html, (int) ( $o['cfmb_columns'] ?? 1 ), (string) ( $o['cfmb_gap'] ?? '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Wrapper escaped in Loop_Markup; children rendered by Oxygen.
+		echo wp_kses( Loop_Markup::grid( $html, (int) ( $o['cfmb_columns'] ?? 1 ), (string) ( $o['cfmb_gap'] ?? '' ) ), cfmb_kses_allowed_html( 'builder' ) );
 	}
 }

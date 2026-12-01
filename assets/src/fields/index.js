@@ -82,7 +82,7 @@ function announce( invalid ) {
 			/* translators: %s: field label */
 			__(
 				'Some fields need attention, starting with "%s".',
-				'custom-fields-meta-box'
+				'cfmb-kit'
 			),
 			invalid[ 0 ].field.label || invalid[ 0 ].group
 		),
@@ -183,7 +183,7 @@ function watchBlockEditor() {
 			data.dispatch( 'core/notices' ).createWarningNotice(
 				__(
 					'Some fields need attention before this can be published.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				{
 					id: NOTICE_ID,
@@ -192,7 +192,7 @@ function watchBlockEditor() {
 						{
 							label: __(
 								'Show fields',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							onClick: () => {
 								const current = registry.invalid( true );
@@ -315,7 +315,7 @@ function mount( container ) {
 
 	let config;
 	try {
-		config = JSON.parse( configNode.textContent );
+		config = JSON.parse( configNode.dataset.cfmbConfig ?? configNode.textContent );
 	} catch ( error ) {
 		return;
 	}

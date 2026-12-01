@@ -104,21 +104,28 @@ class Form_Saver {
 	 * @return void
 	 */
 	public function save_post( $post_id, $post ): void {
-		if ( ! $this->has_submission() || wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
+		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION ) ) {
+			return;
+		}
+
+		if ( ! isset( $_POST['cfmb_values'] ) || wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
 			return;
 		}
 
 		// Other code may insert posts while this request runs; only save the post the form was for.
-		$form_post = isset( $_POST['post_ID'] ) ? absint( $_POST['post_ID'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in can_save().
-		if ( $form_post !== (int) $post_id || ! $this->can_save( current_user_can( 'edit_post', $post_id ) ) ) {
+		$form_post = isset( $_POST['post_ID'] ) ? absint( wp_unslash( $_POST['post_ID'] ) ) : 0;
+		if ( $form_post !== (int) $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
+
+		// Each entry is a JSON string per group; every value inside is sanitized per field in save().
+		$groups = isset( $_POST['cfmb_values'] ) && is_array( $_POST['cfmb_values'] ) ? self::decode_groups( wp_unslash( $_POST['cfmb_values'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded here, sanitized per field in save().
 
 		// Drafts are work in progress; required fields are enforced once the post goes live.
 		$enforce = ! in_array( get_post_status( $post_id ), array( 'draft', 'auto-draft', 'pending' ), true );
 		$ref     = new Object_Ref( Object_Ref::POST, (int) $post_id );
 
-		Save_Errors::remember( $ref, $this->save( $ref, Context::for_post( (int) $post_id, $post->post_type ), $enforce ) );
+		Save_Errors::remember( $ref, $this->save( $ref, Context::for_post( (int) $post_id, $post->post_type ), $enforce, $groups ) );
 	}
 
 	/**
@@ -130,12 +137,19 @@ class Form_Saver {
 	 * @return void
 	 */
 	public function save_term( $term_id, $tt_id, $taxonomy ): void {
-		if ( ! $this->has_submission() || ! $this->can_save( current_user_can( 'edit_term', $term_id ) ) ) {
+		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION ) ) {
 			return;
 		}
 
+		if ( ! isset( $_POST['cfmb_values'] ) || ! current_user_can( 'edit_term', $term_id ) ) {
+			return;
+		}
+
+		// Each entry is a JSON string per group; every value inside is sanitized per field in save().
+		$groups = isset( $_POST['cfmb_values'] ) && is_array( $_POST['cfmb_values'] ) ? self::decode_groups( wp_unslash( $_POST['cfmb_values'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded here, sanitized per field in save().
+
 		$ref = new Object_Ref( Object_Ref::TERM, (int) $term_id );
-		Save_Errors::remember( $ref, $this->save( $ref, Context::for_term( (string) $taxonomy, (int) $term_id ) ) );
+		Save_Errors::remember( $ref, $this->save( $ref, Context::for_term( (string) $taxonomy, (int) $term_id ), true, $groups ) );
 	}
 
 	/**
@@ -145,14 +159,21 @@ class Form_Saver {
 	 * @return void
 	 */
 	public function save_user( $user_id ): void {
-		if ( ! $this->has_submission() || ! $this->can_save( current_user_can( 'edit_user', $user_id ) ) ) {
+		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION ) ) {
 			return;
 		}
+
+		if ( ! isset( $_POST['cfmb_values'] ) || ! current_user_can( 'edit_user', $user_id ) ) {
+			return;
+		}
+
+		// Each entry is a JSON string per group; every value inside is sanitized per field in save().
+		$groups = isset( $_POST['cfmb_values'] ) && is_array( $_POST['cfmb_values'] ) ? self::decode_groups( wp_unslash( $_POST['cfmb_values'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded here, sanitized per field in save().
 
 		$form = 'user_register' === current_action() ? 'add' : 'edit';
 		$ref  = new Object_Ref( Object_Ref::USER, (int) $user_id );
 
-		Save_Errors::remember( $ref, $this->save( $ref, Context::for_user( (int) $user_id, $form ) ) );
+		Save_Errors::remember( $ref, $this->save( $ref, Context::for_user( (int) $user_id, $form ), true, $groups ) );
 	}
 
 	/**
@@ -163,14 +184,21 @@ class Form_Saver {
 	 * @return void
 	 */
 	public function save_attachment( $post_id ): void {
-		$form_post = isset( $_POST['post_ID'] ) ? absint( $_POST['post_ID'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in can_save().
-
-		if ( ! $this->has_submission() || $form_post !== (int) $post_id || ! $this->can_save( current_user_can( 'edit_post', $post_id ) ) ) {
+		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION ) ) {
 			return;
 		}
 
+		$form_post = isset( $_POST['post_ID'] ) ? absint( wp_unslash( $_POST['post_ID'] ) ) : 0;
+
+		if ( ! isset( $_POST['cfmb_values'] ) || $form_post !== (int) $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+
+		// Each entry is a JSON string per group; every value inside is sanitized per field in save().
+		$groups = isset( $_POST['cfmb_values'] ) && is_array( $_POST['cfmb_values'] ) ? self::decode_groups( wp_unslash( $_POST['cfmb_values'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded here, sanitized per field in save().
+
 		$ref = new Object_Ref( Object_Ref::POST, (int) $post_id );
-		Save_Errors::remember( $ref, $this->save( $ref, Context::for_attachment( (int) $post_id ) ) );
+		Save_Errors::remember( $ref, $this->save( $ref, Context::for_attachment( (int) $post_id ), true, $groups ) );
 	}
 
 	/**
@@ -180,12 +208,19 @@ class Form_Saver {
 	 * @return void
 	 */
 	public function save_comment( $comment_id ): void {
-		if ( ! $this->has_submission() || ! $this->can_save( current_user_can( 'edit_comment', $comment_id ) ) ) {
+		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION ) ) {
 			return;
 		}
 
+		if ( ! isset( $_POST['cfmb_values'] ) || ! current_user_can( 'edit_comment', $comment_id ) ) {
+			return;
+		}
+
+		// Each entry is a JSON string per group; every value inside is sanitized per field in save().
+		$groups = isset( $_POST['cfmb_values'] ) && is_array( $_POST['cfmb_values'] ) ? self::decode_groups( wp_unslash( $_POST['cfmb_values'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded here, sanitized per field in save().
+
 		$ref = new Object_Ref( Object_Ref::COMMENT, (int) $comment_id );
-		Save_Errors::remember( $ref, $this->save( $ref, Context::for_comment( (int) $comment_id ) ) );
+		Save_Errors::remember( $ref, $this->save( $ref, Context::for_comment( (int) $comment_id ), true, $groups ) );
 	}
 
 	/**
@@ -195,12 +230,19 @@ class Form_Saver {
 	 * @return void
 	 */
 	public function save_menu( $menu_id ): void {
-		if ( ! $this->has_submission() || ! $this->can_save( current_user_can( 'edit_theme_options' ) ) ) {
+		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION ) ) {
 			return;
 		}
 
+		if ( ! isset( $_POST['cfmb_values'] ) || ! current_user_can( 'edit_theme_options' ) ) {
+			return;
+		}
+
+		// Each entry is a JSON string per group; every value inside is sanitized per field in save().
+		$groups = isset( $_POST['cfmb_values'] ) && is_array( $_POST['cfmb_values'] ) ? self::decode_groups( wp_unslash( $_POST['cfmb_values'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded here, sanitized per field in save().
+
 		$ref = new Object_Ref( Object_Ref::TERM, (int) $menu_id );
-		Save_Errors::remember( $ref, $this->save( $ref, Context::for_menu( (int) $menu_id ) ) );
+		Save_Errors::remember( $ref, $this->save( $ref, Context::for_menu( (int) $menu_id ), true, $groups ) );
 	}
 
 	/**
@@ -211,12 +253,20 @@ class Form_Saver {
 	 * @return void
 	 */
 	public function save_menu_item( $menu_id, $item_id ): void {
+		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'edit_theme_options' ) ) {
+			return;
+		}
+
 		// Each entry is a JSON string per group; values are sanitized per field in save().
-		$posted = isset( $_POST[ self::MENU_ITEMS_INPUT ][ $item_id ] ) && is_array( $_POST[ self::MENU_ITEMS_INPUT ][ $item_id ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in can_save().
-			? wp_unslash( $_POST[ self::MENU_ITEMS_INPUT ][ $item_id ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$posted = isset( $_POST[ self::MENU_ITEMS_INPUT ][ $item_id ] ) && is_array( $_POST[ self::MENU_ITEMS_INPUT ][ $item_id ] )
+			? wp_unslash( $_POST[ self::MENU_ITEMS_INPUT ][ $item_id ] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded by decode_groups(), sanitized per field in save().
 			: null;
 
-		if ( null === $posted || ! $this->can_save( current_user_can( 'edit_theme_options' ) ) ) {
+		if ( null === $posted ) {
 			return;
 		}
 
@@ -272,15 +322,24 @@ class Form_Saver {
 	 * @return void
 	 */
 	public function save_options(): void {
-		$id   = isset( $_POST['cfmb_options_page'] ) ? sanitize_key( wp_unslash( $_POST['cfmb_options_page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in can_save().
-		$page = $this->pages->get( $id );
+		$denied = __( 'You are not allowed to change these options, or the page expired. Go back, reload and try again.', 'cfmb-kit' );
 
-		if ( ! $page || ! $this->can_save( current_user_can( $page['capability'] ) ) ) {
-			wp_die( esc_html__( 'You are not allowed to change these options, or the page expired. Go back, reload and try again.', 'custom-fields-meta-box' ), 403 );
+		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION ) ) {
+			wp_die( esc_html( $denied ), 403 );
 		}
 
+		$id   = isset( $_POST['cfmb_options_page'] ) ? sanitize_key( wp_unslash( $_POST['cfmb_options_page'] ) ) : '';
+		$page = $this->pages->get( $id );
+
+		if ( ! $page || ! current_user_can( $page['capability'] ) ) {
+			wp_die( esc_html( $denied ), 403 );
+		}
+
+		// Each entry is a JSON string per group; every value inside is sanitized per field in save().
+		$groups = isset( $_POST['cfmb_values'] ) && is_array( $_POST['cfmb_values'] ) ? self::decode_groups( wp_unslash( $_POST['cfmb_values'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded here, sanitized per field in save().
+
 		$ref    = new Object_Ref( Object_Ref::OPTION, 0, $id );
-		$errors = $this->save( $ref, Context::for_options_page( $id ) );
+		$errors = $this->save( $ref, Context::for_options_page( $id ), true, $groups );
 
 		Save_Errors::remember( $ref, $errors );
 
@@ -299,14 +358,14 @@ class Form_Saver {
 	 * @param Object_Ref                               $ref              Object being saved.
 	 * @param Context                                  $context          Its context.
 	 * @param bool                                     $enforce_required Whether required fields must have a value.
-	 * @param array<string, array<string, mixed>>|null $submissions      Decoded values by group key; null reads cfmb_values from the request.
+	 * @param array<string, array<string, mixed>>|null $submissions      Decoded values by group key; null saves nothing.
 	 * @return array<string, string> Error messages keyed by field key, or by path
 	 *                               (fld_a.2.fld_b) for fields inside rows.
 	 */
 	public function save( Object_Ref $ref, Context $context, bool $enforce_required = true, ?array $submissions = null ): array {
 		$errors = array();
 
-		foreach ( $submissions ?? $this->submitted_groups() as $group_key => $submitted ) {
+		foreach ( $submissions ?? array() as $group_key => $submitted ) {
 			$group = $this->matcher->matching_group( $group_key, $context );
 
 			if ( ! $group ) {
@@ -364,19 +423,6 @@ class Form_Saver {
 	}
 
 	/**
-	 * Decoded submissions keyed by group key. Groups whose input is empty
-	 * (the script never ran) are skipped so nothing is overwritten.
-	 *
-	 * @return array<string, array<string, mixed>>
-	 */
-	private function submitted_groups(): array {
-		// Each entry is a JSON string; every value inside is sanitized per field in save().
-		$raw = isset( $_POST['cfmb_values'] ) && is_array( $_POST['cfmb_values'] ) ? wp_unslash( $_POST['cfmb_values'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-
-		return self::decode_groups( $raw );
-	}
-
-	/**
 	 * Decode posted JSON strings keyed by group key. Empty strings are skipped.
 	 *
 	 * @param array<mixed> $raw Posted strings.
@@ -398,26 +444,5 @@ class Form_Saver {
 		}
 
 		return $out;
-	}
-
-	/**
-	 * Whether the request carries CFMB values.
-	 *
-	 * @return bool
-	 */
-	private function has_submission(): bool {
-		return isset( $_POST['cfmb_values'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Presence check only.
-	}
-
-	/**
-	 * Nonce plus capability.
-	 *
-	 * @param bool $has_capability Result of the capability check for this object.
-	 * @return bool
-	 */
-	private function can_save( bool $has_capability ): bool {
-		$nonce = isset( $_POST[ self::NONCE_NAME ] ) ? sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ) : '';
-
-		return $has_capability && false !== wp_verify_nonce( $nonce, self::NONCE_ACTION );
 	}
 }

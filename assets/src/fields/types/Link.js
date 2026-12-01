@@ -14,7 +14,7 @@ export default function Link( { id, value, onChange, describedBy, field } ) {
 		<div className="cfmb-link" aria-describedby={ describedBy }>
 			<div className="cfmb-link__row">
 				<label className="cfmb-link__label" htmlFor={ id }>
-					{ __( 'Address', 'custom-fields-meta-box' ) }
+					{ __( 'Address', 'cfmb-kit' ) }
 				</label>
 				<input
 					id={ id }
@@ -28,7 +28,7 @@ export default function Link( { id, value, onChange, describedBy, field } ) {
 			</div>
 			<div className="cfmb-link__row">
 				<label className="cfmb-link__label" htmlFor={ `${ id }-text` }>
-					{ __( 'Link text', 'custom-fields-meta-box' ) }
+					{ __( 'Link text', 'cfmb-kit' ) }
 				</label>
 				<input
 					id={ `${ id }-text` }
@@ -48,7 +48,7 @@ export default function Link( { id, value, onChange, describedBy, field } ) {
 						set( { target: event.target.checked ? '_blank' : '' } )
 					}
 				/>
-				{ __( 'Open in a new tab', 'custom-fields-meta-box' ) }
+				{ __( 'Open in a new tab', 'cfmb-kit' ) }
 			</label>
 		</div>
 	);

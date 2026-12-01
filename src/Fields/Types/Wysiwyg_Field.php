@@ -32,7 +32,7 @@ class Wysiwyg_Field extends Abstract_Field {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Rich text editor', 'custom-fields-meta-box' );
+		return __( 'Rich text editor', 'cfmb-kit' );
 	}
 
 	/**
@@ -51,34 +51,34 @@ class Wysiwyg_Field extends Abstract_Field {
 	 */
 	public function settings_schema(): array {
 		return array(
-			$this->setting( 'default_value', __( 'Default value', 'custom-fields-meta-box' ), 'html' ),
+			$this->setting( 'default_value', __( 'Default value', 'cfmb-kit' ), 'html' ),
 			$this->setting(
 				'tabs',
-				__( 'Editor tabs', 'custom-fields-meta-box' ),
+				__( 'Editor tabs', 'cfmb-kit' ),
 				'select',
 				'all',
 				array(
 					'options' => array(
-						'all'    => __( 'Visual and Text', 'custom-fields-meta-box' ),
-						'visual' => __( 'Visual only', 'custom-fields-meta-box' ),
-						'text'   => __( 'Text only', 'custom-fields-meta-box' ),
+						'all'    => __( 'Visual and Text', 'cfmb-kit' ),
+						'visual' => __( 'Visual only', 'cfmb-kit' ),
+						'text'   => __( 'Text only', 'cfmb-kit' ),
 					),
 				)
 			),
 			$this->setting(
 				'toolbar',
-				__( 'Toolbar', 'custom-fields-meta-box' ),
+				__( 'Toolbar', 'cfmb-kit' ),
 				'select',
 				'full',
 				array(
 					'options' => array(
-						'full'  => __( 'Full', 'custom-fields-meta-box' ),
-						'basic' => __( 'Basic', 'custom-fields-meta-box' ),
+						'full'  => __( 'Full', 'cfmb-kit' ),
+						'basic' => __( 'Basic', 'cfmb-kit' ),
 					),
 				)
 			),
-			$this->setting( 'media_upload', __( 'Show "Add Media" button', 'custom-fields-meta-box' ), 'toggle', true ),
-			$this->setting( 'rows', __( 'Height in rows', 'custom-fields-meta-box' ), 'number', 10, array( 'advanced' => true ) ),
+			$this->setting( 'media_upload', __( 'Show "Add Media" button', 'cfmb-kit' ), 'toggle', true ),
+			$this->setting( 'rows', __( 'Height in rows', 'cfmb-kit' ), 'number', 10, array( 'advanced' => true ) ),
 		);
 	}
 

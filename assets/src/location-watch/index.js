@@ -48,7 +48,7 @@ function apply( matched ) {
 		speak(
 			__(
 				'More fields are available for this post.',
-				'custom-fields-meta-box'
+				'cfmb-kit'
 			)
 		);
 	}

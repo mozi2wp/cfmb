@@ -14,7 +14,7 @@ import { uiIcon } from '../../shared/ui-icons';
 const common = { __nextHasNoMarginBottom: true, __next40pxDefaultSize: true };
 
 function ValueControl( { target, rule, onChange } ) {
-	const label = __( 'Value', 'custom-fields-meta-box' );
+	const label = __( 'Value', 'cfmb-kit' );
 
 	if ( target?.type === 'toggle' ) {
 		return (
@@ -24,10 +24,10 @@ function ValueControl( { target, rule, onChange } ) {
 				hideLabelFromVision
 				value={ rule.value || '1' }
 				options={ [
-					{ value: '1', label: __( 'On', 'custom-fields-meta-box' ) },
+					{ value: '1', label: __( 'On', 'cfmb-kit' ) },
 					{
 						value: '0',
-						label: __( 'Off', 'custom-fields-meta-box' ),
+						label: __( 'Off', 'cfmb-kit' ),
 					},
 				] }
 				onChange={ onChange }
@@ -46,7 +46,7 @@ function ValueControl( { target, rule, onChange } ) {
 				options={ [
 					{
 						value: '',
-						label: __( '— Choose —', 'custom-fields-meta-box' ),
+						label: __( '— Choose —', 'cfmb-kit' ),
 					},
 					...choices,
 				] }
@@ -77,7 +77,7 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 			<Notice status="info" isDismissible={ false }>
 				{ __(
 					'Add another field to this group first. Conditions compare against other fields.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 			</Notice>
 		);
@@ -112,9 +112,9 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 						{ setIndex === 0
 							? __(
 									'Show this field when',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  )
-							: __( 'or when', 'custom-fields-meta-box' ) }
+							: __( 'or when', 'cfmb-kit' ) }
 					</p>
 					{ set.map( ( rule, ruleIndex ) => {
 						const target = targets.find(
@@ -129,7 +129,7 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 									<span className="cfmb-rules__joiner">
 										{ __(
 											'and',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										) }
 									</span>
 								) }
@@ -137,7 +137,7 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 									{ ...common }
 									label={ __(
 										'Field',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 									hideLabelFromVision
 									value={ rule.field }
@@ -149,7 +149,7 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 														value: rule.field,
 														label: __(
 															'(removed field)',
-															'custom-fields-meta-box'
+															'cfmb-kit'
 														),
 													},
 											  ] ),
@@ -160,7 +160,7 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 												item.name ||
 												__(
 													'(no label)',
-													'custom-fields-meta-box'
+													'cfmb-kit'
 												),
 										} ) ),
 									] }
@@ -175,7 +175,7 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 									{ ...common }
 									label={ __(
 										'Comparison',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 									hideLabelFromVision
 									value={ rule.operator }
@@ -208,7 +208,7 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 									icon={ uiIcon( 'no-alt' ) }
 									label={ __(
 										'Remove condition',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 									size="compact"
 									onClick={ () =>
@@ -242,7 +242,7 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 					>
 						{ __(
 							'Add "and" condition',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 					</Button>
 				</div>
@@ -253,7 +253,7 @@ export default function ConditionsEditor( { field, siblings, onChange } ) {
 					update( ( list ) => [ ...list, [ newRule() ] ] )
 				}
 			>
-				{ __( 'Add "or" group', 'custom-fields-meta-box' ) }
+				{ __( 'Add "or" group', 'cfmb-kit' ) }
 			</Button>
 		</div>
 	);

@@ -20,58 +20,58 @@ import { blockSettings, blockSlug } from '../blockSettings';
 const common = { __nextHasNoMarginBottom: true };
 
 const CATEGORIES = () => [
-	{ value: 'text', label: __( 'Text', 'custom-fields-meta-box' ) },
-	{ value: 'media', label: __( 'Media', 'custom-fields-meta-box' ) },
-	{ value: 'design', label: __( 'Design', 'custom-fields-meta-box' ) },
-	{ value: 'widgets', label: __( 'Widgets', 'custom-fields-meta-box' ) },
-	{ value: 'theme', label: __( 'Theme', 'custom-fields-meta-box' ) },
-	{ value: 'embed', label: __( 'Embeds', 'custom-fields-meta-box' ) },
+	{ value: 'text', label: __( 'Text', 'cfmb-kit' ) },
+	{ value: 'media', label: __( 'Media', 'cfmb-kit' ) },
+	{ value: 'design', label: __( 'Design', 'cfmb-kit' ) },
+	{ value: 'widgets', label: __( 'Widgets', 'cfmb-kit' ) },
+	{ value: 'theme', label: __( 'Theme', 'cfmb-kit' ) },
+	{ value: 'embed', label: __( 'Embeds', 'cfmb-kit' ) },
 ];
 
 const SUPPORTS = () => [
 	{
 		name: 'align',
-		label: __( 'Alignment (wide, full width…)', 'custom-fields-meta-box' ),
+		label: __( 'Alignment (wide, full width…)', 'cfmb-kit' ),
 	},
-	{ name: 'anchor', label: __( 'HTML anchor', 'custom-fields-meta-box' ) },
-	{ name: 'color_text', label: __( 'Text color', 'custom-fields-meta-box' ) },
+	{ name: 'anchor', label: __( 'HTML anchor', 'cfmb-kit' ) },
+	{ name: 'color_text', label: __( 'Text color', 'cfmb-kit' ) },
 	{
 		name: 'color_background',
-		label: __( 'Background color', 'custom-fields-meta-box' ),
+		label: __( 'Background color', 'cfmb-kit' ),
 	},
-	{ name: 'color_link', label: __( 'Link color', 'custom-fields-meta-box' ) },
+	{ name: 'color_link', label: __( 'Link color', 'cfmb-kit' ) },
 	{
 		name: 'spacing_padding',
-		label: __( 'Padding', 'custom-fields-meta-box' ),
+		label: __( 'Padding', 'cfmb-kit' ),
 	},
-	{ name: 'spacing_margin', label: __( 'Margin', 'custom-fields-meta-box' ) },
+	{ name: 'spacing_margin', label: __( 'Margin', 'cfmb-kit' ) },
 	{
 		name: 'typography_font_size',
-		label: __( 'Font size', 'custom-fields-meta-box' ),
+		label: __( 'Font size', 'cfmb-kit' ),
 	},
 	{
 		name: 'typography_line_height',
-		label: __( 'Line height', 'custom-fields-meta-box' ),
+		label: __( 'Line height', 'cfmb-kit' ),
 	},
 	{
 		name: 'multiple',
 		label: __(
 			'Can be used more than once in a post',
-			'custom-fields-meta-box'
+			'cfmb-kit'
 		),
 	},
 	{
 		name: 'inserter',
-		label: __( 'Show in the block inserter', 'custom-fields-meta-box' ),
+		label: __( 'Show in the block inserter', 'cfmb-kit' ),
 	},
 ];
 
 const ALIGNMENTS = () => [
-	{ value: 'left', label: __( 'Left', 'custom-fields-meta-box' ) },
-	{ value: 'center', label: __( 'Center', 'custom-fields-meta-box' ) },
-	{ value: 'right', label: __( 'Right', 'custom-fields-meta-box' ) },
-	{ value: 'wide', label: __( 'Wide', 'custom-fields-meta-box' ) },
-	{ value: 'full', label: __( 'Full width', 'custom-fields-meta-box' ) },
+	{ value: 'left', label: __( 'Left', 'cfmb-kit' ) },
+	{ value: 'center', label: __( 'Center', 'cfmb-kit' ) },
+	{ value: 'right', label: __( 'Right', 'cfmb-kit' ) },
+	{ value: 'wide', label: __( 'Wide', 'cfmb-kit' ) },
+	{ value: 'full', label: __( 'Full width', 'cfmb-kit' ) },
 ];
 
 /**
@@ -113,7 +113,7 @@ function NamedList( {
 					<TextControl
 						{ ...common }
 						__next40pxDefaultSize
-						label={ __( 'Label', 'custom-fields-meta-box' ) }
+						label={ __( 'Label', 'cfmb-kit' ) }
 						value={ item[ labelKey ] || '' }
 						onChange={ ( value ) =>
 							update( index, {
@@ -127,7 +127,7 @@ function NamedList( {
 					<TextControl
 						{ ...common }
 						__next40pxDefaultSize
-						label={ __( 'Name', 'custom-fields-meta-box' ) }
+						label={ __( 'Name', 'cfmb-kit' ) }
 						value={ item.name || '' }
 						onChange={ ( value ) =>
 							update( index, {
@@ -142,7 +142,7 @@ function NamedList( {
 							__next40pxDefaultSize
 							label={ __(
 								'Description',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 							value={ item.description || '' }
 							onChange={ ( value ) =>
@@ -152,7 +152,7 @@ function NamedList( {
 					) }
 					<CheckboxControl
 						{ ...common }
-						label={ __( 'Default', 'custom-fields-meta-box' ) }
+						label={ __( 'Default', 'cfmb-kit' ) }
 						checked={ !! item.isDefault }
 						onChange={ ( value ) =>
 							onChange(
@@ -173,7 +173,7 @@ function NamedList( {
 						isDestructive
 						onClick={ () => remove( index ) }
 					>
-						{ __( 'Remove', 'custom-fields-meta-box' ) }
+						{ __( 'Remove', 'cfmb-kit' ) }
 					</Button>
 				</div>
 			) ) }
@@ -215,11 +215,11 @@ export default function FieldBlockSettings( {
 					{ ...common }
 					label={ __(
 						'Use as a Field Block',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					help={ __(
 						"Adds a block to the block editor. Editors fill in this group's fields in the block, and a PHP template in your theme shows them.",
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					checked={ false }
 					onChange={ () => {
@@ -251,7 +251,7 @@ export default function FieldBlockSettings( {
 		<div className="cfmb-block-settings">
 			<ToggleControl
 				{ ...common }
-				label={ __( 'Use as a Field Block', 'custom-fields-meta-box' ) }
+				label={ __( 'Use as a Field Block', 'cfmb-kit' ) }
 				checked
 				onChange={ () => set( { enabled: false } ) }
 			/>
@@ -260,21 +260,21 @@ export default function FieldBlockSettings( {
 				<TextControl
 					{ ...common }
 					__next40pxDefaultSize
-					label={ __( 'Block name', 'custom-fields-meta-box' ) }
+					label={ __( 'Block name', 'cfmb-kit' ) }
 					help={
 						name
 							? sprintf(
 									/* translators: 1: block name, 2: template file name */
 									__(
 										'Saved in content as cfmb/%1$s. Template: cfmb-blocks/%2$s.php in your theme.',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									),
 									name,
 									name
 							  )
 							: __(
 									'Lowercase letters, numbers and dashes, starting with a letter.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  )
 					}
 					value={ block.name }
@@ -297,7 +297,7 @@ export default function FieldBlockSettings( {
 							/* translators: %s: old block name */
 							__(
 								'Blocks already added as cfmb/%s will stop working until you change the name back.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							savedName
 						) }
@@ -308,7 +308,7 @@ export default function FieldBlockSettings( {
 					__next40pxDefaultSize
 					label={ __(
 						'Title in the inserter',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					value={ block.title }
 					placeholder={ group.title }
@@ -317,7 +317,7 @@ export default function FieldBlockSettings( {
 				<SelectControl
 					{ ...common }
 					__next40pxDefaultSize
-					label={ __( 'Category', 'custom-fields-meta-box' ) }
+					label={ __( 'Category', 'cfmb-kit' ) }
 					value={ block.category }
 					options={ CATEGORIES() }
 					onChange={ ( value ) => set( { category: value } ) }
@@ -326,10 +326,10 @@ export default function FieldBlockSettings( {
 					<TextControl
 						{ ...common }
 						__next40pxDefaultSize
-						label={ __( 'Icon', 'custom-fields-meta-box' ) }
+						label={ __( 'Icon', 'cfmb-kit' ) }
 						help={ __(
 							'A Dashicon name, such as format-image or star-filled.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						value={ block.icon }
 						onChange={ ( value ) =>
@@ -351,39 +351,39 @@ export default function FieldBlockSettings( {
 			<SelectControl
 				{ ...common }
 				__next40pxDefaultSize
-				label={ __( 'In the editor, show', 'custom-fields-meta-box' ) }
+				label={ __( 'In the editor, show', 'cfmb-kit' ) }
 				value={ block.mode }
 				options={ [
 					{
 						value: 'preview',
 						label: __(
 							'A preview, with fields in the sidebar',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 					},
 					{
 						value: 'edit',
 						label: __(
 							'The fields, in the block',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 					},
 				] }
 				help={ __(
 					'Editors can switch between the two from the block toolbar.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				onChange={ ( value ) => set( { mode: value } ) }
 			/>
 
 			<PanelBody
-				title={ __( 'More settings', 'custom-fields-meta-box' ) }
+				title={ __( 'More settings', 'cfmb-kit' ) }
 				initialOpen={ false }
 				className="cfmb-block-settings__more"
 			>
 				<TextareaControl
 					{ ...common }
-					label={ __( 'Description', 'custom-fields-meta-box' ) }
+					label={ __( 'Description', 'cfmb-kit' ) }
 					rows={ 2 }
 					value={ block.description }
 					onChange={ ( value ) => set( { description: value } ) }
@@ -391,10 +391,10 @@ export default function FieldBlockSettings( {
 				<TextControl
 					{ ...common }
 					__next40pxDefaultSize
-					label={ __( 'Search keywords', 'custom-fields-meta-box' ) }
+					label={ __( 'Search keywords', 'cfmb-kit' ) }
 					help={ __(
 						'Separate with commas.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					value={ block.keywords.join( ', ' ) }
 					onChange={ ( value ) =>
@@ -409,10 +409,10 @@ export default function FieldBlockSettings( {
 				<TextControl
 					{ ...common }
 					__next40pxDefaultSize
-					label={ __( 'Template file', 'custom-fields-meta-box' ) }
+					label={ __( 'Template file', 'cfmb-kit' ) }
 					help={ __(
 						'Leave empty to use cfmb-blocks/{name}.php from your theme. A path is read from your theme folder; it must be a .php file in your theme or the plugins folder.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					value={ block.template }
 					placeholder={ name ? `cfmb-blocks/${ name }.php` : '' }
@@ -421,7 +421,7 @@ export default function FieldBlockSettings( {
 
 				<fieldset className="cfmb-block-settings__list">
 					<legend className="cfmb-block-settings__legend">
-						{ __( 'Block features', 'custom-fields-meta-box' ) }
+						{ __( 'Block features', 'cfmb-kit' ) }
 					</legend>
 					<div className="cfmb-block-settings__checks">
 						{ SUPPORTS().map( ( support ) => (
@@ -443,7 +443,7 @@ export default function FieldBlockSettings( {
 						<legend className="cfmb-block-settings__legend">
 							{ __(
 								'Alignments offered',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</legend>
 						<div className="cfmb-block-settings__checks">
@@ -478,24 +478,24 @@ export default function FieldBlockSettings( {
 				<NamedList
 					items={ block.styles }
 					labelKey="label"
-					legend={ __( 'Styles', 'custom-fields-meta-box' ) }
+					legend={ __( 'Styles', 'cfmb-kit' ) }
 					help={ __(
 						'Editors pick a style in the block sidebar. The block gets the class is-style-{name}.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
-					addLabel={ __( 'Add style', 'custom-fields-meta-box' ) }
+					addLabel={ __( 'Add style', 'cfmb-kit' ) }
 					onChange={ ( styles ) => set( { styles } ) }
 				/>
 				<NamedList
 					items={ block.variations }
 					labelKey="title"
 					withDescription
-					legend={ __( 'Variations', 'custom-fields-meta-box' ) }
+					legend={ __( 'Variations', 'cfmb-kit' ) }
 					help={ __(
 						'Extra entries in the inserter. A block added from one gets the class is-variation-{name}.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
-					addLabel={ __( 'Add variation', 'custom-fields-meta-box' ) }
+					addLabel={ __( 'Add variation', 'cfmb-kit' ) }
 					onChange={ ( variations ) => set( { variations } ) }
 				/>
 			</PanelBody>

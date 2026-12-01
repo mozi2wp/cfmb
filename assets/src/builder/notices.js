@@ -33,7 +33,7 @@ export function syncNoteSnackbar( note ) {
 		dispatch( noticesStore ).createWarningNotice(
 			__(
 				'Saved. Its sync file was changed outside CFMB, so it was not overwritten. Review it under Sync.',
-				'custom-fields-meta-box'
+				'cfmb-kit'
 			),
 			{
 				type: 'snackbar',
@@ -43,7 +43,7 @@ export function syncNoteSnackbar( note ) {
 							{
 								label: __(
 									'Open Sync',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 								url: config.pages.sync,
 							},
@@ -54,7 +54,7 @@ export function syncNoteSnackbar( note ) {
 		speak(
 			__(
 				'Saved, but its sync file was not overwritten.',
-				'custom-fields-meta-box'
+				'cfmb-kit'
 			),
 			'assertive'
 		);

@@ -32,9 +32,9 @@ class Field_Loop_Module extends FLBuilderModule {
 	public function __construct() {
 		parent::__construct(
 			array(
-				'name'            => __( 'Field Loop', 'custom-fields-meta-box' ),
-				'description'     => __( 'Repeat a saved row for each Repeater row, gallery image or linked post.', 'custom-fields-meta-box' ),
-				'category'        => __( 'CFMB', 'custom-fields-meta-box' ),
+				'name'            => __( 'Field Loop', 'cfmb-kit' ),
+				'description'     => __( 'Repeat a saved row for each Repeater row, gallery image or linked post.', 'cfmb-kit' ),
+				'category'        => __( 'CFMB', 'cfmb-kit' ),
 				'dir'             => CFMB_DIR . 'src/Integrations/Beaver/field-loop/',
 				'url'             => CFMB_URL . 'src/Integrations/Beaver/field-loop/',
 				'partial_refresh' => true,
@@ -52,20 +52,20 @@ class Field_Loop_Module extends FLBuilderModule {
 
 		return array(
 			'general' => array(
-				'title'    => __( 'Loop', 'custom-fields-meta-box' ),
+				'title'    => __( 'Loop', 'cfmb-kit' ),
 				'sections' => array(
 					'loop'   => array(
 						'title'  => '',
 						'fields' => array(
 							'cfmb_field'    => array(
 								'type'    => 'select',
-								'label'   => __( 'Loop over', 'custom-fields-meta-box' ),
+								'label'   => __( 'Loop over', 'cfmb-kit' ),
 								'default' => '',
-								'options' => array( '' => __( '— Choose a field —', 'custom-fields-meta-box' ) ) + $catalog->flat( 'loop' ),
+								'options' => array( '' => __( '— Choose a field —', 'cfmb-kit' ) ) + $catalog->flat( 'loop' ),
 							),
 							'cfmb_source'   => array(
 								'type'    => 'select',
-								'label'   => __( 'Read from', 'custom-fields-meta-box' ),
+								'label'   => __( 'Read from', 'cfmb-kit' ),
 								'default' => '',
 								'options' => Field_Catalog::sources(),
 								'toggle'  => array(
@@ -75,52 +75,52 @@ class Field_Loop_Module extends FLBuilderModule {
 							),
 							'cfmb_object'   => array(
 								'type'        => 'text',
-								'label'       => __( 'Object', 'custom-fields-meta-box' ),
-								'description' => __( 'Options page ID, or post_12, term_5, user_3.', 'custom-fields-meta-box' ),
+								'label'       => __( 'Object', 'cfmb-kit' ),
+								'description' => __( 'Options page ID, or post_12, term_5, user_3.', 'cfmb-kit' ),
 							),
 							'cfmb_template' => array(
 								'type'        => 'select',
-								'label'       => __( 'Saved row or layout', 'custom-fields-meta-box' ),
+								'label'       => __( 'Saved row or layout', 'cfmb-kit' ),
 								'default'     => '',
-								'options'     => array( '' => __( '— Choose a template —', 'custom-fields-meta-box' ) ) + self::templates(),
-								'description' => __( 'Shown once per item. Save a row from its settings menu to use it here.', 'custom-fields-meta-box' ),
+								'options'     => array( '' => __( '— Choose a template —', 'cfmb-kit' ) ) + self::templates(),
+								'description' => __( 'Shown once per item. Save a row from its settings menu to use it here.', 'cfmb-kit' ),
 							),
 							'cfmb_layouts'  => array(
 								'type'        => 'text',
-								'label'       => __( 'Only these Stacks layouts', 'custom-fields-meta-box' ),
-								'description' => __( 'Layout names, separated by commas. Leave empty for all.', 'custom-fields-meta-box' ),
+								'label'       => __( 'Only these Stacks layouts', 'cfmb-kit' ),
+								'description' => __( 'Layout names, separated by commas. Leave empty for all.', 'cfmb-kit' ),
 							),
 							'cfmb_limit'    => array(
 								'type'        => 'unit',
-								'label'       => __( 'Number of items', 'custom-fields-meta-box' ),
+								'label'       => __( 'Number of items', 'cfmb-kit' ),
 								'default'     => '0',
-								'description' => __( '0 shows all.', 'custom-fields-meta-box' ),
+								'description' => __( '0 shows all.', 'cfmb-kit' ),
 							),
 							'cfmb_offset'   => array(
 								'type'    => 'unit',
-								'label'   => __( 'Skip first', 'custom-fields-meta-box' ),
+								'label'   => __( 'Skip first', 'cfmb-kit' ),
 								'default' => '0',
 							),
 							'cfmb_empty'    => array(
 								'type'  => 'text',
-								'label' => __( 'Text when there are no items', 'custom-fields-meta-box' ),
+								'label' => __( 'Text when there are no items', 'cfmb-kit' ),
 							),
 						),
 					),
 					'layout' => array(
-						'title'  => __( 'Layout', 'custom-fields-meta-box' ),
+						'title'  => __( 'Layout', 'cfmb-kit' ),
 						'fields' => array(
 							'cfmb_columns' => array(
 								'type'    => 'select',
-								'label'   => __( 'Columns', 'custom-fields-meta-box' ),
+								'label'   => __( 'Columns', 'cfmb-kit' ),
 								'default' => '1',
 								'options' => array_combine( array( '1', '2', '3', '4', '5', '6' ), array( '1', '2', '3', '4', '5', '6' ) ),
 							),
 							'cfmb_gap'     => array(
 								'type'        => 'text',
-								'label'       => __( 'Gap', 'custom-fields-meta-box' ),
+								'label'       => __( 'Gap', 'cfmb-kit' ),
 								'default'     => '20px',
-								'description' => __( 'A CSS length such as 20px or 1.5em.', 'custom-fields-meta-box' ),
+								'description' => __( 'A CSS length such as 20px or 1.5em.', 'cfmb-kit' ),
 							),
 						),
 					),
@@ -140,7 +140,7 @@ class Field_Loop_Module extends FLBuilderModule {
 		$editing  = class_exists( 'FLBuilderModel' ) && FLBuilderModel::is_builder_active();
 
 		if ( ! $template ) {
-			return $editing ? Loop_Markup::notice( __( 'Choose a field and a saved row to show here.', 'custom-fields-meta-box' ) ) : '';
+			return $editing ? Loop_Markup::notice( __( 'Choose a field and a saved row to show here.', 'cfmb-kit' ) ) : '';
 		}
 
 		$loops = cfmb()->get( Loop_Items::class );

@@ -60,17 +60,17 @@ class Options_Page_Schema extends Content_Schema {
 	 */
 	public function names(): array {
 		return array(
-			'singular'      => __( 'Options Page', 'custom-fields-meta-box' ),
-			'plural'        => __( 'Options Pages', 'custom-fields-meta-box' ),
-			'add'           => __( 'Add options page', 'custom-fields-meta-box' ),
-			'title_label'   => __( 'Page title', 'custom-fields-meta-box' ),
-			'title_example' => __( 'For example: Site settings', 'custom-fields-meta-box' ),
-			'name_label'    => __( 'Page ID', 'custom-fields-meta-box' ),
-			'name_help'     => __( 'Used in cfmb_get_field( \'name\', \'option:ID\' ) and in saved option names. Lowercase letters, numbers, dashes and underscores.', 'custom-fields-meta-box' ),
-			'title_missing' => __( 'Give the options page a title.', 'custom-fields-meta-box' ),
-			'name_missing'  => __( 'Give the options page an ID, such as site_settings.', 'custom-fields-meta-box' ),
-			'empty_title'   => __( 'Create your first options page', 'custom-fields-meta-box' ),
-			'empty_text'    => __( 'An options page holds site-wide fields, like a phone number or social links, on its own admin page.', 'custom-fields-meta-box' ),
+			'singular'      => __( 'Options Page', 'cfmb-kit' ),
+			'plural'        => __( 'Options Pages', 'cfmb-kit' ),
+			'add'           => __( 'Add options page', 'cfmb-kit' ),
+			'title_label'   => __( 'Page title', 'cfmb-kit' ),
+			'title_example' => __( 'For example: Site settings', 'cfmb-kit' ),
+			'name_label'    => __( 'Page ID', 'cfmb-kit' ),
+			'name_help'     => __( 'Used in cfmb_get_field( \'name\', \'option:ID\' ) and in saved option names. Lowercase letters, numbers, dashes and underscores.', 'cfmb-kit' ),
+			'title_missing' => __( 'Give the options page a title.', 'cfmb-kit' ),
+			'name_missing'  => __( 'Give the options page an ID, such as site_settings.', 'cfmb-kit' ),
+			'empty_title'   => __( 'Create your first options page', 'cfmb-kit' ),
+			'empty_text'    => __( 'An options page holds site-wide fields, like a phone number or social links, on its own admin page.', 'cfmb-kit' ),
 			'move'          => '',
 		);
 	}
@@ -91,7 +91,7 @@ class Options_Page_Schema extends Content_Schema {
 
 		if ( $existing && empty( $existing['cfmb_key'] ) ) {
 			/* translators: %s: options page ID */
-			return sprintf( __( 'An options page with the ID "%s" is already registered in code. Choose another ID.', 'custom-fields-meta-box' ), $name );
+			return sprintf( __( 'An options page with the ID "%s" is already registered in code. Choose another ID.', 'cfmb-kit' ), $name );
 		}
 
 		return null;
@@ -104,24 +104,24 @@ class Options_Page_Schema extends Content_Schema {
 	 */
 	public function settings(): array {
 		return array(
-			$this->setting( 'menu_title', __( 'Menu title', 'custom-fields-meta-box' ), 'text', '', array( 'help' => __( 'Optional. Defaults to the page title.', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'parent', __( 'Menu placement', 'custom-fields-meta-box' ), 'select', '', array( 'options' => self::parent_options() ) ),
-			$this->setting( 'icon', __( 'Menu icon', 'custom-fields-meta-box' ), 'dashicon', 'dashicons-admin-generic', array( 'help' => __( 'For top-level pages. A Dashicons name, an image URL, or an SVG data URL.', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'description', __( 'Description', 'custom-fields-meta-box' ), 'textarea', '', array( 'help' => __( 'Shown at the top of the page.', 'custom-fields-meta-box' ) ) ),
+			$this->setting( 'menu_title', __( 'Menu title', 'cfmb-kit' ), 'text', '', array( 'help' => __( 'Optional. Defaults to the page title.', 'cfmb-kit' ) ) ),
+			$this->setting( 'parent', __( 'Menu placement', 'cfmb-kit' ), 'select', '', array( 'options' => self::parent_options() ) ),
+			$this->setting( 'icon', __( 'Menu icon', 'cfmb-kit' ), 'dashicon', 'dashicons-admin-generic', array( 'help' => __( 'For top-level pages. A Dashicons name, an image URL, or an SVG data URL.', 'cfmb-kit' ) ) ),
+			$this->setting( 'description', __( 'Description', 'cfmb-kit' ), 'textarea', '', array( 'help' => __( 'Shown at the top of the page.', 'cfmb-kit' ) ) ),
 			$this->setting(
 				'parent_slug',
-				__( 'Custom parent menu', 'custom-fields-meta-box' ),
+				__( 'Custom parent menu', 'cfmb-kit' ),
 				'text',
 				'',
 				array(
 					'advanced' => true,
 					'section'  => 'menu',
-					'help'     => __( 'Optional. The menu slug of another parent page, for menus added by other plugins. Overrides Menu placement.', 'custom-fields-meta-box' ),
+					'help'     => __( 'Optional. The menu slug of another parent page, for menus added by other plugins. Overrides Menu placement.', 'cfmb-kit' ),
 				)
 			),
 			$this->setting(
 				'position',
-				__( 'Menu position', 'custom-fields-meta-box' ),
+				__( 'Menu position', 'cfmb-kit' ),
 				'number',
 				'',
 				array(
@@ -131,24 +131,24 @@ class Options_Page_Schema extends Content_Schema {
 			),
 			$this->setting(
 				'capability',
-				__( 'Capability', 'custom-fields-meta-box' ),
+				__( 'Capability', 'cfmb-kit' ),
 				'text',
 				'manage_options',
 				array(
 					'advanced' => true,
 					'section'  => 'permissions',
-					'help'     => __( 'Who can see and save the page. Default: manage_options (administrators).', 'custom-fields-meta-box' ),
+					'help'     => __( 'Who can see and save the page. Default: manage_options (administrators).', 'cfmb-kit' ),
 				)
 			),
 			$this->setting(
 				'button_label',
-				__( 'Save button label', 'custom-fields-meta-box' ),
+				__( 'Save button label', 'cfmb-kit' ),
 				'text',
 				'',
 				array(
 					'advanced' => true,
 					'section'  => 'menu',
-					'help'     => __( 'Optional. Defaults to "Save changes".', 'custom-fields-meta-box' ),
+					'help'     => __( 'Optional. Defaults to "Save changes".', 'cfmb-kit' ),
 				)
 			),
 		);
@@ -161,16 +161,16 @@ class Options_Page_Schema extends Content_Schema {
 	 */
 	private static function parent_options(): array {
 		$options = array(
-			''                        => __( 'Its own top-level menu', 'custom-fields-meta-box' ),
-			'index.php'               => __( 'Under Dashboard', 'custom-fields-meta-box' ),
-			'edit.php'                => __( 'Under Posts', 'custom-fields-meta-box' ),
-			'upload.php'              => __( 'Under Media', 'custom-fields-meta-box' ),
-			'edit.php?post_type=page' => __( 'Under Pages', 'custom-fields-meta-box' ),
-			'themes.php'              => __( 'Under Appearance', 'custom-fields-meta-box' ),
-			'plugins.php'             => __( 'Under Plugins', 'custom-fields-meta-box' ),
-			'users.php'               => __( 'Under Users', 'custom-fields-meta-box' ),
-			'tools.php'               => __( 'Under Tools', 'custom-fields-meta-box' ),
-			'options-general.php'     => __( 'Under Settings', 'custom-fields-meta-box' ),
+			''                        => __( 'Its own top-level menu', 'cfmb-kit' ),
+			'index.php'               => __( 'Under Dashboard', 'cfmb-kit' ),
+			'edit.php'                => __( 'Under Posts', 'cfmb-kit' ),
+			'upload.php'              => __( 'Under Media', 'cfmb-kit' ),
+			'edit.php?post_type=page' => __( 'Under Pages', 'cfmb-kit' ),
+			'themes.php'              => __( 'Under Appearance', 'cfmb-kit' ),
+			'plugins.php'             => __( 'Under Plugins', 'cfmb-kit' ),
+			'users.php'               => __( 'Under Users', 'cfmb-kit' ),
+			'tools.php'               => __( 'Under Tools', 'cfmb-kit' ),
+			'options-general.php'     => __( 'Under Settings', 'cfmb-kit' ),
 		);
 
 		foreach ( get_post_types(
@@ -182,14 +182,14 @@ class Options_Page_Schema extends Content_Schema {
 		) as $name => $type ) {
 			if ( 0 !== strpos( $name, 'wp_' ) && 0 !== strpos( $name, 'cfmb_' ) ) {
 				/* translators: %s: post type name, e.g. Books */
-				$options[ 'edit.php?post_type=' . $name ] = sprintf( __( 'Under %s', 'custom-fields-meta-box' ), $type->labels->name );
+				$options[ 'edit.php?post_type=' . $name ] = sprintf( __( 'Under %s', 'cfmb-kit' ), $type->labels->name );
 			}
 		}
 
 		foreach ( Plugin::instance()->get( Options_Pages::class )->all() as $page ) {
 			if ( '' === $page['parent_slug'] ) {
 				/* translators: %s: options page title */
-				$options[ $page['menu_slug'] ] = sprintf( __( 'Under %s', 'custom-fields-meta-box' ), $page['menu_title'] );
+				$options[ $page['menu_slug'] ] = sprintf( __( 'Under %s', 'cfmb-kit' ), $page['menu_title'] );
 			}
 		}
 

@@ -35,7 +35,7 @@ export default function FieldShell( {
 			{ field.required && (
 				<span className="screen-reader-text">
 					{ ' ' }
-					{ __( '(required)', 'custom-fields-meta-box' ) }
+					{ __( '(required)', 'cfmb-kit' ) }
 				</span>
 			) }
 		</>

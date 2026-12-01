@@ -42,7 +42,7 @@ function TypeSelect( { value, onChange, id } ) {
 			{ ...common }
 			__next40pxDefaultSize
 			id={ id }
-			label={ __( 'Type', 'custom-fields-meta-box' ) }
+			label={ __( 'Type', 'cfmb-kit' ) }
 			value={ value }
 			onChange={ onChange }
 		>
@@ -102,14 +102,14 @@ function ListScreenSettings( { field, updateField } ) {
 	const single = isSingleValue( field );
 	const hasChoices = ( config.choiceTypes || [] ).includes( field.type );
 	const filterOptions = [
-		{ value: '', label: __( 'No filter', 'custom-fields-meta-box' ) },
+		{ value: '', label: __( 'No filter', 'cfmb-kit' ) },
 		...( hasChoices
 			? [
 					{
 						value: 'choices',
 						label: __(
 							'Dropdown of choices',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 					},
 			  ]
@@ -119,20 +119,20 @@ function ListScreenSettings( { field, updateField } ) {
 			: [
 					{
 						value: 'search',
-						label: __( 'Search box', 'custom-fields-meta-box' ),
+						label: __( 'Search box', 'cfmb-kit' ),
 					},
 			  ] ),
 	];
 
 	return (
 		<fieldset className="cfmb-field-settings__list-screens">
-			<legend>{ __( 'List screens', 'custom-fields-meta-box' ) }</legend>
+			<legend>{ __( 'List screens', 'cfmb-kit' ) }</legend>
 			<ToggleControl
 				{ ...common }
-				label={ __( 'Show as a column', 'custom-fields-meta-box' ) }
+				label={ __( 'Show as a column', 'cfmb-kit' ) }
 				help={ __(
 					'On the list of posts, terms or users this group shows on.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				checked={ admin.column }
 				onChange={ ( column ) =>
@@ -142,16 +142,16 @@ function ListScreenSettings( { field, updateField } ) {
 			{ admin.column && (
 				<ToggleControl
 					{ ...common }
-					label={ __( 'Sortable', 'custom-fields-meta-box' ) }
+					label={ __( 'Sortable', 'cfmb-kit' ) }
 					help={
 						single
 							? __(
 									'Click the column heading to sort by this field.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  )
 							: __(
 									'Only fields that hold one value can be sorted.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  )
 					}
 					checked={ single && admin.sortable }
@@ -163,10 +163,10 @@ function ListScreenSettings( { field, updateField } ) {
 				<SelectControl
 					{ ...common }
 					__next40pxDefaultSize
-					label={ __( 'Filter', 'custom-fields-meta-box' ) }
+					label={ __( 'Filter', 'cfmb-kit' ) }
 					help={ __(
 						'Adds a filter above post and user lists. Term lists have no filter area.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					value={
 						filterOptions.some(
@@ -210,32 +210,32 @@ function IntegrationSettings( { field, updateField } ) {
 			integrations: nextIntegrations( current, change ),
 		} ) );
 	const labels = {
-		translate: __( 'Translate', 'custom-fields-meta-box' ),
-		copy: __( 'Copy', 'custom-fields-meta-box' ),
-		copy_once: __( 'Copy once', 'custom-fields-meta-box' ),
-		ignore: __( 'Ignore', 'custom-fields-meta-box' ),
+		translate: __( 'Translate', 'cfmb-kit' ),
+		copy: __( 'Copy', 'cfmb-kit' ),
+		copy_once: __( 'Copy once', 'cfmb-kit' ),
+		ignore: __( 'Ignore', 'cfmb-kit' ),
 	};
 
 	return (
 		<fieldset className="cfmb-field-settings__integrations">
-			<legend>{ __( 'Other plugins', 'custom-fields-meta-box' ) }</legend>
+			<legend>{ __( 'Other plugins', 'cfmb-kit' ) }</legend>
 			{ showTranslation && (
 				<SelectControl
 					{ ...common }
 					__next40pxDefaultSize
 					label={ __(
 						'Translation (WPML, Polylang)',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					help={
 						structure
 							? __(
 									'Sub-fields follow this unless they set their own. Translate lets each language have its own rows.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  )
 							: __(
 									'Translate: each language has its own value. Copy: kept the same everywhere. Copy once: copied to new translations, then edited separately.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  )
 					}
 					value={ options.translation }
@@ -245,13 +245,13 @@ function IntegrationSettings( { field, updateField } ) {
 							label: structure
 								? __(
 										'Default (follow sub-fields)',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 								  )
 								: sprintf(
 										/* translators: %s: translation mode such as Translate or Copy */
 										__(
 											'Default (%s)',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										),
 										labels[
 											defaultTranslation( field.type )
@@ -271,11 +271,11 @@ function IntegrationSettings( { field, updateField } ) {
 					{ ...common }
 					label={ __(
 						'Include in SEO analysis',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					help={ __(
 						'Yoast SEO and Rank Math count this value as part of the content.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					checked={ options.seo }
 					onChange={ ( seo ) => set( { seo } ) }
@@ -284,10 +284,10 @@ function IntegrationSettings( { field, updateField } ) {
 			{ showGraphql && (
 				<ToggleControl
 					{ ...common }
-					label={ __( 'Show in GraphQL', 'custom-fields-meta-box' ) }
+					label={ __( 'Show in GraphQL', 'cfmb-kit' ) }
 					help={ __(
 						'Applies when the group has "Show in GraphQL" turned on.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					checked={ options.graphql }
 					onChange={ ( graphql ) => set( { graphql } ) }
@@ -376,7 +376,7 @@ export default function FieldSettings( {
 					{ ...common }
 					__next40pxDefaultSize
 					id={ `cfmb-field-label-${ field.key }` }
-					label={ __( 'Label', 'custom-fields-meta-box' ) }
+					label={ __( 'Label', 'cfmb-kit' ) }
 					value={ field.label }
 					onChange={ onLabelChange }
 				/>
@@ -384,10 +384,10 @@ export default function FieldSettings( {
 					<TextControl
 						{ ...common }
 						__next40pxDefaultSize
-						label={ __( 'Name', 'custom-fields-meta-box' ) }
+						label={ __( 'Name', 'cfmb-kit' ) }
 						help={ __(
 							'The key the value is saved under. Lowercase letters, numbers and underscores.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						value={ field.name }
 						onChange={ ( name ) =>
@@ -414,7 +414,7 @@ export default function FieldSettings( {
 							/* translators: 1: key length, 2: maximum length */
 							__(
 								'Saved keys for this field can reach %1$d characters; the limit is %2$d. Use a shorter name here or on the fields around it.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							keyLength,
 							config.keyMaxLength
@@ -424,10 +424,10 @@ export default function FieldSettings( {
 
 			<TextareaControl
 				{ ...common }
-				label={ __( 'Instructions', 'custom-fields-meta-box' ) }
+				label={ __( 'Instructions', 'cfmb-kit' ) }
 				help={ __(
 					'Shown under the field to help editors fill it in.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				rows={ 2 }
 				value={ field.instructions }
@@ -437,10 +437,10 @@ export default function FieldSettings( {
 			{ keepsValue && (
 				<ToggleControl
 					{ ...common }
-					label={ __( 'Required', 'custom-fields-meta-box' ) }
+					label={ __( 'Required', 'cfmb-kit' ) }
 					help={ __(
 						'Drafts can still be saved without it. Publishing needs a value.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					checked={ !! field.required }
 					onChange={ ( required ) => updateField( { required } ) }
@@ -461,7 +461,7 @@ export default function FieldSettings( {
 				{ ...common }
 				label={ __(
 					'Show only when other fields match',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				checked={ hasConditions }
 				onChange={ ( on ) =>
@@ -503,7 +503,7 @@ export default function FieldSettings( {
 			) }
 
 			<PanelBody
-				title={ __( 'More settings', 'custom-fields-meta-box' ) }
+				title={ __( 'More settings', 'cfmb-kit' ) }
 				initialOpen={ false }
 				className="cfmb-field-settings__more"
 			>
@@ -525,10 +525,10 @@ export default function FieldSettings( {
 						type="number"
 						min={ 0 }
 						max={ 100 }
-						label={ __( 'Width (%)', 'custom-fields-meta-box' ) }
+						label={ __( 'Width (%)', 'cfmb-kit' ) }
 						help={ __(
 							'Place fields side by side, for example two at 50.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						value={ field.wrapper?.width || '' }
 						onChange={ ( width ) =>
@@ -543,7 +543,7 @@ export default function FieldSettings( {
 					<TextControl
 						{ ...common }
 						__next40pxDefaultSize
-						label={ __( 'CSS class', 'custom-fields-meta-box' ) }
+						label={ __( 'CSS class', 'cfmb-kit' ) }
 						value={ field.wrapper?.class || '' }
 						onChange={ ( className ) =>
 							updateField( ( current ) => ( {
@@ -568,11 +568,11 @@ export default function FieldSettings( {
 						{ ...common }
 						label={ __(
 							'Include in the REST API',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						help={ __(
 							'Applies when the group has "Show in REST API" turned on.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						checked={ field.rest !== false }
 						onChange={ ( rest ) => updateField( { rest } ) }
@@ -585,7 +585,7 @@ export default function FieldSettings( {
 					/>
 				) }
 				<p className="cfmb-field-settings__key">
-					{ __( 'Field key:', 'custom-fields-meta-box' ) }{ ' ' }
+					{ __( 'Field key:', 'cfmb-kit' ) }{ ' ' }
 					<code>{ field.key }</code>
 				</p>
 			</PanelBody>

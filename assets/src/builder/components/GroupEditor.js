@@ -130,7 +130,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 					failure.message ||
 						__(
 							'This field group could not be loaded.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						)
 				)
 			);
@@ -196,7 +196,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 			snackbar(
 				__(
 					'Imported. You can edit this field group here now.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				)
 			);
 		} catch ( failure ) {
@@ -205,7 +205,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 					failure.message ||
 					__(
 						'The field group could not be imported.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 			} );
 		} finally {
@@ -221,7 +221,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 			setError( {
 				message: __(
 					'Give the field group a title.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 			} );
 			titleRef.current?.focus();
@@ -261,7 +261,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 			);
 			setSaved( snapshot( result ) );
 			setStored( true );
-			snackbar( __( 'Field group saved.', 'custom-fields-meta-box' ) );
+			snackbar( __( 'Field group saved.', 'cfmb-kit' ) );
 			syncNoteSnackbar( result.syncNote );
 			if ( isNew ) {
 				navigate( result.key, { replace: true, keepState: true } );
@@ -273,7 +273,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 					failure.message ||
 					__(
 						'The field group could not be saved. Please try again.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 				field: fieldKey,
 			} );
@@ -348,7 +348,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 				<Button variant="link" onClick={ () => navigate( '' ) }>
 					{ __(
 						'Back to all field groups',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				</Button>
 			</div>
@@ -359,7 +359,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 		return (
 			<div className="cfmb-editor cfmb-editor--loading">
 				<Spinner />{ ' ' }
-				{ __( 'Loading field group…', 'custom-fields-meta-box' ) }
+				{ __( 'Loading field group…', 'cfmb-kit' ) }
 			</div>
 		);
 	}
@@ -373,14 +373,14 @@ export default function GroupEditor( { groupKey, navigate } ) {
 						icon={ uiIcon( 'arrow-left-alt2' ) }
 						onClick={ back }
 					>
-						{ __( 'All field groups', 'custom-fields-meta-box' ) }
+						{ __( 'All field groups', 'cfmb-kit' ) }
 					</Button>
 					<div className="cfmb-editor__status" aria-live="polite">
 						{ dirty && (
 							<span className="cfmb-editor__dirty">
 								{ __(
 									'Unsaved changes',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							</span>
 						) }
@@ -392,7 +392,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 							aria-disabled={ saving }
 							onClick={ importToEdit }
 						>
-							{ __( 'Import to edit', 'custom-fields-meta-box' ) }
+							{ __( 'Import to edit', 'cfmb-kit' ) }
 						</Button>
 					) : (
 						<Button
@@ -402,10 +402,10 @@ export default function GroupEditor( { groupKey, navigate } ) {
 							onClick={ () => save() }
 						>
 							{ saving
-								? __( 'Saving…', 'custom-fields-meta-box' )
+								? __( 'Saving…', 'cfmb-kit' )
 								: __(
 										'Save field group',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 								  ) }
 						</Button>
 					) }
@@ -420,11 +420,11 @@ export default function GroupEditor( { groupKey, navigate } ) {
 						{ group.source === 'code'
 							? __(
 									"This field group is registered in code, so changes here can't be saved. Import it to edit it here; then remove it from your code.",
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  )
 							: __(
 									'This field group comes from a sync file and is not in the database yet. Import it to edit it here.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  ) }
 					</Notice>
 				) }
@@ -448,11 +448,11 @@ export default function GroupEditor( { groupKey, navigate } ) {
 							className="cfmb-editor__title"
 							label={ __(
 								'Field group title',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 							placeholder={ __(
 								'For example: Product details',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 							value={ group.title }
 							onChange={ ( title ) => patch( { title } ) }
@@ -461,7 +461,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 						<Card className="cfmb-editor__card">
 							<CardHeader>
 								<h2 className="cfmb-editor__card-title">
-									{ __( 'Fields', 'custom-fields-meta-box' ) }
+									{ __( 'Fields', 'cfmb-kit' ) }
 								</h2>
 							</CardHeader>
 							<CardBody>
@@ -480,7 +480,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 								<h2 className="cfmb-editor__card-title">
 									{ __(
 										'Location',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 								</h2>
 							</CardHeader>
@@ -493,7 +493,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 									<p className="cfmb-editor__hint">
 										{ __(
 											'As a Field Block, this group always shows in its block. Rules here add it to other places as well.',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										) }
 									</p>
 								) }
@@ -505,7 +505,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 								<h2 className="cfmb-editor__card-title">
 									{ __(
 										'Field Block',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 								</h2>
 							</CardHeader>
@@ -525,7 +525,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 								<h2 className="cfmb-editor__card-title">
 									{ __(
 										'Settings',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 								</h2>
 							</CardHeader>
@@ -543,9 +543,9 @@ export default function GroupEditor( { groupKey, navigate } ) {
 					<ConfirmModal
 						title={ __(
 							'Leave without saving?',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
-						confirmLabel={ __( 'Leave', 'custom-fields-meta-box' ) }
+						confirmLabel={ __( 'Leave', 'cfmb-kit' ) }
 						isDestructive
 						onConfirm={ () => {
 							setLeaving( false );
@@ -556,7 +556,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 						<p>
 							{ __(
 								'Your changes to this field group have not been saved.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</p>
 					</ConfirmModal>
@@ -566,11 +566,11 @@ export default function GroupEditor( { groupKey, navigate } ) {
 					<ConfirmModal
 						title={ __(
 							'Rename fields used as a preset?',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						confirmLabel={ __(
 							'Save anyway',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						onConfirm={ () => {
 							setRenames( null );
@@ -581,7 +581,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 						<p>
 							{ __(
 								'These field groups insert this one as a preset:',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</p>
 						<ul className="cfmb-renames">
@@ -592,7 +592,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 						<p>
 							{ __(
 								'These fields were renamed or removed:',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</p>
 						<ul className="cfmb-renames">
@@ -606,7 +606,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 									) : (
 										__(
 											'(removed)',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										)
 									) }
 								</li>
@@ -615,7 +615,7 @@ export default function GroupEditor( { groupKey, navigate } ) {
 						<p>
 							{ __(
 								'Values saved under the old names stay in the database, but those groups will no longer show them. Change the names back to see them again.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</p>
 					</ConfirmModal>

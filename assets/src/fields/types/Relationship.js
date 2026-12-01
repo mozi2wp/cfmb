@@ -63,7 +63,7 @@ export default function Relationship( {
 			sprintf(
 				/* translators: %s: item title */ __(
 					'%s added.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				item.title
 			)
@@ -77,7 +77,7 @@ export default function Relationship( {
 			sprintf(
 				/* translators: %s: item title */ __(
 					'%s removed.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				item.title
 			)
@@ -106,11 +106,11 @@ export default function Relationship( {
 							type="search"
 							placeholder={ __(
 								'Search…',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 							aria-label={ __(
 								'Search posts',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 							value={ text }
 							onChange={ ( event ) => {
@@ -128,7 +128,7 @@ export default function Relationship( {
 								className="cfmb-input"
 								aria-label={ __(
 									'Post type',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 								value={ postType }
 								onChange={ ( event ) => {
@@ -142,7 +142,7 @@ export default function Relationship( {
 								<option value="">
 									{ __(
 										'All types',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 								</option>
 								{ typeOptions.map( ( type ) => (
@@ -159,7 +159,7 @@ export default function Relationship( {
 							className="cfmb-input"
 							aria-label={ __(
 								'Category or tag',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 							value={ term }
 							onChange={ ( event ) => {
@@ -173,7 +173,7 @@ export default function Relationship( {
 							<option value="">
 								{ __(
 									'Any category or tag',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							</option>
 							{ termFilters.map( ( filter ) => (
@@ -200,7 +200,7 @@ export default function Relationship( {
 					className="cfmb-relationship__list"
 					aria-label={ __(
 						'Posts to choose from',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				>
 					{ results.items.map( ( item ) => (
@@ -213,7 +213,7 @@ export default function Relationship( {
 							>
 								<ItemLabel item={ item } />
 								<span className="screen-reader-text">
-									{ __( '(add)', 'custom-fields-meta-box' ) }
+									{ __( '(add)', 'cfmb-kit' ) }
 								</span>
 							</button>
 						</li>
@@ -228,7 +228,7 @@ export default function Relationship( {
 							{ results.error ||
 								__(
 									'Nothing found.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 						</li>
 					) }
@@ -244,7 +244,7 @@ export default function Relationship( {
 									)
 								}
 							>
-								{ __( 'Show more', 'custom-fields-meta-box' ) }
+								{ __( 'Show more', 'cfmb-kit' ) }
 							</Button>
 						</li>
 					) }
@@ -257,14 +257,14 @@ export default function Relationship( {
 								/* translators: 1: number chosen, 2: maximum */
 								__(
 									'Chosen: %1$d of %2$d',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 								selected.length,
 								max
 						  )
 						: sprintf(
 								/* translators: %d: number chosen */
-								__( 'Chosen: %d', 'custom-fields-meta-box' ),
+								__( 'Chosen: %d', 'cfmb-kit' ),
 								selected.length
 						  ) }
 				</p>
@@ -278,7 +278,7 @@ export default function Relationship( {
 									icon={ uiIcon( 'arrow-up-alt2' ) }
 									label={ __(
 										'Move up',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 									disabled={ index === 0 }
 									onClick={ () => move( index, -1 ) }
@@ -288,7 +288,7 @@ export default function Relationship( {
 									icon={ uiIcon( 'arrow-down-alt2' ) }
 									label={ __(
 										'Move down',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 									disabled={ index === selected.length - 1 }
 									onClick={ () => move( index, 1 ) }
@@ -301,7 +301,7 @@ export default function Relationship( {
 										sprintf(
 											/* translators: %s: item title */ __(
 												'Remove %s',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											item.title
 										)
@@ -315,7 +315,7 @@ export default function Relationship( {
 						<li className="cfmb-picker__note">
 							{ __(
 								'Pick posts from the list.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</li>
 					) }

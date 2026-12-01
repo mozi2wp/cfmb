@@ -1,6 +1,6 @@
 /**
  * Switch Assistant: bring an ACF or Secure Custom Fields site over, or a site
- * built with another plugin that registered itself as a source (CFMB Pro).
+ * built with another plugin that registered itself as a source (CFMB Kit Pro).
  */
 import { useEffect, useState } from '@wordpress/element';
 import {
@@ -31,34 +31,34 @@ const SECTIONS = [
 	{
 		list: 'groups',
 		pick: 'groups',
-		title: __( 'Field groups', 'custom-fields-meta-box' ),
+		title: __( 'Field groups', 'cfmb-kit' ),
 	},
 	{
 		list: 'postTypes',
 		pick: 'post_types',
-		title: __( 'Post types', 'custom-fields-meta-box' ),
+		title: __( 'Post types', 'cfmb-kit' ),
 	},
 	{
 		list: 'taxonomies',
 		pick: 'taxonomies',
-		title: __( 'Taxonomies', 'custom-fields-meta-box' ),
+		title: __( 'Taxonomies', 'cfmb-kit' ),
 	},
 	{
 		list: 'optionsPages',
 		pick: 'options_pages',
-		title: __( 'Options pages', 'custom-fields-meta-box' ),
+		title: __( 'Options pages', 'cfmb-kit' ),
 	},
 ];
 
 const STATUS = {
 	imported: __(
 		'Definitions imported. Values not converted yet.',
-		'custom-fields-meta-box'
+		'cfmb-kit'
 	),
-	converting: __( 'Converting values…', 'custom-fields-meta-box' ),
-	done: __( 'Done.', 'custom-fields-meta-box' ),
-	undoing: __( 'Undoing…', 'custom-fields-meta-box' ),
-	undone: __( 'Undone. Original values restored.', 'custom-fields-meta-box' ),
+	converting: __( 'Converting values…', 'cfmb-kit' ),
+	done: __( 'Done.', 'cfmb-kit' ),
+	undoing: __( 'Undoing…', 'cfmb-kit' ),
+	undone: __( 'Undone. Original values restored.', 'cfmb-kit' ),
 };
 
 function Item( { item, picked, onToggle } ) {
@@ -74,7 +74,7 @@ function Item( { item, picked, onToggle } ) {
 					'%d field',
 					'%d fields',
 					item.fields,
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				item.fields
 			)
@@ -91,7 +91,7 @@ function Item( { item, picked, onToggle } ) {
 				label={ item.title || item.key }
 				help={
 					item.imported
-						? __( 'Already imported', 'custom-fields-meta-box' )
+						? __( 'Already imported', 'cfmb-kit' )
 						: detail.join( ' · ' )
 				}
 				checked={ ! item.imported && picked }
@@ -111,7 +111,7 @@ function Item( { item, picked, onToggle } ) {
 								'%d thing to check',
 								'%d things to check',
 								notes.length,
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							notes.length
 						) }
@@ -129,7 +129,7 @@ function Item( { item, picked, onToggle } ) {
 	);
 }
 
-const ACF_LABEL = __( 'ACF or Secure Custom Fields', 'custom-fields-meta-box' );
+const ACF_LABEL = __( 'ACF or Secure Custom Fields', 'cfmb-kit' );
 
 function Run( { run, sourceActive, label, onChange } ) {
 	const [ busy, setBusy ] = useState( '' );
@@ -150,15 +150,15 @@ function Run( { run, sourceActive, label, onChange } ) {
 			speak( STATUS[ result.status ] || '' );
 			snackbar(
 				kind === 'undo'
-					? __( 'Import undone.', 'custom-fields-meta-box' )
-					: __( 'Values converted.', 'custom-fields-meta-box' )
+					? __( 'Import undone.', 'cfmb-kit' )
+					: __( 'Values converted.', 'cfmb-kit' )
 			);
 		} catch ( failure ) {
 			setError(
 				failure.message ||
 					__(
 						'That did not work. Try again.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 			);
 		} finally {
@@ -176,7 +176,7 @@ function Run( { run, sourceActive, label, onChange } ) {
 				failure.message ||
 					__(
 						'That did not work. Try again.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 			);
 			setBusy( '' );
@@ -199,7 +199,7 @@ function Run( { run, sourceActive, label, onChange } ) {
 					/* translators: 1: definitions created, 2: values changed, 3: options page values moved, 4: rows kept for undo */
 					__(
 						'%1$d definitions created · %2$d values changed · %3$d options page values moved · %4$d originals kept for undo',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					run.created,
 					run.counts.converted,
@@ -215,7 +215,7 @@ function Run( { run, sourceActive, label, onChange } ) {
 							'%d item created (posts from content types and connection links).',
 							'%d items created (posts from content types and connection links).',
 							run.counts.items,
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						run.counts.items
 					) }
@@ -229,7 +229,7 @@ function Run( { run, sourceActive, label, onChange } ) {
 							'%d value was left alone because CFMB already had one or it could not be read.',
 							'%d values were left alone because CFMB already had one or they could not be read.',
 							run.counts.kept,
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						run.counts.kept
 					) }
@@ -240,7 +240,7 @@ function Run( { run, sourceActive, label, onChange } ) {
 					<summary>
 						{ __(
 							'Notes from the import',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 					</summary>
 					<ul>
@@ -265,8 +265,8 @@ function Run( { run, sourceActive, label, onChange } ) {
 						onClick={ () => loop( 'convert' ) }
 					>
 						{ busy === 'convert'
-							? __( 'Converting…', 'custom-fields-meta-box' )
-							: __( 'Convert values', 'custom-fields-meta-box' ) }
+							? __( 'Converting…', 'cfmb-kit' )
+							: __( 'Convert values', 'cfmb-kit' ) }
 					</Button>
 				) }
 				{ canUndo && (
@@ -278,8 +278,8 @@ function Run( { run, sourceActive, label, onChange } ) {
 						onClick={ () => setConfirm( 'undo' ) }
 					>
 						{ busy === 'undo'
-							? __( 'Undoing…', 'custom-fields-meta-box' )
-							: __( 'Undo import', 'custom-fields-meta-box' ) }
+							? __( 'Undoing…', 'cfmb-kit' )
+							: __( 'Undo import', 'cfmb-kit' ) }
 					</Button>
 				) }
 				{ [ 'done', 'undone' ].includes( run.status ) && (
@@ -292,7 +292,7 @@ function Run( { run, sourceActive, label, onChange } ) {
 					>
 						{ __(
 							'Remove from the list',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 					</Button>
 				) }
@@ -303,7 +303,7 @@ function Run( { run, sourceActive, label, onChange } ) {
 						/* translators: %s: plugin name */
 						__(
 							'Deactivate %s first, then convert. Until then the imported field groups stay off.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						label
 					) }
@@ -313,11 +313,11 @@ function Run( { run, sourceActive, label, onChange } ) {
 				<ConfirmModal
 					title={ __(
 						'Undo this import?',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					confirmLabel={ __(
 						'Undo import',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					isDestructive
 					onConfirm={ () => {
@@ -331,7 +331,7 @@ function Run( { run, sourceActive, label, onChange } ) {
 							/* translators: %s: plugin name */
 							__(
 								'Values go back exactly as %s saved them, and the definitions this import created move to the trash. Posts and links it created are deleted. Edits made since then to converted values are lost.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							label
 						) }
@@ -342,9 +342,9 @@ function Run( { run, sourceActive, label, onChange } ) {
 				<ConfirmModal
 					title={ __(
 						'Remove this import from the list?',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
-					confirmLabel={ __( 'Remove', 'custom-fields-meta-box' ) }
+					confirmLabel={ __( 'Remove', 'cfmb-kit' ) }
 					isDestructive
 					onConfirm={ () => {
 						setConfirm( '' );
@@ -357,7 +357,7 @@ function Run( { run, sourceActive, label, onChange } ) {
 							/* translators: %s: plugin name */
 							__(
 								'The copies of the original %s values are deleted, so this import can no longer be undone. Your CFMB content is not touched.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							label
 						) }
@@ -383,10 +383,10 @@ function SourcePicker( { sources, current, onPick } ) {
 		<div
 			className="cfmb-switch__sources"
 			role="group"
-			aria-label={ __( 'Switch from', 'custom-fields-meta-box' ) }
+			aria-label={ __( 'Switch from', 'cfmb-kit' ) }
 		>
 			<span className="cfmb-switch__sources-label">
-				{ __( 'Switch from:', 'custom-fields-meta-box' ) }
+				{ __( 'Switch from:', 'cfmb-kit' ) }
 			</span>
 			{ choices.map( ( source ) => (
 				<Button
@@ -426,7 +426,7 @@ export default function SwitchScreen() {
 					failure.message ||
 						__(
 							'The data could not be read.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						)
 				)
 			);
@@ -465,7 +465,7 @@ export default function SwitchScreen() {
 				<Spinner />{ ' ' }
 				{ sprintf(
 					/* translators: %s: plugin name */
-					__( 'Reading %s data…', 'custom-fields-meta-box' ),
+					__( 'Reading %s data…', 'cfmb-kit' ),
 					label
 				) }
 			</div>
@@ -493,7 +493,7 @@ export default function SwitchScreen() {
 						'Imported %d definition.',
 						'Imported %d definitions.',
 						run.created,
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					run.created
 				)
@@ -504,7 +504,7 @@ export default function SwitchScreen() {
 				failure.message ||
 					__(
 						'The import did not finish. Try again; finished parts are skipped.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 			);
 		} finally {
@@ -524,7 +524,7 @@ export default function SwitchScreen() {
 		<div className="cfmb-switch">
 			<div className="cfmb-list__header">
 				<h1 className="wp-heading-inline">
-					{ __( 'Switch Assistant', 'custom-fields-meta-box' ) }
+					{ __( 'Switch Assistant', 'cfmb-kit' ) }
 				</h1>
 			</div>
 			<SourcePicker
@@ -537,7 +537,7 @@ export default function SwitchScreen() {
 					/* translators: %s: plugin name */
 					__(
 						'Bring field groups, post types, taxonomies, options pages and their values over from %s. Every value that changes is kept, so you can undo the import.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					label
 				) }
@@ -549,7 +549,7 @@ export default function SwitchScreen() {
 						/* translators: %s: plugin name */
 						__(
 							'%s is active. You can import now; the field groups stay off until you deactivate it and convert the values below. Post types and taxonomies it still registers wait until then too.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						label
 					) }
@@ -580,7 +580,7 @@ export default function SwitchScreen() {
 								/* translators: %s: plugin name */
 								__(
 									'No %s data was found on this site.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 								label
 							) }
@@ -593,7 +593,7 @@ export default function SwitchScreen() {
 						<h2 className="cfmb-editor__card-title">
 							{ __(
 								'1. Choose what to import',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</h2>
 					</CardHeader>
@@ -643,10 +643,10 @@ export default function SwitchScreen() {
 							onClick={ runImport }
 						>
 							{ importing
-								? __( 'Importing…', 'custom-fields-meta-box' )
+								? __( 'Importing…', 'cfmb-kit' )
 								: __(
 										'Import selected',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 								  ) }
 						</Button>
 					</CardBody>
@@ -659,7 +659,7 @@ export default function SwitchScreen() {
 						<h2 className="cfmb-editor__card-title">
 							{ __(
 								'2. Convert values',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</h2>
 					</CardHeader>
@@ -668,11 +668,11 @@ export default function SwitchScreen() {
 							{ source
 								? __(
 										"Values are rewritten into CFMB's format where they differ, content type items become posts and relationships become Connections. It runs in small batches, so leave this page open until it finishes.",
-										'custom-fields-meta-box'
+										'cfmb-kit'
 								  )
 								: __(
 										"Most values already fit CFMB. Lists (checkboxes, relationships, galleries, flexible content) and dates are rewritten, and options page values move to CFMB's names. It runs in small batches, so leave this page open until it finishes.",
-										'custom-fields-meta-box'
+										'cfmb-kit'
 								  ) }
 						</p>
 						<ul className="cfmb-switch__runs">

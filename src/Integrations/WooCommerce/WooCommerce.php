@@ -302,12 +302,25 @@ class WooCommerce {
 	public function save_variation( $variation_id, $index = 0 ): void {
 		$variation_id = (int) $variation_id;
 
+		// Variations save over AJAX (WooCommerce's nonce) or with the product form (CFMB's nonce).
+		if ( wp_doing_ajax() ) {
+			if ( false === check_ajax_referer( 'save-variations', 'security', false ) ) {
+				return;
+			}
+		} elseif ( ! isset( $_POST[ Form_Saver::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ Form_Saver::NONCE_NAME ] ) ), Form_Saver::NONCE_ACTION ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( 'edit_post', $variation_id ) ) {
+			return;
+		}
+
 		// Each entry is a JSON string per group; values are sanitized per field in Form_Saver::save().
-		$posted = isset( $_POST[ self::VARIATIONS_INPUT ][ $variation_id ] ) && is_array( $_POST[ self::VARIATIONS_INPUT ][ $variation_id ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked below.
-			? wp_unslash( $_POST[ self::VARIATIONS_INPUT ][ $variation_id ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$posted = isset( $_POST[ self::VARIATIONS_INPUT ][ $variation_id ] ) && is_array( $_POST[ self::VARIATIONS_INPUT ][ $variation_id ] )
+			? wp_unslash( $_POST[ self::VARIATIONS_INPUT ][ $variation_id ] ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Decoded by Form_Saver::decode_groups(), sanitized per field in save().
 			: null;
 
-		if ( null === $posted || ! current_user_can( 'edit_post', $variation_id ) || ! $this->verified() ) {
+		if ( null === $posted ) {
 			return;
 		}
 
@@ -315,20 +328,5 @@ class WooCommerce {
 		$errors = $this->saver->save( $ref, Context::for_post( $variation_id, 'product_variation' ), true, Form_Saver::decode_groups( $posted ) );
 
 		Save_Errors::remember( $ref, $errors );
-	}
-
-	/**
-	 * Nonce check for either way variations are saved.
-	 *
-	 * @return bool
-	 */
-	private function verified(): bool {
-		if ( wp_doing_ajax() ) {
-			return false !== check_ajax_referer( 'save-variations', 'security', false );
-		}
-
-		$nonce = isset( $_POST[ Form_Saver::NONCE_NAME ] ) ? sanitize_text_field( wp_unslash( $_POST[ Form_Saver::NONCE_NAME ] ) ) : '';
-
-		return false !== wp_verify_nonce( $nonce, Form_Saver::NONCE_ACTION );
 	}
 }

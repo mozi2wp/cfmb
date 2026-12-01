@@ -24,8 +24,8 @@ abstract class Abstract_Rule implements Rule {
 	 */
 	public function operators(): array {
 		return array(
-			'==' => __( 'is', 'custom-fields-meta-box' ),
-			'!=' => __( 'is not', 'custom-fields-meta-box' ),
+			'==' => __( 'is', 'cfmb-kit' ),
+			'!=' => __( 'is not', 'cfmb-kit' ),
 		);
 	}
 

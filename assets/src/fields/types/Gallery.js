@@ -44,8 +44,8 @@ export default function Gallery( {
 			library.uploadedTo = objectId;
 		}
 		frameRef.current = media( {
-			title: __( 'Add images', 'custom-fields-meta-box' ),
-			button: { text: __( 'Add to gallery', 'custom-fields-meta-box' ) },
+			title: __( 'Add images', 'cfmb-kit' ),
+			button: { text: __( 'Add to gallery', 'cfmb-kit' ) },
 			library,
 			multiple: 'add',
 		} );
@@ -83,7 +83,7 @@ export default function Gallery( {
 			sprintf(
 				/* translators: %d: new position number */ __(
 					'Image moved to position %d.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				to + 1
 			)
@@ -131,7 +131,7 @@ export default function Gallery( {
 									icon={ uiIcon( 'arrow-left-alt2' ) }
 									label={ __(
 										'Move earlier',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 									disabled={ index === 0 }
 									onClick={ () => move( index, index - 1 ) }
@@ -141,7 +141,7 @@ export default function Gallery( {
 									icon={ uiIcon( 'arrow-right-alt2' ) }
 									label={ __(
 										'Move later',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									) }
 									disabled={ index === items.length - 1 }
 									onClick={ () => move( index, index + 1 ) }
@@ -155,12 +155,12 @@ export default function Gallery( {
 										sprintf(
 											/* translators: %s: value */ __(
 												'Remove %s',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											item.title ||
 												__(
 													'image',
-													'custom-fields-meta-box'
+													'cfmb-kit'
 												)
 										)
 									}
@@ -174,7 +174,7 @@ export default function Gallery( {
 										speak(
 											__(
 												'Image removed.',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											)
 										);
 									} }
@@ -193,8 +193,8 @@ export default function Gallery( {
 					onClick={ open }
 				>
 					{ items.length
-						? __( 'Add more images', 'custom-fields-meta-box' )
-						: __( 'Add images', 'custom-fields-meta-box' ) }
+						? __( 'Add more images', 'cfmb-kit' )
+						: __( 'Add images', 'cfmb-kit' ) }
 				</Button>
 				{ items.length > 0 && (
 					<Button
@@ -202,7 +202,7 @@ export default function Gallery( {
 						isDestructive
 						onClick={ () => onChange( [] ) }
 					>
-						{ __( 'Remove all', 'custom-fields-meta-box' ) }
+						{ __( 'Remove all', 'cfmb-kit' ) }
 					</Button>
 				) }
 			</div>

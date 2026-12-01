@@ -15,9 +15,9 @@ import { uiIcon } from '../shared/ui-icons';
 const settings = window.cfmbConnections || {};
 
 const PLACEHOLDERS = {
-	post: __( 'Search posts…', 'custom-fields-meta-box' ),
-	term: __( 'Search terms…', 'custom-fields-meta-box' ),
-	user: __( 'Search users…', 'custom-fields-meta-box' ),
+	post: __( 'Search posts…', 'cfmb-kit' ),
+	term: __( 'Search terms…', 'cfmb-kit' ),
+	user: __( 'Search users…', 'cfmb-kit' ),
 };
 
 function search( config, text, page ) {
@@ -110,7 +110,7 @@ export default function ConnectionBox( { config } ) {
 						failure?.message ||
 							__(
 								'Search failed. Try again.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							)
 					);
 				}
@@ -141,7 +141,7 @@ export default function ConnectionBox( { config } ) {
 			sprintf(
 				/* translators: %s: item title */ __(
 					'%s linked.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				item.title
 			)
@@ -155,7 +155,7 @@ export default function ConnectionBox( { config } ) {
 			sprintf(
 				/* translators: %s: item title */ __(
 					'%s unlinked.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				item.title
 			)
@@ -181,7 +181,7 @@ export default function ConnectionBox( { config } ) {
 					className="cfmb-connection__selected"
 					aria-label={ __(
 						'Linked items',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				>
 					{ selected.map( ( item, index ) => (
@@ -204,7 +204,7 @@ export default function ConnectionBox( { config } ) {
 											icon={ uiIcon( 'arrow-up-alt2' ) }
 											label={ __(
 												'Move up',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 											disabled={ index === 0 }
 											accessibleWhenDisabled
@@ -215,7 +215,7 @@ export default function ConnectionBox( { config } ) {
 											icon={ uiIcon( 'arrow-down-alt2' ) }
 											label={ __(
 												'Move down',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 											disabled={
 												index === selected.length - 1
@@ -233,7 +233,7 @@ export default function ConnectionBox( { config } ) {
 										/* translators: %s: item title */
 										__(
 											'Unlink %s',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										),
 										item.title
 									) }
@@ -252,7 +252,7 @@ export default function ConnectionBox( { config } ) {
 				<p className="cfmb-connection__empty description">
 					{ __(
 						'Nothing linked yet. Search below to add items.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				</p>
 			) }
@@ -286,7 +286,7 @@ export default function ConnectionBox( { config } ) {
 				<p className="cfmb-connection__hint description">
 					{ __(
 						'Only one item can be linked. Picking another replaces it.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				</p>
 			) }
@@ -309,11 +309,11 @@ export default function ConnectionBox( { config } ) {
 									{ isChosen
 										? __(
 												'Linked',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 										  )
 										: __(
 												'Link',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 										  ) }
 								</span>
 							</button>
@@ -322,7 +322,7 @@ export default function ConnectionBox( { config } ) {
 				} ) }
 				{ ! loading && ! error && results.length === 0 && (
 					<li className="cfmb-connection__none">
-						{ __( 'No matches.', 'custom-fields-meta-box' ) }
+						{ __( 'No matches.', 'cfmb-kit' ) }
 					</li>
 				) }
 			</ul>
@@ -334,7 +334,7 @@ export default function ConnectionBox( { config } ) {
 					accessibleWhenDisabled
 					onClick={ () => run( text, page + 1 ) }
 				>
-					{ __( 'Show more', 'custom-fields-meta-box' ) }
+					{ __( 'Show more', 'cfmb-kit' ) }
 				</Button>
 			) }
 		</div>

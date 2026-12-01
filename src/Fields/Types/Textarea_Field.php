@@ -31,7 +31,7 @@ class Textarea_Field extends Text_Field {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Text area', 'custom-fields-meta-box' );
+		return __( 'Text area', 'cfmb-kit' );
 	}
 
 	/**
@@ -41,21 +41,21 @@ class Textarea_Field extends Text_Field {
 	 */
 	public function settings_schema(): array {
 		return array(
-			$this->setting( 'default_value', __( 'Default value', 'custom-fields-meta-box' ), 'textarea' ),
-			$this->setting( 'placeholder', __( 'Placeholder', 'custom-fields-meta-box' ), 'text' ),
-			$this->setting( 'rows', __( 'Rows', 'custom-fields-meta-box' ), 'number', 4, array( 'advanced' => true ) ),
-			$this->setting( 'maxlength', __( 'Character limit', 'custom-fields-meta-box' ), 'number', '', array( 'advanced' => true ) ),
+			$this->setting( 'default_value', __( 'Default value', 'cfmb-kit' ), 'textarea' ),
+			$this->setting( 'placeholder', __( 'Placeholder', 'cfmb-kit' ), 'text' ),
+			$this->setting( 'rows', __( 'Rows', 'cfmb-kit' ), 'number', 4, array( 'advanced' => true ) ),
+			$this->setting( 'maxlength', __( 'Character limit', 'cfmb-kit' ), 'number', '', array( 'advanced' => true ) ),
 			$this->setting(
 				'new_lines',
-				__( 'Line breaks in output', 'custom-fields-meta-box' ),
+				__( 'Line breaks in output', 'cfmb-kit' ),
 				'select',
 				'wpautop',
 				array(
 					'advanced' => true,
 					'options'  => array(
-						'wpautop' => __( 'Wrap paragraphs', 'custom-fields-meta-box' ),
-						'br'      => __( 'Add line breaks', 'custom-fields-meta-box' ),
-						'none'    => __( 'Plain text', 'custom-fields-meta-box' ),
+						'wpautop' => __( 'Wrap paragraphs', 'cfmb-kit' ),
+						'br'      => __( 'Add line breaks', 'cfmb-kit' ),
+						'none'    => __( 'Plain text', 'cfmb-kit' ),
 					),
 				)
 			),

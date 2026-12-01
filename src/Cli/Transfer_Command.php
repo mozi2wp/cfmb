@@ -52,12 +52,17 @@ class Transfer_Command {
 	 *   - php
 	 * ---
 	 *
-	 * [--dir=<dir>]
-	 * : Folder for JSON files. Default: the current folder.
+	 * [--stdout]
+	 * : Print the JSON instead of writing files, to pipe or redirect it.
+	 *
+	 * JSON files are written to a new folder with a random name inside
+	 * uploads/cfmb-kit/exports/. The folder is closed to direct web access;
+	 * copy the files from there, then delete the folder.
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp cfmb export --dir=wp-content/themes/my-theme/cfmb-json
+	 *     wp cfmb export
+	 *     wp cfmb export --stdout > cfmb-definitions.json
 	 *     wp cfmb export grp_1a2b3c4d5e --format=php > fields.php
 	 *
 	 * @param string[]             $args       Keys.
@@ -84,32 +89,50 @@ class Transfer_Command {
 			return;
 		}
 
-		$dir = untrailingslashit( (string) ( $assoc_args['dir'] ?? getcwd() ) );
+		$flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+		$items = array_map( fn( array $definition ) => $this->portable( $definition ), $definitions );
 
-		if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
+		if ( ! empty( $assoc_args['stdout'] ) ) {
+			\WP_CLI::line( (string) wp_json_encode( array_values( $items ), $flags ) );
+			return;
+		}
+
+		// A new folder with an unguessable name in the plugin's uploads folder, closed to the web.
+		$dir = Sync_Files::storage_dir( 'exports' ) . '/export-' . gmdate( 'Ymd-His' ) . '-' . strtolower( wp_generate_password( 16, false ) );
+
+		if ( ! Sync_Files::prepare_private_dir( Sync_Files::storage_dir( 'exports' ) ) || ! Sync_Files::prepare_private_dir( $dir ) ) {
 			\WP_CLI::error( "Could not create {$dir}." );
 		}
 
-		foreach ( $definitions as $definition ) {
-			$data = array_merge(
-				array(
-					'key'  => $definition['item']['key'],
-					'kind' => $definition['kind'],
-				),
-				$definition['item'],
-				array( 'modified' => time() )
-			);
-			$path = $dir . '/' . $definition['item']['key'] . '.json';
+		foreach ( $items as $data ) {
+			$path = $dir . '/' . sanitize_file_name( (string) $data['key'] ) . '.json';
+			$json = wp_json_encode( $data, $flags );
 
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- WP-CLI writes to a folder the user named.
-			if ( false === file_put_contents( $path, wp_json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "\n" ) ) {
+			if ( ! is_string( $json ) || ! Sync_Files::put_file( $path, $json . "\n" ) ) {
 				\WP_CLI::error( "Could not write {$path}." );
 			}
 
 			\WP_CLI::log( $path );
 		}
 
-		\WP_CLI::success( count( $definitions ) . ' exported.' );
+		\WP_CLI::success( count( $items ) . " exported to {$dir}" );
+	}
+
+	/**
+	 * A definition as stored in a JSON file.
+	 *
+	 * @param array<string, mixed> $definition Definition from Sync_Manager::export().
+	 * @return array<string, mixed>
+	 */
+	private function portable( array $definition ): array {
+		return array_merge(
+			array(
+				'key'  => $definition['item']['key'],
+				'kind' => $definition['kind'],
+			),
+			$definition['item'],
+			array( 'modified' => time() )
+		);
 	}
 
 	/**

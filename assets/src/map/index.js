@@ -185,7 +185,7 @@ function Canvas( { provider, field, place, onPoint, onZoom } ) {
 					if ( mapId && maps.marker?.AdvancedMarkerElement ) {
 						const pin = new maps.marker.AdvancedMarkerElement( {
 							gmpDraggable: true,
-							title: __( 'Place', 'custom-fields-meta-box' ),
+							title: __( 'Place', 'cfmb-kit' ),
 						} );
 						marker.current = {
 							show: ( point ) => {
@@ -347,20 +347,20 @@ function Canvas( { provider, field, place, onPoint, onZoom } ) {
 				role="application"
 				aria-label={ __(
 					'Map. Click to place the pin, or drag the pin to move it.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 			/>
 			{ status === 'loading' && (
 				<p className="cfmb-map__status">
 					<Spinner />{ ' ' }
-					{ __( 'Loading map…', 'custom-fields-meta-box' ) }
+					{ __( 'Loading map…', 'cfmb-kit' ) }
 				</p>
 			) }
 			{ status === 'error' && (
 				<p className="cfmb-field__error">
 					{ __(
 						'Google Maps could not load. Check the API key in CFMB settings.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 				</p>
 			) }
@@ -391,7 +391,7 @@ function MapView( { field, id, place, onPlace } ) {
 					sprintf(
 						/* translators: %s: address */ __(
 							'Address set to %s.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						address
 					)
@@ -415,16 +415,16 @@ function MapView( { field, id, place, onPlace } ) {
 					places.length
 						? __(
 								'Places found. Choose one below the search box.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 						  )
-						: __( 'No places found.', 'custom-fields-meta-box' )
+						: __( 'No places found.', 'cfmb-kit' )
 				);
 			} )
 			.catch( () =>
 				setError(
 					__(
 						'Address search is not available right now.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 				)
 			)
@@ -438,7 +438,7 @@ function MapView( { field, id, place, onPlace } ) {
 					className="screen-reader-text"
 					htmlFor={ `${ id }-search` }
 				>
-					{ __( 'Search for an address', 'custom-fields-meta-box' ) }
+					{ __( 'Search for an address', 'cfmb-kit' ) }
 				</label>
 				<input
 					id={ `${ id }-search` }
@@ -446,7 +446,7 @@ function MapView( { field, id, place, onPlace } ) {
 					type="search"
 					placeholder={ __(
 						'Search for an address',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					value={ query }
 					onChange={ ( event ) => setQuery( event.target.value ) }
@@ -458,7 +458,7 @@ function MapView( { field, id, place, onPlace } ) {
 					} }
 				/>
 				<Button variant="secondary" isBusy={ busy } onClick={ find }>
-					{ __( 'Search', 'custom-fields-meta-box' ) }
+					{ __( 'Search', 'cfmb-kit' ) }
 				</Button>
 			</div>
 			{ error && <p className="cfmb-field__error">{ error }</p> }

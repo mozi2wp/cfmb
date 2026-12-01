@@ -67,7 +67,7 @@ function TimeInput( { field, id, value, onChange, describedBy } ) {
 					size="compact"
 					onClick={ () => onChange( '' ) }
 				>
-					{ __( 'Clear', 'custom-fields-meta-box' ) }
+					{ __( 'Clear', 'cfmb-kit' ) }
 				</Button>
 			) }
 		</div>
@@ -127,11 +127,11 @@ export default function DateTime( props ) {
 								{ withTime
 									? __(
 											'Choose a date and time',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 									  )
 									: __(
 											'Choose a date',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 									  ) }
 							</span>
 						) }
@@ -171,7 +171,7 @@ export default function DateTime( props ) {
 					size="compact"
 					onClick={ () => onChange( '' ) }
 				>
-					{ __( 'Clear', 'custom-fields-meta-box' ) }
+					{ __( 'Clear', 'cfmb-kit' ) }
 				</Button>
 			) }
 		</div>

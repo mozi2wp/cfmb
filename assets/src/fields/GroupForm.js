@@ -197,7 +197,7 @@ export default function GroupForm( { config, input, registry, components } ) {
 			<p className="cfmb-group__empty">
 				{ __(
 					'This field group has no fields yet.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 			</p>
 		);

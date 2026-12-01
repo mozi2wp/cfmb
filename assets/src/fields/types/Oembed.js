@@ -38,7 +38,7 @@ export default function Oembed( { field, id, value, onChange, describedBy } ) {
 								? ''
 								: __(
 										'No preview for this address.',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 								  ),
 							loading: false,
 						} )
@@ -51,7 +51,7 @@ export default function Oembed( { field, id, value, onChange, describedBy } ) {
 							html: '',
 							error: __(
 								"This address can't be embedded. It is saved as a plain link.",
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							loading: false,
 						} )
@@ -71,7 +71,7 @@ export default function Oembed( { field, id, value, onChange, describedBy } ) {
 				type="url"
 				placeholder={ __(
 					'Paste a YouTube, Vimeo or other link',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				value={ value ?? '' }
 				aria-describedby={ describedBy }
@@ -81,7 +81,7 @@ export default function Oembed( { field, id, value, onChange, describedBy } ) {
 			{ preview.loading && (
 				<p className="cfmb-oembed__status">
 					<Spinner />{ ' ' }
-					{ __( 'Loading preview…', 'custom-fields-meta-box' ) }
+					{ __( 'Loading preview…', 'cfmb-kit' ) }
 				</p>
 			) }
 			{ preview.error && (
@@ -93,7 +93,7 @@ export default function Oembed( { field, id, value, onChange, describedBy } ) {
 						html={ preview.html }
 						title={ __(
 							'Embed preview',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 					/>
 				</div>

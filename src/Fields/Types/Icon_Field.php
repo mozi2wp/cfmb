@@ -34,7 +34,7 @@ class Icon_Field extends Abstract_Field {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Icon', 'custom-fields-meta-box' );
+		return __( 'Icon', 'cfmb-kit' );
 	}
 
 	/**
@@ -55,25 +55,25 @@ class Icon_Field extends Abstract_Field {
 		return array(
 			$this->setting(
 				'sources',
-				__( 'Icon sources', 'custom-fields-meta-box' ),
+				__( 'Icon sources', 'cfmb-kit' ),
 				'checkboxes',
 				array(),
 				array(
 					'options' => $this->source_options(),
-					'help'    => __( 'Leave all unchecked to offer every source.', 'custom-fields-meta-box' ),
+					'help'    => __( 'Leave all unchecked to offer every source.', 'cfmb-kit' ),
 				)
 			),
 			$this->setting(
 				'return_format',
-				__( 'Template value', 'custom-fields-meta-box' ),
+				__( 'Template value', 'cfmb-kit' ),
 				'select',
 				'html',
 				array(
 					'advanced' => true,
 					'options'  => array(
-						'html'   => __( 'Icon HTML', 'custom-fields-meta-box' ),
-						'string' => __( 'Stored value, like dashicons:star-filled', 'custom-fields-meta-box' ),
-						'array'  => __( 'Source, name and HTML', 'custom-fields-meta-box' ),
+						'html'   => __( 'Icon HTML', 'cfmb-kit' ),
+						'string' => __( 'Stored value, like dashicons:star-filled', 'cfmb-kit' ),
+						'array'  => __( 'Source, name and HTML', 'cfmb-kit' ),
 					),
 				)
 			),
@@ -135,16 +135,16 @@ class Icon_Field extends Abstract_Field {
 		$parsed = self::parse( (string) $value );
 
 		if ( ! $parsed ) {
-			return __( 'Choose an icon from the list.', 'custom-fields-meta-box' );
+			return __( 'Choose an icon from the list.', 'cfmb-kit' );
 		}
 
 		$allowed = array_map( 'strval', (array) $field->setting( 'sources', array() ) );
 		if ( $allowed && ! in_array( $parsed[0], $allowed, true ) ) {
-			return __( 'Icons from this source are not allowed here.', 'custom-fields-meta-box' );
+			return __( 'Icons from this source are not allowed here.', 'cfmb-kit' );
 		}
 
 		if ( 'media' === $parsed[0] ) {
-			return wp_attachment_is_image( (int) $parsed[1] ) ? null : __( 'Choose an image from the media library.', 'custom-fields-meta-box' );
+			return wp_attachment_is_image( (int) $parsed[1] ) ? null : __( 'Choose an image from the media library.', 'cfmb-kit' );
 		}
 
 		if ( 'url' === $parsed[0] ) {
@@ -153,7 +153,7 @@ class Icon_Field extends Abstract_Field {
 
 		$library = $this->libraries()->get( $parsed[0] );
 
-		return $library && $library->has( $parsed[1] ) ? null : __( 'That icon is no longer available. Choose another one.', 'custom-fields-meta-box' );
+		return $library && $library->has( $parsed[1] ) ? null : __( 'That icon is no longer available. Choose another one.', 'cfmb-kit' );
 	}
 
 	/**
@@ -214,12 +214,12 @@ class Icon_Field extends Abstract_Field {
 	 */
 	public function display( $formatted, Field $field ): string {
 		if ( is_array( $formatted ) ) {
-			return (string) ( $formatted['html'] ?? '' );
+			return cfmb_kses( (string) ( $formatted['html'] ?? '' ) );
 		}
 
 		$text = (string) $formatted;
 
-		return self::parse( $text ) ? $this->render( $text ) : $text;
+		return cfmb_kses( self::parse( $text ) ? $this->render( $text ) : $text );
 	}
 
 	/**
@@ -329,8 +329,8 @@ class Icon_Field extends Abstract_Field {
 			$options[ $id ] = $library->label();
 		}
 
-		$options['media'] = __( 'Media library', 'custom-fields-meta-box' );
-		$options['url']   = __( 'Image URL', 'custom-fields-meta-box' );
+		$options['media'] = __( 'Media library', 'cfmb-kit' );
+		$options['url']   = __( 'Image URL', 'cfmb-kit' );
 
 		return $options;
 	}

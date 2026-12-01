@@ -196,7 +196,7 @@ class Groups_Controller {
 		}
 
 		if ( $this->groups->find( $clean['key'] ) ) {
-			return new WP_Error( 'cfmb_group_exists', __( 'A field group with this key already exists.', 'custom-fields-meta-box' ), array( 'status' => 409 ) );
+			return new WP_Error( 'cfmb_group_exists', __( 'A field group with this key already exists.', 'cfmb-kit' ), array( 'status' => 409 ) );
 		}
 
 		$group = $this->groups->save( $clean );
@@ -345,7 +345,7 @@ class Groups_Controller {
 	 * @return WP_Error
 	 */
 	private function read_only(): WP_Error {
-		return new WP_Error( 'cfmb_group_read_only', __( 'This field group is defined in code or a sync file. Import it under CFMB > Sync to edit it here.', 'custom-fields-meta-box' ), array( 'status' => 409 ) );
+		return new WP_Error( 'cfmb_group_read_only', __( 'This field group is defined in code or a sync file. Import it under CFMB > Sync to edit it here.', 'cfmb-kit' ), array( 'status' => 409 ) );
 	}
 
 	/**
@@ -364,6 +364,6 @@ class Groups_Controller {
 	 * @return WP_Error
 	 */
 	private function not_found(): WP_Error {
-		return new WP_Error( 'cfmb_group_missing', __( 'That field group no longer exists. It may have been deleted in another tab.', 'custom-fields-meta-box' ), array( 'status' => 404 ) );
+		return new WP_Error( 'cfmb_group_missing', __( 'That field group no longer exists. It may have been deleted in another tab.', 'cfmb-kit' ), array( 'status' => 404 ) );
 	}
 }

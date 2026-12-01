@@ -92,8 +92,8 @@ jobs:
       - run: npm run build
       - name: Copy the release files
         run: |
-          mkdir -p dist/custom-fields-meta-box
-          node -e "for (const f of require('./package.json').files) console.log(f)" | while read -r f; do cp -r --parents "$f" dist/custom-fields-meta-box/; done
+          mkdir -p dist/cfmb-kit
+          node -e "for (const f of require('./package.json').files) console.log(f)" | while read -r f; do cp -r --parents "$f" dist/cfmb-kit/; done
       - uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: dist/custom-fields-meta-box
+          build-dir: dist/cfmb-kit

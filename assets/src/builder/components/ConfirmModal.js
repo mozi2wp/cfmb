@@ -19,7 +19,7 @@ export default function ConfirmModal( {
 			<div className="cfmb-confirm__body">{ children }</div>
 			<div className="cfmb-confirm__actions">
 				<Button variant="tertiary" onClick={ onCancel }>
-					{ __( 'Cancel', 'custom-fields-meta-box' ) }
+					{ __( 'Cancel', 'cfmb-kit' ) }
 				</Button>
 				<Button
 					variant="primary"

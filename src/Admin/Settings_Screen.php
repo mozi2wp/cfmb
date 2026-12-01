@@ -63,11 +63,11 @@ class Settings_Screen {
 			)
 		);
 
-		add_settings_section( 'cfmb_fields', __( 'Fields', 'custom-fields-meta-box' ), '__return_false', self::SLUG );
+		add_settings_section( 'cfmb_fields', __( 'Fields', 'cfmb-kit' ), '__return_false', self::SLUG );
 
 		add_settings_field(
 			'map_provider',
-			__( 'Map fields', 'custom-fields-meta-box' ),
+			__( 'Map fields', 'cfmb-kit' ),
 			array( $this, 'render_map_provider_field' ),
 			self::SLUG,
 			'cfmb_fields'
@@ -75,7 +75,7 @@ class Settings_Screen {
 
 		add_settings_field(
 			'map_google_key',
-			__( 'Google Maps API key', 'custom-fields-meta-box' ),
+			__( 'Google Maps API key', 'cfmb-kit' ),
 			array( $this, 'render_google_key_field' ),
 			self::SLUG,
 			'cfmb_fields',
@@ -84,7 +84,7 @@ class Settings_Screen {
 
 		add_settings_field(
 			'map_google_map_id',
-			__( 'Google Map ID', 'custom-fields-meta-box' ),
+			__( 'Google Map ID', 'cfmb-kit' ),
 			array( $this, 'render_google_map_id_field' ),
 			self::SLUG,
 			'cfmb_fields',
@@ -93,42 +93,42 @@ class Settings_Screen {
 
 		add_settings_field(
 			'allow_svg_uploads',
-			__( 'SVG uploads', 'custom-fields-meta-box' ),
+			__( 'SVG uploads', 'cfmb-kit' ),
 			array( $this, 'render_svg_field' ),
 			self::SLUG,
 			'cfmb_fields',
 			array( 'label_for' => 'cfmb-allow-svg' )
 		);
 
-		add_settings_section( 'cfmb_display', __( 'Display', 'custom-fields-meta-box' ), '__return_false', self::SLUG );
+		add_settings_section( 'cfmb_display', __( 'Display', 'cfmb-kit' ), '__return_false', self::SLUG );
 
 		add_settings_field(
 			'shortcode_enabled',
-			__( 'Shortcode', 'custom-fields-meta-box' ),
+			__( 'Shortcode', 'cfmb-kit' ),
 			array( $this, 'render_shortcode_field' ),
 			self::SLUG,
 			'cfmb_display',
 			array( 'label_for' => 'cfmb-shortcode' )
 		);
 
-		add_settings_section( 'cfmb_sync', __( 'Schema Sync', 'custom-fields-meta-box' ), array( $this, 'render_sync_intro' ), self::SLUG );
+		add_settings_section( 'cfmb_sync', __( 'Schema Sync', 'cfmb-kit' ), array( $this, 'render_sync_intro' ), self::SLUG );
 
 		add_settings_field(
 			'sync_auto_write',
-			__( 'Sync files', 'custom-fields-meta-box' ),
+			__( 'Sync files', 'cfmb-kit' ),
 			array( $this, 'render_sync_field' ),
 			self::SLUG,
 			'cfmb_sync',
 			array( 'label_for' => 'cfmb-sync-auto' )
 		);
 
-		add_settings_section( 'cfmb_switching', __( 'Coming from ACF', 'custom-fields-meta-box' ), array( $this, 'render_switching_intro' ), self::SLUG );
+		add_settings_section( 'cfmb_switching', __( 'Coming from ACF', 'cfmb-kit' ), array( $this, 'render_switching_intro' ), self::SLUG );
 
-		add_settings_section( 'cfmb_data', __( 'Data', 'custom-fields-meta-box' ), '__return_false', self::SLUG );
+		add_settings_section( 'cfmb_data', __( 'Data', 'cfmb-kit' ), '__return_false', self::SLUG );
 
 		add_settings_field(
 			'delete_data_on_uninstall',
-			__( 'When CFMB is deleted', 'custom-fields-meta-box' ),
+			__( 'When CFMB is deleted', 'cfmb-kit' ),
 			array( $this, 'render_uninstall_field' ),
 			self::SLUG,
 			'cfmb_data',
@@ -194,16 +194,16 @@ class Settings_Screen {
 	public function render_switching_intro(): void {
 		printf(
 			'<p>%1$s <a href="%2$s">%3$s</a></p>',
-			esc_html__( 'The Switch Assistant brings field groups, post types, taxonomies, options pages and values over from ACF or Secure Custom Fields.', 'custom-fields-meta-box' ),
+			esc_html__( 'The Switch Assistant brings field groups, post types, taxonomies, options pages and values over from ACF or Secure Custom Fields.', 'cfmb-kit' ),
 			esc_url( admin_url( 'admin.php?page=cfmb-switch' ) ),
-			esc_html__( 'Open the Switch Assistant', 'custom-fields-meta-box' )
+			esc_html__( 'Open the Switch Assistant', 'cfmb-kit' )
 		);
 
 		printf(
 			'<p class="description">%1$s <a href="%2$s">%3$s</a></p>',
-			esc_html__( 'Themes built for ACF can keep their get_field() and have_rows() calls with the separate CFMB Compatibility Mode plugin.', 'custom-fields-meta-box' ),
+			esc_html__( 'Themes built for ACF can keep their get_field() and have_rows() calls with the separate CFMB Compatibility Mode plugin.', 'cfmb-kit' ),
 			esc_url( admin_url( 'plugin-install.php?s=cfmb-compatibility-mode&tab=search&type=term' ) ),
-			esc_html__( 'Find it in Plugins', 'custom-fields-meta-box' )
+			esc_html__( 'Find it in Plugins', 'cfmb-kit' )
 		);
 	}
 
@@ -215,12 +215,12 @@ class Settings_Screen {
 	public function render_map_provider_field(): void {
 		$current = (string) self::current()['map_provider'];
 		$choices = array(
-			'none'   => __( 'No map. Editors type the address and coordinates.', 'custom-fields-meta-box' ),
-			'osm'    => __( 'OpenStreetMap. Map tiles and address search load from openstreetmap.org.', 'custom-fields-meta-box' ),
-			'google' => __( 'Google Maps. Loads from googleapis.com with your API key.', 'custom-fields-meta-box' ),
+			'none'   => __( 'No map. Editors type the address and coordinates.', 'cfmb-kit' ),
+			'osm'    => __( 'OpenStreetMap. Map tiles and address search load from openstreetmap.org.', 'cfmb-kit' ),
+			'google' => __( 'Google Maps. Loads from googleapis.com with your API key.', 'cfmb-kit' ),
 		);
 
-		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Map fields', 'custom-fields-meta-box' ) . '</legend>';
+		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Map fields', 'cfmb-kit' ) . '</legend>';
 
 		foreach ( $choices as $value => $label ) {
 			printf(
@@ -234,7 +234,7 @@ class Settings_Screen {
 
 		printf(
 			'<p class="description">%s</p></fieldset>',
-			esc_html__( 'Choosing a map service means editors\' browsers contact it when a map field is shown. Each map field can also pick its own service.', 'custom-fields-meta-box' )
+			esc_html__( 'Choosing a map service means editors\' browsers contact it when a map field is shown. Each map field can also pick its own service.', 'cfmb-kit' )
 		);
 	}
 
@@ -252,7 +252,7 @@ class Settings_Screen {
 
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'Needs the Maps JavaScript API and Geocoding API turned on. Restrict the key to your site\'s address in the Google Cloud console.', 'custom-fields-meta-box' )
+			esc_html__( 'Needs the Maps JavaScript API and Geocoding API turned on. Restrict the key to your site\'s address in the Google Cloud console.', 'cfmb-kit' )
 		);
 	}
 
@@ -270,7 +270,7 @@ class Settings_Screen {
 
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'Optional. With a Map ID from the Google Cloud console, map fields use Google\'s current pin (Advanced Markers). Without one they use the older pin, which Google has deprecated but still supports.', 'custom-fields-meta-box' )
+			esc_html__( 'Optional. With a Map ID from the Google Cloud console, map fields use Google\'s current pin (Advanced Markers). Without one they use the older pin, which Google has deprecated but still supports.', 'cfmb-kit' )
 		);
 	}
 
@@ -284,12 +284,12 @@ class Settings_Screen {
 			'<label><input type="checkbox" id="cfmb-allow-svg" name="%1$s[allow_svg_uploads]" value="1" %2$s /> %3$s</label>',
 			esc_attr( self::OPTION ),
 			checked( ! empty( self::current()['allow_svg_uploads'] ), true, false ),
-			esc_html__( 'Allow SVG files in the media library', 'custom-fields-meta-box' )
+			esc_html__( 'Allow SVG files in the media library', 'cfmb-kit' )
 		);
 
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'Off by default. Every uploaded SVG is cleaned first: scripts, event handlers and outside references are removed. Only users who can upload files can add them.', 'custom-fields-meta-box' )
+			esc_html__( 'Off by default. Every uploaded SVG is cleaned first: scripts, event handlers and outside references are removed. Only users who can upload files can add them.', 'cfmb-kit' )
 		);
 	}
 
@@ -303,12 +303,12 @@ class Settings_Screen {
 			'<label><input type="checkbox" id="cfmb-shortcode" name="%1$s[shortcode_enabled]" value="1" %2$s /> %3$s</label>',
 			esc_attr( self::OPTION ),
 			checked( ! empty( self::current()['shortcode_enabled'] ), true, false ),
-			esc_html__( 'Allow the [cfmb] shortcode', 'custom-fields-meta-box' )
+			esc_html__( 'Allow the [cfmb] shortcode', 'cfmb-kit' )
 		);
 
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'On by default. [cfmb field="price"] shows a field value in content. It only shows values visitors may already see: no drafts, private posts, password fields, or other people\'s profile fields. Turn it off if authors should not print field values in their content.', 'custom-fields-meta-box' )
+			esc_html__( 'On by default. [cfmb field="price"] shows a field value in content. It only shows values visitors may already see: no drafts, private posts, password fields, or other people\'s profile fields. Turn it off if authors should not print field values in their content.', 'cfmb-kit' )
 		);
 	}
 
@@ -322,16 +322,16 @@ class Settings_Screen {
 
 		printf(
 			'<p>%s</p>',
-			esc_html__( 'Field groups, post types, taxonomies, options pages and Connections are also saved as JSON files, so you can keep them in version control and move them between sites.', 'custom-fields-meta-box' )
+			esc_html__( 'Field groups, post types, taxonomies, options pages and Connections are also saved as JSON files, so you can keep them in version control and move them between sites.', 'cfmb-kit' )
 		);
 		printf(
 			'<p>%1$s <code>%2$s</code></p>',
-			esc_html__( 'Files are saved to:', 'custom-fields-meta-box' ),
+			esc_html__( 'Files are saved to:', 'cfmb-kit' ),
 			esc_html( $files->save_dir() )
 		);
 		printf(
 			'<p>%s</p>',
-			esc_html__( 'They are also read from a cfmb-json folder in your theme or child theme, if there is one. Review changes under CFMB > Sync.', 'custom-fields-meta-box' )
+			esc_html__( 'They are also read from a cfmb-json folder in your theme or child theme, if there is one. Review changes under CFMB > Sync.', 'cfmb-kit' )
 		);
 	}
 
@@ -345,12 +345,12 @@ class Settings_Screen {
 			'<label><input type="checkbox" id="cfmb-sync-auto" name="%1$s[sync_auto_write]" value="1" %2$s /> %3$s</label>',
 			esc_attr( self::OPTION ),
 			checked( ! empty( self::current()['sync_auto_write'] ), true, false ),
-			esc_html__( 'Write the file each time something is saved', 'custom-fields-meta-box' )
+			esc_html__( 'Write the file each time something is saved', 'cfmb-kit' )
 		);
 
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'On by default. A file that was changed outside CFMB is never overwritten; it shows under CFMB > Sync for review. When off, write files from CFMB > Sync or with wp cfmb sync push.', 'custom-fields-meta-box' )
+			esc_html__( 'On by default. A file that was changed outside CFMB is never overwritten; it shows under CFMB > Sync for review. When off, write files from CFMB > Sync or with wp cfmb sync push.', 'cfmb-kit' )
 		);
 	}
 
@@ -366,12 +366,12 @@ class Settings_Screen {
 			'<label><input type="checkbox" id="cfmb-delete-data" name="%1$s[delete_data_on_uninstall]" value="1" %2$s /> %3$s</label>',
 			esc_attr( self::OPTION ),
 			checked( ! empty( $settings['delete_data_on_uninstall'] ), true, false ),
-			esc_html__( 'Delete field groups and CFMB settings', 'custom-fields-meta-box' )
+			esc_html__( 'Delete field groups and CFMB settings', 'cfmb-kit' )
 		);
 
 		printf(
 			'<p class="description">%s</p>',
-			esc_html__( 'Off by default. Values saved on your posts, terms and users are always kept, so your content stays intact if you reinstall.', 'custom-fields-meta-box' )
+			esc_html__( 'Off by default. Values saved on your posts, terms and users are always kept, so your content stays intact if you reinstall.', 'cfmb-kit' )
 		);
 	}
 
@@ -387,8 +387,8 @@ class Settings_Screen {
 
 		echo '<div class="wrap cfmb-screen cfmb-settings">';
 		echo '<div class="cfmb-screen__header">';
-		printf( '<span class="cfmb-screen__mark">%s</span>', Ui_Icons::svg( 'settings' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Ui_Icons::svg() runs wp_kses().
-		printf( '<h1>%s</h1>', esc_html__( 'CFMB Settings', 'custom-fields-meta-box' ) );
+		printf( '<span class="cfmb-screen__mark">%s</span>', wp_kses( Ui_Icons::svg( 'settings' ), Ui_Icons::allowed_html() ) );
+		printf( '<h1>%s</h1>', esc_html__( 'CFMB Settings', 'cfmb-kit' ) );
 		echo '</div>';
 		echo '<hr class="wp-header-end">';
 		echo '<form method="post" action="options.php">';
@@ -414,7 +414,7 @@ class Settings_Screen {
 			printf(
 				'<h2 class="cfmb-card__title" id="%1$s-title"><span class="cfmb-icon">%2$s</span>%3$s</h2>',
 				esc_attr( $id ),
-				Ui_Icons::svg( self::SECTION_ICONS[ $id ] ?? 'settings', 20 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Ui_Icons::svg() runs wp_kses().
+				wp_kses( Ui_Icons::svg( self::SECTION_ICONS[ $id ] ?? 'settings', 20 ), Ui_Icons::allowed_html() ),
 				esc_html( (string) $section['title'] )
 			);
 

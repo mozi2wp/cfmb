@@ -18,12 +18,13 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Turns a field value into what a shortcode or a bound block attribute
- * shows. All HTML returned is escaped; plain parts (url, alt, title) are
- * unescaped strings for the caller to escape for its context.
+ * shows. All HTML returned is escaped with cfmb_kses() as the last step;
+ * plain parts (url, alt, title) are unescaped strings for the caller to
+ * escape for its context.
  *
  * Linked posts and attachments the visitor can't see are left out.
  * Repeater, Group and Stacks values are not shown here; full coverage of
- * those comes with CFMB Pro.
+ * those comes with CFMB Kit Pro.
  */
 class Formatter {
 
@@ -122,8 +123,10 @@ class Formatter {
 		 * @param array<string, mixed> $args  Display arguments.
 		 */
 		$html = (string) apply_filters( 'cfmb/display/format', $html, $field, $ref, $args ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
+		$html = (string) apply_filters( "cfmb/display/format/type={$field->type()}", $html, $field, $ref, $args ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
 
-		return (string) apply_filters( "cfmb/display/format/type={$field->type()}", $html, $field, $ref, $args ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
+		// Escaped last, after the filters, so nothing added on the way is printed unescaped.
+		return \cfmb_kses( $html );
 	}
 
 	/**
@@ -148,6 +151,18 @@ class Formatter {
 	 * @return string
 	 */
 	public function raw_html( Field $field, Group $group, Object_Ref $ref ): string {
+		return esc_html( $this->raw_text( $field, $group, $ref ) );
+	}
+
+	/**
+	 * The stored value as plain text. Lists are joined with commas. Unescaped.
+	 *
+	 * @param Field      $field Field.
+	 * @param Group      $group Group.
+	 * @param Object_Ref $ref   Object.
+	 * @return string
+	 */
+	public function raw_text( Field $field, Group $group, Object_Ref $ref ): string {
 		if ( ! $this->supports( $field ) ) {
 			return '';
 		}
@@ -155,7 +170,7 @@ class Formatter {
 		$raw   = $this->raw( $field, $group, $ref );
 		$items = is_array( $raw ) ? $raw : array( $raw );
 
-		return esc_html( implode( ',', array_map( static fn( $item ) => is_scalar( $item ) ? (string) $item : '', $items ) ) );
+		return implode( ',', array_map( static fn( $item ) => is_scalar( $item ) ? (string) $item : '', $items ) );
 	}
 
 	/**

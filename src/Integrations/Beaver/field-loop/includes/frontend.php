@@ -9,4 +9,4 @@
 
 defined( 'ABSPATH' ) || exit;
 
-echo $module->loop_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Wrapper escaped in Loop_Markup; items rendered and escaped by Beaver Builder.
+echo wp_kses( $module->loop_html(), cfmb_kses_allowed_html( 'builder' ) );

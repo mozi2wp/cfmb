@@ -47,13 +47,13 @@ class Field_Loop_Module extends ET_Builder_Module {
 	 * @return void
 	 */
 	public function init() {
-		$this->name = __( 'Field Loop', 'custom-fields-meta-box' );
+		$this->name = __( 'Field Loop', 'cfmb-kit' );
 
 		$this->settings_modal_toggles = array(
 			'general' => array(
 				'toggles' => array(
-					'main_content' => __( 'Loop', 'custom-fields-meta-box' ),
-					'loop_layout'  => __( 'Layout', 'custom-fields-meta-box' ),
+					'main_content' => __( 'Loop', 'cfmb-kit' ),
+					'loop_layout'  => __( 'Layout', 'cfmb-kit' ),
 				),
 			),
 		);
@@ -77,51 +77,51 @@ class Field_Loop_Module extends ET_Builder_Module {
 
 		return array(
 			'cfmb_field'      => $basic + array(
-				'label'   => __( 'Loop over', 'custom-fields-meta-box' ),
+				'label'   => __( 'Loop over', 'cfmb-kit' ),
 				'type'    => 'select',
-				'options' => array( '' => __( '— Choose a field —', 'custom-fields-meta-box' ) ) + cfmb()->get( Field_Catalog::class )->flat( 'loop' ),
+				'options' => array( '' => __( '— Choose a field —', 'cfmb-kit' ) ) + cfmb()->get( Field_Catalog::class )->flat( 'loop' ),
 				'default' => '',
 			),
 			'cfmb_source'     => $basic + array(
-				'label'   => __( 'Read from', 'custom-fields-meta-box' ),
+				'label'   => __( 'Read from', 'cfmb-kit' ),
 				'type'    => 'select',
 				'options' => $sources,
 				'default' => 'current',
 			),
 			'cfmb_object'     => $basic + array(
-				'label'       => __( 'Object', 'custom-fields-meta-box' ),
+				'label'       => __( 'Object', 'cfmb-kit' ),
 				'type'        => 'text',
-				'description' => __( 'With "Options page": the page ID, empty for the default page. With "Other": post_12, term_5, user_3 or option:{page}.', 'custom-fields-meta-box' ),
+				'description' => __( 'With "Options page": the page ID, empty for the default page. With "Other": post_12, term_5, user_3 or option:{page}.', 'cfmb-kit' ),
 			),
 			'cfmb_layout_id'  => $basic + array(
-				'label'       => __( 'Layout', 'custom-fields-meta-box' ),
+				'label'       => __( 'Layout', 'cfmb-kit' ),
 				'type'        => 'select',
-				'options'     => array( '' => __( '— Choose a layout —', 'custom-fields-meta-box' ) ) + $this->layouts(),
+				'options'     => array( '' => __( '— Choose a layout —', 'cfmb-kit' ) ) + $this->layouts(),
 				'default'     => '',
-				'description' => __( 'A Divi Library layout, shown once per item.', 'custom-fields-meta-box' ),
+				'description' => __( 'A Divi Library layout, shown once per item.', 'cfmb-kit' ),
 			),
 			'cfmb_layouts'    => $basic + array(
-				'label'       => __( 'Only these Stacks layouts', 'custom-fields-meta-box' ),
+				'label'       => __( 'Only these Stacks layouts', 'cfmb-kit' ),
 				'type'        => 'text',
-				'description' => __( 'Layout names, separated by commas. Leave empty for all.', 'custom-fields-meta-box' ),
+				'description' => __( 'Layout names, separated by commas. Leave empty for all.', 'cfmb-kit' ),
 			),
 			'cfmb_limit'      => $basic + array(
-				'label'       => __( 'Number of items', 'custom-fields-meta-box' ),
+				'label'       => __( 'Number of items', 'cfmb-kit' ),
 				'type'        => 'text',
 				'default'     => '0',
-				'description' => __( '0 shows all.', 'custom-fields-meta-box' ),
+				'description' => __( '0 shows all.', 'cfmb-kit' ),
 			),
 			'cfmb_offset'     => $basic + array(
-				'label'   => __( 'Skip first', 'custom-fields-meta-box' ),
+				'label'   => __( 'Skip first', 'cfmb-kit' ),
 				'type'    => 'text',
 				'default' => '0',
 			),
 			'cfmb_empty_text' => $basic + array(
-				'label' => __( 'Text when there are no items', 'custom-fields-meta-box' ),
+				'label' => __( 'Text when there are no items', 'cfmb-kit' ),
 				'type'  => 'text',
 			),
 			'cfmb_columns'    => array(
-				'label'           => __( 'Columns', 'custom-fields-meta-box' ),
+				'label'           => __( 'Columns', 'cfmb-kit' ),
 				'type'            => 'select',
 				'options'         => array_combine( array( '1', '2', '3', '4', '5', '6' ), array( '1', '2', '3', '4', '5', '6' ) ),
 				'default'         => '1',
@@ -129,12 +129,12 @@ class Field_Loop_Module extends ET_Builder_Module {
 				'toggle_slug'     => 'loop_layout',
 			),
 			'cfmb_gap'        => array(
-				'label'           => __( 'Gap', 'custom-fields-meta-box' ),
+				'label'           => __( 'Gap', 'cfmb-kit' ),
 				'type'            => 'text',
 				'default'         => '20px',
 				'option_category' => 'layout',
 				'toggle_slug'     => 'loop_layout',
-				'description'     => __( 'A CSS length such as 20px or 1.5em.', 'custom-fields-meta-box' ),
+				'description'     => __( 'A CSS length such as 20px or 1.5em.', 'cfmb-kit' ),
 			),
 		);
 	}

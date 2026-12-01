@@ -84,7 +84,7 @@ export default function LayoutsEditor( {
 			sprintf(
 				/* translators: %d: new position number */ __(
 					'Layout moved to position %d.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				target + 1
 			)
@@ -101,7 +101,7 @@ export default function LayoutsEditor( {
 				? sprintf(
 						/* translators: %s: source label */ __(
 							'%s (copy)',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						source.label
 				  )
@@ -127,15 +127,15 @@ export default function LayoutsEditor( {
 			sprintf(
 				/* translators: %s: value */ __(
 					'Layout "%s" removed. Save to make it final.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				removed.label ||
 					removed.name ||
-					__( '(no label)', 'custom-fields-meta-box' )
+					__( '(no label)', 'cfmb-kit' )
 			),
 			[
 				{
-					label: __( 'Undo', 'custom-fields-meta-box' ),
+					label: __( 'Undo', 'cfmb-kit' ),
 					onClick: () =>
 						setLayouts( ( list ) => {
 							if (
@@ -161,12 +161,12 @@ export default function LayoutsEditor( {
 	return (
 		<div className="cfmb-layouts">
 			<h3 className="cfmb-field-row__children-title">
-				{ __( 'Layouts', 'custom-fields-meta-box' ) }
+				{ __( 'Layouts', 'cfmb-kit' ) }
 			</h3>
 			<p className="description">
 				{ __(
 					'Editors stack these in any order. Each layout has its own fields.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 			</p>
 			<ol className="cfmb-layouts__list">
@@ -175,7 +175,7 @@ export default function LayoutsEditor( {
 					const label =
 						layout.label ||
 						layout.name ||
-						__( '(no label)', 'custom-fields-meta-box' );
+						__( '(no label)', 'cfmb-kit' );
 					return (
 						<li
 							key={ layout.key }
@@ -201,7 +201,7 @@ export default function LayoutsEditor( {
 											/* translators: %d: number of fields */
 											__(
 												'%d fields',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											( layout.fields || [] ).length
 										) }
@@ -214,7 +214,7 @@ export default function LayoutsEditor( {
 										sprintf(
 											/* translators: %s: label */ __(
 												'Actions for layout %s',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											label
 										)
@@ -223,7 +223,7 @@ export default function LayoutsEditor( {
 										{
 											title: __(
 												'Move up',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											icon: uiIcon( 'arrow-up-alt' ),
 											isDisabled: index === 0,
@@ -233,7 +233,7 @@ export default function LayoutsEditor( {
 										{
 											title: __(
 												'Move down',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											icon: uiIcon( 'arrow-down-alt' ),
 											isDisabled:
@@ -244,7 +244,7 @@ export default function LayoutsEditor( {
 										{
 											title: __(
 												'Duplicate',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											icon: uiIcon( 'admin-page' ),
 											onClick: () => duplicate( index ),
@@ -252,7 +252,7 @@ export default function LayoutsEditor( {
 										{
 											title: __(
 												'Delete',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											icon: uiIcon( 'trash' ),
 											onClick: () => remove( index ),
@@ -268,7 +268,7 @@ export default function LayoutsEditor( {
 											id={ `cfmb-layout-label-${ layout.key }` }
 											label={ __(
 												'Label',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 											value={ layout.label || '' }
 											onChange={ ( value ) =>
@@ -299,11 +299,11 @@ export default function LayoutsEditor( {
 											{ ...common }
 											label={ __(
 												'Name',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 											help={ __(
 												'Saved with each row, so templates can tell layouts apart.',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 											value={ layout.name || '' }
 											onChange={ ( value ) =>
@@ -318,7 +318,7 @@ export default function LayoutsEditor( {
 											min={ 0 }
 											label={ __(
 												'Minimum rows',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 											value={ layout.min || '' }
 											onChange={ ( value ) =>
@@ -333,7 +333,7 @@ export default function LayoutsEditor( {
 											min={ 0 }
 											label={ __(
 												'Maximum rows',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 											value={ layout.max || '' }
 											onChange={ ( value ) =>
@@ -368,7 +368,7 @@ export default function LayoutsEditor( {
 										prefixLength={ prefixLength }
 										emptyText={ __(
 											'No fields in this layout yet.',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										) }
 									/>
 								</div>
@@ -383,7 +383,7 @@ export default function LayoutsEditor( {
 				icon={ uiIcon( 'plus-alt2' ) }
 				onClick={ add }
 			>
-				{ __( 'Add layout', 'custom-fields-meta-box' ) }
+				{ __( 'Add layout', 'cfmb-kit' ) }
 			</Button>
 		</div>
 	);

@@ -6,7 +6,7 @@ includes:
 parameters:
 	level: 6
 	paths:
-		- custom-fields-meta-box.php
+		- cfmb-kit.php
 		- uninstall.php
 		- src
 	bootstrapFiles:

@@ -37,7 +37,7 @@ class WordPress_Icons implements Icon_Library {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'WordPress icons', 'custom-fields-meta-box' );
+		return __( 'WordPress icons', 'cfmb-kit' );
 	}
 
 	/**

@@ -48,7 +48,7 @@ function LibraryGrid( { library, current, onPick } ) {
 					failure.message ||
 						__(
 							'Icons could not be loaded.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						)
 				)
 			);
@@ -76,8 +76,8 @@ function LibraryGrid( { library, current, onPick } ) {
 			<input
 				className="cfmb-input"
 				type="search"
-				placeholder={ __( 'Search icons…', 'custom-fields-meta-box' ) }
-				aria-label={ __( 'Search icons', 'custom-fields-meta-box' ) }
+				placeholder={ __( 'Search icons…', 'cfmb-kit' ) }
+				aria-label={ __( 'Search icons', 'cfmb-kit' ) }
 				value={ query }
 				// eslint-disable-next-line jsx-a11y/no-autofocus
 				autoFocus
@@ -89,7 +89,7 @@ function LibraryGrid( { library, current, onPick } ) {
 			<p className="cfmb-icon-picker__count" aria-live="polite">
 				{ sprintf(
 					/* translators: %d: number of icons */
-					__( '%d icons', 'custom-fields-meta-box' ),
+					__( '%d icons', 'cfmb-kit' ),
 					shown.length
 				) }
 			</p>
@@ -124,7 +124,7 @@ function LibraryGrid( { library, current, onPick } ) {
 					className="cfmb-icon-picker__more"
 					onClick={ () => setLimit( limit + PAGE ) }
 				>
-					{ __( 'Show more icons', 'custom-fields-meta-box' ) }
+					{ __( 'Show more icons', 'cfmb-kit' ) }
 				</Button>
 			) }
 		</div>
@@ -147,7 +147,7 @@ function UrlTab( { onPick } ) {
 			} }
 		>
 			<label htmlFor="cfmb-icon-url">
-				{ __( 'Image address', 'custom-fields-meta-box' ) }
+				{ __( 'Image address', 'cfmb-kit' ) }
 			</label>
 			<input
 				id="cfmb-icon-url"
@@ -162,7 +162,7 @@ function UrlTab( { onPick } ) {
 				type="submit"
 				disabled={ ! /^https?:\/\//.test( url.trim() ) }
 			>
-				{ __( 'Use this image', 'custom-fields-meta-box' ) }
+				{ __( 'Use this image', 'cfmb-kit' ) }
 			</Button>
 		</form>
 	);
@@ -192,7 +192,7 @@ export default function Icon( { field, id, value, onChange, describedBy } ) {
 		}
 		setOpen( false );
 		const frame = media( {
-			title: __( 'Choose an icon image', 'custom-fields-meta-box' ),
+			title: __( 'Choose an icon image', 'cfmb-kit' ),
 			library: { type: 'image' },
 			multiple: false,
 		} );
@@ -221,8 +221,8 @@ export default function Icon( { field, id, value, onChange, describedBy } ) {
 			title:
 				libraries[ source ] ||
 				( source === 'media'
-					? __( 'Media library', 'custom-fields-meta-box' )
-					: __( 'Image URL', 'custom-fields-meta-box' ) ),
+					? __( 'Media library', 'cfmb-kit' )
+					: __( 'Image URL', 'cfmb-kit' ) ),
 		} ) );
 
 	return (
@@ -239,8 +239,8 @@ export default function Icon( { field, id, value, onChange, describedBy } ) {
 				onClick={ () => setOpen( true ) }
 			>
 				{ value
-					? __( 'Change icon', 'custom-fields-meta-box' )
-					: __( 'Choose icon', 'custom-fields-meta-box' ) }
+					? __( 'Change icon', 'cfmb-kit' )
+					: __( 'Choose icon', 'cfmb-kit' ) }
 			</Button>
 			{ value && (
 				<Button
@@ -248,12 +248,12 @@ export default function Icon( { field, id, value, onChange, describedBy } ) {
 					isDestructive
 					onClick={ () => onChange( null ) }
 				>
-					{ __( 'Remove', 'custom-fields-meta-box' ) }
+					{ __( 'Remove', 'cfmb-kit' ) }
 				</Button>
 			) }
 			{ open && (
 				<Modal
-					title={ __( 'Choose an icon', 'custom-fields-meta-box' ) }
+					title={ __( 'Choose an icon', 'cfmb-kit' ) }
 					onRequestClose={ () => setOpen( false ) }
 					className="cfmb-icon-picker"
 					size="large"
@@ -280,7 +280,7 @@ export default function Icon( { field, id, value, onChange, describedBy } ) {
 										>
 											{ __(
 												'Open the media library',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 										</Button>
 									</div>

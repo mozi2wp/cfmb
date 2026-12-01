@@ -13,10 +13,10 @@ import { search } from '../api';
 import { uiIcon } from '../../shared/ui-icons';
 
 const STATUS_LABELS = {
-	draft: __( 'Draft', 'custom-fields-meta-box' ),
-	pending: __( 'Pending', 'custom-fields-meta-box' ),
-	private: __( 'Private', 'custom-fields-meta-box' ),
-	future: __( 'Scheduled', 'custom-fields-meta-box' ),
+	draft: __( 'Draft', 'cfmb-kit' ),
+	pending: __( 'Pending', 'cfmb-kit' ),
+	private: __( 'Private', 'cfmb-kit' ),
+	future: __( 'Scheduled', 'cfmb-kit' ),
 };
 
 export function ItemLabel( { item } ) {
@@ -30,7 +30,7 @@ export function ItemLabel( { item } ) {
 				/>
 			) }
 			<span className="cfmb-picker__title">
-				{ item.title || __( '(no title)', 'custom-fields-meta-box' ) }
+				{ item.title || __( '(no title)', 'cfmb-kit' ) }
 			</span>
 			{ item.typeLabel && (
 				<span className="cfmb-picker__meta">{ item.typeLabel }</span>
@@ -106,7 +106,7 @@ export function useSearch( field ) {
 								error.message ||
 								__(
 									'Search failed. Try again.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 						} ) );
 					}
@@ -181,7 +181,7 @@ export default function AsyncPicker( {
 			sprintf(
 				/* translators: %s: item title */ __(
 					'%s chosen.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				item.title
 			)
@@ -199,7 +199,7 @@ export default function AsyncPicker( {
 			sprintf(
 				/* translators: %s: item title */ __(
 					'%s removed.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				),
 				item.title
 			)
@@ -253,7 +253,7 @@ export default function AsyncPicker( {
 											icon={ uiIcon( 'arrow-up-alt2' ) }
 											label={ __(
 												'Move up',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 											disabled={ index === 0 }
 											onClick={ () =>
@@ -265,7 +265,7 @@ export default function AsyncPicker( {
 											icon={ uiIcon( 'arrow-down-alt2' ) }
 											label={ __(
 												'Move down',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 											disabled={
 												index === selected.length - 1
@@ -284,7 +284,7 @@ export default function AsyncPicker( {
 										sprintf(
 											/* translators: %s: item title */ __(
 												'Remove %s',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											),
 											item.title
 										)
@@ -315,7 +315,7 @@ export default function AsyncPicker( {
 						aria-required={ field.required || undefined }
 						placeholder={ __(
 							'Search…',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						value={ text }
 						onFocus={ () => setOpen( true ) }
@@ -334,7 +334,7 @@ export default function AsyncPicker( {
 							role="listbox"
 							aria-label={ __(
 								'Search results',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						>
 							{ options.map( ( item, index ) => (
@@ -372,7 +372,7 @@ export default function AsyncPicker( {
 									>
 										{ __(
 											'Nothing found.',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										) }
 									</li>
 								) }
@@ -403,7 +403,7 @@ export default function AsyncPicker( {
 									>
 										{ __(
 											'Show more',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										) }
 									</Button>
 								</li>

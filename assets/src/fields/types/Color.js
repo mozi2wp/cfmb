@@ -22,11 +22,11 @@ export default function Color( { field, id, value, onChange, describedBy } ) {
 								? sprintf(
 										/* translators: %s: color code */ __(
 											'Choose color, current %s',
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										),
 										color
 								  )
-								: __( 'Choose color', 'custom-fields-meta-box' )
+								: __( 'Choose color', 'cfmb-kit' )
 						}
 						onClick={ onToggle }
 						style={ { '--cfmb-swatch': color || 'transparent' } }

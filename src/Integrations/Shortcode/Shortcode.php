@@ -117,9 +117,10 @@ class Shortcode {
 			'separator' => null === $atts['separator'] ? null : (string) $atts['separator'],
 		);
 
+		// Every branch escapes for its own context right here, so the returned string is always safe to print.
 		switch ( (string) $atts['format'] ) {
 			case 'raw':
-				$output = $this->formatter->raw_html( $found['field'], $found['group'], $found['ref'] );
+				$output = esc_html( $this->formatter->raw_text( $found['field'], $found['group'], $found['ref'] ) );
 				break;
 
 			case 'text':
@@ -131,7 +132,7 @@ class Shortcode {
 				break;
 
 			default:
-				$output = $this->formatter->html( $found['field'], $found['group'], $found['ref'], $args );
+				$output = cfmb_kses( $this->formatter->html( $found['field'], $found['group'], $found['ref'], $args ) );
 		}
 
 		return '' !== trim( $output ) ? $output : $default;

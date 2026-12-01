@@ -150,18 +150,18 @@ class Taxonomy_Schema extends Content_Schema {
 	 */
 	public function names(): array {
 		return array(
-			'singular'      => __( 'Taxonomy', 'custom-fields-meta-box' ),
-			'plural'        => __( 'Taxonomies', 'custom-fields-meta-box' ),
-			'add'           => __( 'Add taxonomy', 'custom-fields-meta-box' ),
-			'title_label'   => __( 'Plural name', 'custom-fields-meta-box' ),
-			'title_example' => __( 'For example: Genres', 'custom-fields-meta-box' ),
-			'name_label'    => __( 'Taxonomy key', 'custom-fields-meta-box' ),
-			'name_help'     => __( 'Lowercase letters, numbers, dashes and underscores; up to 32 characters. Stored with every term.', 'custom-fields-meta-box' ),
-			'title_missing' => __( 'Give the taxonomy a plural name, such as Genres.', 'custom-fields-meta-box' ),
-			'name_missing'  => __( 'Give the taxonomy a key, such as genre.', 'custom-fields-meta-box' ),
-			'empty_title'   => __( 'Create your first taxonomy', 'custom-fields-meta-box' ),
-			'empty_text'    => __( 'A taxonomy groups content, like categories and tags do. For example, Genres for Books.', 'custom-fields-meta-box' ),
-			'move'          => __( 'Move existing terms to the new key', 'custom-fields-meta-box' ),
+			'singular'      => __( 'Taxonomy', 'cfmb-kit' ),
+			'plural'        => __( 'Taxonomies', 'cfmb-kit' ),
+			'add'           => __( 'Add taxonomy', 'cfmb-kit' ),
+			'title_label'   => __( 'Plural name', 'cfmb-kit' ),
+			'title_example' => __( 'For example: Genres', 'cfmb-kit' ),
+			'name_label'    => __( 'Taxonomy key', 'cfmb-kit' ),
+			'name_help'     => __( 'Lowercase letters, numbers, dashes and underscores; up to 32 characters. Stored with every term.', 'cfmb-kit' ),
+			'title_missing' => __( 'Give the taxonomy a plural name, such as Genres.', 'cfmb-kit' ),
+			'name_missing'  => __( 'Give the taxonomy a key, such as genre.', 'cfmb-kit' ),
+			'empty_title'   => __( 'Create your first taxonomy', 'cfmb-kit' ),
+			'empty_text'    => __( 'A taxonomy groups content, like categories and tags do. For example, Genres for Books.', 'cfmb-kit' ),
+			'move'          => __( 'Move existing terms to the new key', 'cfmb-kit' ),
 		);
 	}
 
@@ -175,12 +175,12 @@ class Taxonomy_Schema extends Content_Schema {
 	protected function name_error( string $name, string $previous ): ?string {
 		if ( in_array( $name, self::RESERVED, true ) || 0 === strpos( $name, 'wp_' ) || 0 === strpos( $name, 'cfmb_' ) ) {
 			/* translators: %s: taxonomy key */
-			return sprintf( __( '"%s" is reserved by WordPress. Choose another key, for example by adding a prefix.', 'custom-fields-meta-box' ), $name );
+			return sprintf( __( '"%s" is reserved by WordPress. Choose another key, for example by adding a prefix.', 'cfmb-kit' ), $name );
 		}
 
 		if ( $name !== $previous && taxonomy_exists( $name ) && ! Registrar::owns( 'taxonomy', $name ) ) {
 			/* translators: %s: taxonomy key */
-			return sprintf( __( 'A taxonomy called "%s" already exists, added by WordPress, your theme or another plugin. Choose another key.', 'custom-fields-meta-box' ), $name );
+			return sprintf( __( 'A taxonomy called "%s" already exists, added by WordPress, your theme or another plugin. Choose another key.', 'cfmb-kit' ), $name );
 		}
 
 		return null;
@@ -192,15 +192,15 @@ class Taxonomy_Schema extends Content_Schema {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public function settings(): array {
-		$follows_public = __( 'Same as Public', 'custom-fields-meta-box' );
-		$follows_ui     = __( 'Same as Show in the admin', 'custom-fields-meta-box' );
+		$follows_public = __( 'Same as Public', 'cfmb-kit' );
+		$follows_ui     = __( 'Same as Show in the admin', 'cfmb-kit' );
 
 		return array(
-			$this->setting( 'singular', __( 'Singular name', 'custom-fields-meta-box' ), 'text', '', array( 'help' => __( 'For example: Genre', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'description', __( 'Description', 'custom-fields-meta-box' ), 'textarea' ),
+			$this->setting( 'singular', __( 'Singular name', 'cfmb-kit' ), 'text', '', array( 'help' => __( 'For example: Genre', 'cfmb-kit' ) ) ),
+			$this->setting( 'description', __( 'Description', 'cfmb-kit' ), 'textarea' ),
 			$this->setting(
 				'post_types',
-				__( 'Post types', 'custom-fields-meta-box' ),
+				__( 'Post types', 'cfmb-kit' ),
 				'checkboxes',
 				array( 'post' ),
 				array(
@@ -208,53 +208,53 @@ class Taxonomy_Schema extends Content_Schema {
 					'free'    => true,
 				)
 			),
-			$this->setting( 'public', __( 'Public', 'custom-fields-meta-box' ), 'toggle', true, array( 'help' => __( 'Visitors can see term archives on the site, and editors manage terms in the admin.', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'hierarchical', __( 'Parent and child terms', 'custom-fields-meta-box' ), 'toggle', false, array( 'help' => __( 'Like categories, picked from a checklist. Off works like tags.', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'show_in_rest', __( 'Block editor and REST API', 'custom-fields-meta-box' ), 'toggle', true, array( 'help' => __( 'Needed for the term panel in the block editor.', 'custom-fields-meta-box' ) ) ),
-			$this->setting( 'show_admin_column', __( 'Column on post lists', 'custom-fields-meta-box' ), 'toggle', false ),
+			$this->setting( 'public', __( 'Public', 'cfmb-kit' ), 'toggle', true, array( 'help' => __( 'Visitors can see term archives on the site, and editors manage terms in the admin.', 'cfmb-kit' ) ) ),
+			$this->setting( 'hierarchical', __( 'Parent and child terms', 'cfmb-kit' ), 'toggle', false, array( 'help' => __( 'Like categories, picked from a checklist. Off works like tags.', 'cfmb-kit' ) ) ),
+			$this->setting( 'show_in_rest', __( 'Block editor and REST API', 'cfmb-kit' ), 'toggle', true, array( 'help' => __( 'Needed for the term panel in the block editor.', 'cfmb-kit' ) ) ),
+			$this->setting( 'show_admin_column', __( 'Column on post lists', 'cfmb-kit' ), 'toggle', false ),
 
-			$this->setting( 'labels', __( 'Labels', 'custom-fields-meta-box' ), 'labels', array(), $this->advanced( 'labels', array( 'labels' => $this->label_templates() ) ) ),
+			$this->setting( 'labels', __( 'Labels', 'cfmb-kit' ), 'labels', array(), $this->advanced( 'labels', array( 'labels' => $this->label_templates() ) ) ),
 
-			$this->setting( 'publicly_queryable', __( 'Has its own URLs', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
-			$this->setting( 'show_ui', __( 'Show in the admin', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
-			$this->setting( 'show_in_menu', __( 'Show in the admin menu', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_ui ) ) ) ),
-			$this->setting( 'show_in_nav_menus', __( 'Can be added to menus', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
-			$this->setting( 'show_tagcloud', __( 'Tag Cloud widget', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_ui ) ) ) ),
-			$this->setting( 'show_in_quick_edit', __( 'Quick Edit', 'custom-fields-meta-box' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_ui ) ) ) ),
+			$this->setting( 'publicly_queryable', __( 'Has its own URLs', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
+			$this->setting( 'show_ui', __( 'Show in the admin', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
+			$this->setting( 'show_in_menu', __( 'Show in the admin menu', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_ui ) ) ) ),
+			$this->setting( 'show_in_nav_menus', __( 'Can be added to menus', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_public ) ) ) ),
+			$this->setting( 'show_tagcloud', __( 'Tag Cloud widget', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_ui ) ) ) ),
+			$this->setting( 'show_in_quick_edit', __( 'Quick Edit', 'cfmb-kit' ), 'tristate', '', $this->advanced( 'visibility', array( 'options' => self::tristate_options( $follows_ui ) ) ) ),
 			$this->setting(
 				'meta_box',
-				__( 'Box on the classic edit screen', 'custom-fields-meta-box' ),
+				__( 'Box on the classic edit screen', 'cfmb-kit' ),
 				'select',
 				'',
 				$this->advanced(
 					'visibility',
 					array(
 						'options' => array(
-							''     => __( 'Default', 'custom-fields-meta-box' ),
-							'none' => __( 'Hidden', 'custom-fields-meta-box' ),
+							''     => __( 'Default', 'cfmb-kit' ),
+							'none' => __( 'Hidden', 'cfmb-kit' ),
 						),
 					)
 				)
 			),
 
-			$this->setting( 'rewrite', __( 'Pretty URLs', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'urls' ) ),
-			$this->setting( 'rewrite_slug', __( 'URL slug', 'custom-fields-meta-box' ), 'slug', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the taxonomy key.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'rewrite_with_front', __( 'Start URLs with the permalink base', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'urls' ) ),
-			$this->setting( 'rewrite_hierarchical', __( 'Include parent terms in URLs', 'custom-fields-meta-box' ), 'toggle', false, $this->advanced( 'urls' ) ),
-			$this->setting( 'query_var', __( 'Query variable', 'custom-fields-meta-box' ), 'toggle', true, $this->advanced( 'urls' ) ),
-			$this->setting( 'query_var_name', __( 'Query variable name', 'custom-fields-meta-box' ), 'text', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the taxonomy key.', 'custom-fields-meta-box' ) ) ) ),
+			$this->setting( 'rewrite', __( 'Pretty URLs', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'urls' ) ),
+			$this->setting( 'rewrite_slug', __( 'URL slug', 'cfmb-kit' ), 'slug', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the taxonomy key.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'rewrite_with_front', __( 'Start URLs with the permalink base', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'urls' ) ),
+			$this->setting( 'rewrite_hierarchical', __( 'Include parent terms in URLs', 'cfmb-kit' ), 'toggle', false, $this->advanced( 'urls' ) ),
+			$this->setting( 'query_var', __( 'Query variable', 'cfmb-kit' ), 'toggle', true, $this->advanced( 'urls' ) ),
+			$this->setting( 'query_var_name', __( 'Query variable name', 'cfmb-kit' ), 'text', '', $this->advanced( 'urls', array( 'help' => __( 'Optional. Defaults to the taxonomy key.', 'cfmb-kit' ) ) ) ),
 
-			$this->setting( 'default_term_name', __( 'Default term name', 'custom-fields-meta-box' ), 'text', '', $this->advanced( 'terms', array( 'help' => __( 'Optional. Given to posts saved without a term, like "Uncategorized".', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'default_term_slug', __( 'Default term slug', 'custom-fields-meta-box' ), 'slug', '', $this->advanced( 'terms' ) ),
-			$this->setting( 'sort', __( 'Keep the order terms were added in', 'custom-fields-meta-box' ), 'toggle', false, $this->advanced( 'terms' ) ),
+			$this->setting( 'default_term_name', __( 'Default term name', 'cfmb-kit' ), 'text', '', $this->advanced( 'terms', array( 'help' => __( 'Optional. Given to posts saved without a term, like "Uncategorized".', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'default_term_slug', __( 'Default term slug', 'cfmb-kit' ), 'slug', '', $this->advanced( 'terms' ) ),
+			$this->setting( 'sort', __( 'Keep the order terms were added in', 'cfmb-kit' ), 'toggle', false, $this->advanced( 'terms' ) ),
 
-			$this->setting( 'manage_terms', __( 'Capability to manage terms', 'custom-fields-meta-box' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional. Defaults to manage_categories.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'edit_terms', __( 'Capability to edit terms', 'custom-fields-meta-box' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional. Defaults to manage_categories.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'delete_terms', __( 'Capability to delete terms', 'custom-fields-meta-box' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional. Defaults to manage_categories.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'assign_terms', __( 'Capability to assign terms', 'custom-fields-meta-box' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional. Defaults to edit_posts.', 'custom-fields-meta-box' ) ) ) ),
+			$this->setting( 'manage_terms', __( 'Capability to manage terms', 'cfmb-kit' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional. Defaults to manage_categories.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'edit_terms', __( 'Capability to edit terms', 'cfmb-kit' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional. Defaults to manage_categories.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'delete_terms', __( 'Capability to delete terms', 'cfmb-kit' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional. Defaults to manage_categories.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'assign_terms', __( 'Capability to assign terms', 'cfmb-kit' ), 'text', '', $this->advanced( 'permissions', array( 'help' => __( 'Optional. Defaults to edit_posts.', 'cfmb-kit' ) ) ) ),
 
-			$this->setting( 'rest_base', __( 'REST base', 'custom-fields-meta-box' ), 'slug', '', $this->advanced( 'rest', array( 'help' => __( 'Optional. Defaults to the taxonomy key.', 'custom-fields-meta-box' ) ) ) ),
-			$this->setting( 'rest_namespace', __( 'REST namespace', 'custom-fields-meta-box' ), 'slug', '', $this->advanced( 'rest', array( 'help' => __( 'Optional. Defaults to wp/v2.', 'custom-fields-meta-box' ) ) ) ),
+			$this->setting( 'rest_base', __( 'REST base', 'cfmb-kit' ), 'slug', '', $this->advanced( 'rest', array( 'help' => __( 'Optional. Defaults to the taxonomy key.', 'cfmb-kit' ) ) ) ),
+			$this->setting( 'rest_namespace', __( 'REST namespace', 'cfmb-kit' ), 'slug', '', $this->advanced( 'rest', array( 'help' => __( 'Optional. Defaults to wp/v2.', 'cfmb-kit' ) ) ) ),
 		);
 	}
 
@@ -300,51 +300,51 @@ class Taxonomy_Schema extends Content_Schema {
 	public function label_templates(): array {
 		return array(
 			// Names are used as typed, so they are not translated.
-			'name'                       => array( __( 'Name', 'custom-fields-meta-box' ), '%2$s' ),
-			'singular_name'              => array( __( 'Singular name', 'custom-fields-meta-box' ), '%1$s' ),
-			'menu_name'                  => array( __( 'Menu name', 'custom-fields-meta-box' ), '%2$s' ),
+			'name'                       => array( __( 'Name', 'cfmb-kit' ), '%2$s' ),
+			'singular_name'              => array( __( 'Singular name', 'cfmb-kit' ), '%1$s' ),
+			'menu_name'                  => array( __( 'Menu name', 'cfmb-kit' ), '%2$s' ),
 			/* translators: %2$s: plural name, e.g. Genres */
-			'all_items'                  => array( __( 'All items', 'custom-fields-meta-box' ), __( 'All %2$s', 'custom-fields-meta-box' ) ),
+			'all_items'                  => array( __( 'All items', 'cfmb-kit' ), __( 'All %2$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name, e.g. Genre */
-			'edit_item'                  => array( __( 'Edit item', 'custom-fields-meta-box' ), __( 'Edit %1$s', 'custom-fields-meta-box' ) ),
+			'edit_item'                  => array( __( 'Edit item', 'cfmb-kit' ), __( 'Edit %1$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'view_item'                  => array( __( 'View item', 'custom-fields-meta-box' ), __( 'View %1$s', 'custom-fields-meta-box' ) ),
+			'view_item'                  => array( __( 'View item', 'cfmb-kit' ), __( 'View %1$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'update_item'                => array( __( 'Update item', 'custom-fields-meta-box' ), __( 'Update %1$s', 'custom-fields-meta-box' ) ),
+			'update_item'                => array( __( 'Update item', 'cfmb-kit' ), __( 'Update %1$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'add_new_item'               => array( __( 'Add new item', 'custom-fields-meta-box' ), __( 'Add New %1$s', 'custom-fields-meta-box' ) ),
+			'add_new_item'               => array( __( 'Add new item', 'cfmb-kit' ), __( 'Add New %1$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'new_item_name'              => array( __( 'New item name', 'custom-fields-meta-box' ), __( 'New %1$s Name', 'custom-fields-meta-box' ) ),
+			'new_item_name'              => array( __( 'New item name', 'cfmb-kit' ), __( 'New %1$s Name', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'parent_item'                => array( __( 'Parent item', 'custom-fields-meta-box' ), __( 'Parent %1$s', 'custom-fields-meta-box' ) ),
+			'parent_item'                => array( __( 'Parent item', 'cfmb-kit' ), __( 'Parent %1$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'parent_item_colon'          => array( __( 'Parent item with colon', 'custom-fields-meta-box' ), __( 'Parent %1$s:', 'custom-fields-meta-box' ) ),
+			'parent_item_colon'          => array( __( 'Parent item with colon', 'cfmb-kit' ), __( 'Parent %1$s:', 'cfmb-kit' ) ),
 			/* translators: %2$s: plural name */
-			'search_items'               => array( __( 'Search items', 'custom-fields-meta-box' ), __( 'Search %2$s', 'custom-fields-meta-box' ) ),
+			'search_items'               => array( __( 'Search items', 'cfmb-kit' ), __( 'Search %2$s', 'cfmb-kit' ) ),
 			/* translators: %2$s: plural name */
-			'popular_items'              => array( __( 'Popular items', 'custom-fields-meta-box' ), __( 'Popular %2$s', 'custom-fields-meta-box' ) ),
+			'popular_items'              => array( __( 'Popular items', 'cfmb-kit' ), __( 'Popular %2$s', 'cfmb-kit' ) ),
 			/* translators: %4$s: plural name in lowercase */
-			'separate_items_with_commas' => array( __( 'Separate with commas', 'custom-fields-meta-box' ), __( 'Separate %4$s with commas', 'custom-fields-meta-box' ) ),
+			'separate_items_with_commas' => array( __( 'Separate with commas', 'cfmb-kit' ), __( 'Separate %4$s with commas', 'cfmb-kit' ) ),
 			/* translators: %4$s: plural name in lowercase */
-			'add_or_remove_items'        => array( __( 'Add or remove', 'custom-fields-meta-box' ), __( 'Add or remove %4$s', 'custom-fields-meta-box' ) ),
+			'add_or_remove_items'        => array( __( 'Add or remove', 'cfmb-kit' ), __( 'Add or remove %4$s', 'cfmb-kit' ) ),
 			/* translators: %4$s: plural name in lowercase */
-			'choose_from_most_used'      => array( __( 'Choose from the most used', 'custom-fields-meta-box' ), __( 'Choose from the most used %4$s', 'custom-fields-meta-box' ) ),
+			'choose_from_most_used'      => array( __( 'Choose from the most used', 'cfmb-kit' ), __( 'Choose from the most used %4$s', 'cfmb-kit' ) ),
 			/* translators: %4$s: plural name in lowercase */
-			'not_found'                  => array( __( 'Not found', 'custom-fields-meta-box' ), __( 'No %4$s found.', 'custom-fields-meta-box' ) ),
+			'not_found'                  => array( __( 'Not found', 'cfmb-kit' ), __( 'No %4$s found.', 'cfmb-kit' ) ),
 			/* translators: %4$s: plural name in lowercase */
-			'no_terms'                   => array( __( 'No terms', 'custom-fields-meta-box' ), __( 'No %4$s', 'custom-fields-meta-box' ) ),
+			'no_terms'                   => array( __( 'No terms', 'cfmb-kit' ), __( 'No %4$s', 'cfmb-kit' ) ),
 			/* translators: %3$s: singular name in lowercase */
-			'filter_by_item'             => array( __( 'Filter by', 'custom-fields-meta-box' ), __( 'Filter by %3$s', 'custom-fields-meta-box' ) ),
+			'filter_by_item'             => array( __( 'Filter by', 'cfmb-kit' ), __( 'Filter by %3$s', 'cfmb-kit' ) ),
 			/* translators: %2$s: plural name */
-			'items_list_navigation'      => array( __( 'List navigation', 'custom-fields-meta-box' ), __( '%2$s list navigation', 'custom-fields-meta-box' ) ),
+			'items_list_navigation'      => array( __( 'List navigation', 'cfmb-kit' ), __( '%2$s list navigation', 'cfmb-kit' ) ),
 			/* translators: %2$s: plural name */
-			'items_list'                 => array( __( 'List', 'custom-fields-meta-box' ), __( '%2$s list', 'custom-fields-meta-box' ) ),
+			'items_list'                 => array( __( 'List', 'cfmb-kit' ), __( '%2$s list', 'cfmb-kit' ) ),
 			/* translators: %2$s: plural name */
-			'back_to_items'              => array( __( 'Back link', 'custom-fields-meta-box' ), __( '&larr; Go to %2$s', 'custom-fields-meta-box' ) ),
+			'back_to_items'              => array( __( 'Back link', 'cfmb-kit' ), __( '&larr; Go to %2$s', 'cfmb-kit' ) ),
 			/* translators: %1$s: singular name */
-			'item_link'                  => array( __( 'Navigation link block title', 'custom-fields-meta-box' ), __( '%1$s Link', 'custom-fields-meta-box' ) ),
+			'item_link'                  => array( __( 'Navigation link block title', 'cfmb-kit' ), __( '%1$s Link', 'cfmb-kit' ) ),
 			/* translators: %3$s: singular name in lowercase */
-			'item_link_description'      => array( __( 'Navigation link block description', 'custom-fields-meta-box' ), __( 'A link to a %3$s.', 'custom-fields-meta-box' ) ),
+			'item_link_description'      => array( __( 'Navigation link block description', 'cfmb-kit' ), __( 'A link to a %3$s.', 'cfmb-kit' ) ),
 		);
 	}
 

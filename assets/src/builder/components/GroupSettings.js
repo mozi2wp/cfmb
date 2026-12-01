@@ -18,20 +18,20 @@ export default function GroupSettings( { group, onChange } ) {
 		<div className="cfmb-group-settings">
 			<ToggleControl
 				{ ...common }
-				label={ __( 'Active', 'custom-fields-meta-box' ) }
+				label={ __( 'Active', 'cfmb-kit' ) }
 				help={ __(
 					'Inactive groups keep their fields and values but are not shown on any screen.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				checked={ !! group.active }
 				onChange={ ( active ) => onChange( { active } ) }
 			/>
 			<ToggleControl
 				{ ...common }
-				label={ __( 'Use only as a preset', 'custom-fields-meta-box' ) }
+				label={ __( 'Use only as a preset', 'cfmb-kit' ) }
 				help={ __(
 					'The group is not shown on any screen by itself. Insert it into other groups with a Preset field.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				checked={ !! settings.preset_only }
 				onChange={ ( value ) => setSetting( 'preset_only', value ) }
@@ -41,14 +41,14 @@ export default function GroupSettings( { group, onChange } ) {
 				__next40pxDefaultSize
 				label={ __(
 					'Position on post screens',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				value={ settings.position || 'normal' }
 				help={
 					settings.position === 'product_data'
 						? __(
 								'On product screens the group is a tab in the Product data box. Elsewhere it shows below the content.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 						  )
 						: undefined
 				}
@@ -57,19 +57,19 @@ export default function GroupSettings( { group, onChange } ) {
 						value: 'high',
 						label: __(
 							'Top of the main column',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 					},
 					{
 						value: 'normal',
 						label: __(
 							'Below the content',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 					},
 					{
 						value: 'side',
-						label: __( 'Sidebar', 'custom-fields-meta-box' ),
+						label: __( 'Sidebar', 'cfmb-kit' ),
 					},
 					...( config.integrations?.woocommerce ||
 					settings.position === 'product_data'
@@ -78,7 +78,7 @@ export default function GroupSettings( { group, onChange } ) {
 									value: 'product_data',
 									label: __(
 										'Tab in the WooCommerce Product data box',
-										'custom-fields-meta-box'
+										'cfmb-kit'
 									),
 								},
 						  ]
@@ -89,26 +89,26 @@ export default function GroupSettings( { group, onChange } ) {
 			<SelectControl
 				{ ...common }
 				__next40pxDefaultSize
-				label={ __( 'Labels', 'custom-fields-meta-box' ) }
+				label={ __( 'Labels', 'cfmb-kit' ) }
 				value={ settings.label_placement || 'top' }
 				options={ [
 					{
 						value: 'top',
-						label: __( 'Above fields', 'custom-fields-meta-box' ),
+						label: __( 'Above fields', 'cfmb-kit' ),
 					},
 					{
 						value: 'left',
-						label: __( 'Beside fields', 'custom-fields-meta-box' ),
+						label: __( 'Beside fields', 'cfmb-kit' ),
 					},
 				] }
 				onChange={ ( value ) => setSetting( 'label_placement', value ) }
 			/>
 			<ToggleControl
 				{ ...common }
-				label={ __( 'Show in REST API', 'custom-fields-meta-box' ) }
+				label={ __( 'Show in REST API', 'cfmb-kit' ) }
 				help={ __(
 					'Adds these values, read-only, under "cfmb" in REST responses for the posts, terms, users and comments this group shows on.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				checked={ !! settings.show_in_rest }
 				onChange={ ( value ) => setSetting( 'show_in_rest', value ) }
@@ -119,11 +119,11 @@ export default function GroupSettings( { group, onChange } ) {
 						{ ...common }
 						label={ __(
 							'Show in GraphQL',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						help={ __(
 							'Adds these values to the WPGraphQL schema for the post types, taxonomies, users and options pages this group shows on.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 						checked={ !! settings.graphql?.enabled }
 						onChange={ ( enabled ) =>
@@ -144,11 +144,11 @@ export default function GroupSettings( { group, onChange } ) {
 							__next40pxDefaultSize
 							label={ __(
 								'GraphQL field name',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 							help={ __(
 								'camelCase, such as bookDetails. Leave empty to build it from the title.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 							value={ settings.graphql?.name || '' }
 							onChange={ ( name ) =>
@@ -163,10 +163,10 @@ export default function GroupSettings( { group, onChange } ) {
 			) }
 			<TextareaControl
 				{ ...common }
-				label={ __( 'Description', 'custom-fields-meta-box' ) }
+				label={ __( 'Description', 'cfmb-kit' ) }
 				help={ __(
 					'Shown to editors above the fields.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				rows={ 2 }
 				value={ settings.description || '' }
@@ -176,10 +176,10 @@ export default function GroupSettings( { group, onChange } ) {
 				{ ...common }
 				__next40pxDefaultSize
 				type="number"
-				label={ __( 'Order', 'custom-fields-meta-box' ) }
+				label={ __( 'Order', 'cfmb-kit' ) }
 				help={ __(
 					'Groups with lower numbers show first when several share a screen.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				) }
 				value={ group.order ?? 0 }
 				onChange={ ( value ) =>

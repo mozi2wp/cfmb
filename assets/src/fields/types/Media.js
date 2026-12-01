@@ -53,12 +53,12 @@ export default function Media( {
 
 			frameRef.current = media( {
 				title: isImage
-					? __( 'Choose an image', 'custom-fields-meta-box' )
-					: __( 'Choose a file', 'custom-fields-meta-box' ),
+					? __( 'Choose an image', 'cfmb-kit' )
+					: __( 'Choose a file', 'cfmb-kit' ),
 				button: {
 					text: isImage
-						? __( 'Use this image', 'custom-fields-meta-box' )
-						: __( 'Use this file', 'custom-fields-meta-box' ),
+						? __( 'Use this image', 'cfmb-kit' )
+						: __( 'Use this file', 'cfmb-kit' ),
 				},
 				library,
 				multiple: false,
@@ -97,8 +97,8 @@ export default function Media( {
 					onClick={ openModal }
 				>
 					{ isImage
-						? __( 'Add image', 'custom-fields-meta-box' )
-						: __( 'Add file', 'custom-fields-meta-box' ) }
+						? __( 'Add image', 'cfmb-kit' )
+						: __( 'Add file', 'cfmb-kit' ) }
 				</Button>
 			</div>
 		);
@@ -149,7 +149,7 @@ export default function Media( {
 					size="compact"
 					onClick={ openModal }
 				>
-					{ __( 'Replace', 'custom-fields-meta-box' ) }
+					{ __( 'Replace', 'cfmb-kit' ) }
 				</Button>
 				<Button
 					variant="tertiary"
@@ -162,14 +162,14 @@ export default function Media( {
 							sprintf(
 								/* translators: %s: field label */ __(
 									'%s removed.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								),
 								field.label
 							)
 						);
 					} }
 				>
-					{ __( 'Remove', 'custom-fields-meta-box' ) }
+					{ __( 'Remove', 'cfmb-kit' ) }
 				</Button>
 			</div>
 		</div>

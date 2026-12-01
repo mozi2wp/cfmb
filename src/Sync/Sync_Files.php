@@ -12,17 +12,31 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Reads and writes the JSON files of Schema Sync.
  *
- * Files are saved to wp-content/uploads/cfmb-json/ and read from there
- * and from a cfmb-json/ folder in the child and parent theme, when those
- * exist. One file per definition, named after its key. When the same key
- * is in several folders, the file with the newest `modified` stamp counts.
+ * Files are saved to the plugin's own folder in uploads (uploads/cfmb-kit/json/,
+ * found with wp_upload_dir() at runtime) and read from there and from a
+ * cfmb-json/ folder in the child and parent theme, when those exist. One file
+ * per definition, named after its key. When the same key is in several
+ * folders, the file with the newest `modified` stamp counts.
+ *
+ * Everything CFMB writes to disk goes under uploads/cfmb-kit/, and every
+ * folder there is closed to direct web access.
  */
 class Sync_Files {
 
 	/**
-	 * Folder name inside uploads and themes.
+	 * Folder name inside the child and parent theme.
 	 */
 	public const FOLDER = 'cfmb-json';
+
+	/**
+	 * The plugin's folder inside uploads, named after the plugin slug.
+	 */
+	public const UPLOADS_FOLDER = 'cfmb-kit';
+
+	/**
+	 * Schema Sync subfolder inside the plugin's uploads folder.
+	 */
+	public const SYNC_FOLDER = 'json';
 
 	/**
 	 * Kinds by key prefix.
@@ -55,18 +69,78 @@ class Sync_Files {
 	}
 
 	/**
+	 * The plugin's folder in uploads, or a subfolder of it. Resolved at
+	 * runtime with wp_upload_dir(), so custom upload paths and multisite work.
+	 *
+	 * @param string $sub Subfolder name, or empty for the plugin folder itself.
+	 * @return string Absolute path without a trailing slash.
+	 */
+	public static function storage_dir( string $sub = '' ): string {
+		$uploads = wp_upload_dir( null, false );
+		$dir     = trailingslashit( (string) $uploads['basedir'] ) . self::UPLOADS_FOLDER;
+
+		return '' === $sub ? $dir : $dir . '/' . $sub;
+	}
+
+	/**
+	 * Create a folder inside the plugin's uploads folder and close it, and
+	 * the plugin folder above it, to direct web access.
+	 *
+	 * @param string $dir Absolute path inside storage_dir().
+	 * @return bool Whether the folder exists and is writable.
+	 */
+	public static function prepare_private_dir( string $dir ): bool {
+		$dir = untrailingslashit( $dir );
+
+		if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
+			return false;
+		}
+
+		$base  = self::storage_dir();
+		$fs    = self::filesystem();
+		$deny  = "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n";
+		$guard = array( $dir );
+
+		if ( 0 === strpos( $dir, $base . '/' ) && is_dir( $base ) ) {
+			$guard[] = $base;
+		}
+
+		foreach ( $guard as $folder ) {
+			if ( ! file_exists( $folder . '/index.php' ) ) {
+				$fs->put_contents( $folder . '/index.php', "<?php\n// Silence is golden.\n", self::file_mode() );
+			}
+
+			if ( ! file_exists( $folder . '/.htaccess' ) ) {
+				$fs->put_contents( $folder . '/.htaccess', $deny, self::file_mode() );
+			}
+		}
+
+		return wp_is_writable( $dir );
+	}
+
+	/**
+	 * Write a file inside a folder made with prepare_private_dir().
+	 *
+	 * @param string $path     Absolute file path.
+	 * @param string $contents File contents.
+	 * @return bool
+	 */
+	public static function put_file( string $path, string $contents ): bool {
+		return (bool) self::filesystem()->put_contents( $path, $contents, self::file_mode() );
+	}
+
+	/**
 	 * Folder new files are written to.
 	 *
 	 * @return string Absolute path without a trailing slash.
 	 */
 	public function save_dir(): string {
-		$uploads = wp_get_upload_dir();
-		$dir     = trailingslashit( (string) $uploads['basedir'] ) . self::FOLDER;
+		$dir = self::storage_dir( self::SYNC_FOLDER );
 
 		/**
 		 * Filters the folder Schema Sync writes JSON files to.
 		 *
-		 * @param string $dir Absolute path. Default wp-content/uploads/cfmb-json.
+		 * @param string $dir Absolute path. Default {uploads}/cfmb-kit/json.
 		 */
 		return untrailingslashit( (string) apply_filters( 'cfmb/sync/save_path', $dir ) ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
 	}
@@ -179,7 +253,7 @@ class Sync_Files {
 				'cfmb_sync_not_writable',
 				sprintf(
 					/* translators: %s: folder path */
-					__( 'CFMB could not write to %s. Check that the folder exists and the web server can write to it.', 'custom-fields-meta-box' ),
+					__( 'CFMB could not write to %s. Check that the folder exists and the web server can write to it.', 'cfmb-kit' ),
 					$dir
 				)
 			);
@@ -200,8 +274,8 @@ class Sync_Files {
 
 		$json = wp_json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 
-		if ( ! is_string( $json ) || ! self::filesystem()->put_contents( $dir . '/' . $item['key'] . '.json', $json . "\n", self::file_mode() ) ) {
-			return new \WP_Error( 'cfmb_sync_write_failed', __( 'The sync file could not be written.', 'custom-fields-meta-box' ) );
+		if ( ! is_string( $json ) || ! self::put_file( $dir . '/' . $item['key'] . '.json', $json . "\n" ) ) {
+			return new \WP_Error( 'cfmb_sync_write_failed', __( 'The sync file could not be written.', 'cfmb-kit' ) );
 		}
 
 		$this->files = null;
@@ -244,15 +318,15 @@ class Sync_Files {
 		$dir = dirname( $path );
 
 		if ( $dir === $this->save_dir() ) {
-			return __( 'Uploads', 'custom-fields-meta-box' );
+			return __( 'Uploads', 'cfmb-kit' );
 		}
 
 		if ( trailingslashit( get_stylesheet_directory() ) . self::FOLDER === $dir ) {
-			return get_stylesheet() !== get_template() ? __( 'Child theme', 'custom-fields-meta-box' ) : __( 'Theme', 'custom-fields-meta-box' );
+			return get_stylesheet() !== get_template() ? __( 'Child theme', 'cfmb-kit' ) : __( 'Theme', 'cfmb-kit' );
 		}
 
 		if ( trailingslashit( get_template_directory() ) . self::FOLDER === $dir ) {
-			return __( 'Theme', 'custom-fields-meta-box' );
+			return __( 'Theme', 'cfmb-kit' );
 		}
 
 		return $dir;
@@ -265,21 +339,7 @@ class Sync_Files {
 	 * @return bool Whether the folder is writable.
 	 */
 	private function prepare_dir( string $dir ): bool {
-		if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
-			return false;
-		}
-
-		$fs = self::filesystem();
-
-		if ( ! file_exists( $dir . '/index.html' ) ) {
-			$fs->put_contents( $dir . '/index.html', '', self::file_mode() );
-		}
-
-		if ( ! file_exists( $dir . '/.htaccess' ) ) {
-			$fs->put_contents( $dir . '/.htaccess', "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n", self::file_mode() );
-		}
-
-		return wp_is_writable( $dir );
+		return self::prepare_private_dir( $dir );
 	}
 
 	/**

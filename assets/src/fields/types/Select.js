@@ -52,7 +52,7 @@ export default function Select( { field, id, value, onChange, describedBy } ) {
 			{ showEmpty && (
 				<option value="">
 					{ settings.placeholder ||
-						__( '— Select —', 'custom-fields-meta-box' ) }
+						__( '— Select —', 'cfmb-kit' ) }
 				</option>
 			) }
 			{ choices.map( ( choice ) => (

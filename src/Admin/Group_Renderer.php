@@ -205,8 +205,8 @@ class Group_Renderer {
 		}
 
 		printf(
-			'<script type="application/json" class="cfmb-group__config">%s</script>',
-			wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with < > & ' " hex-escaped, safe inside a script tag.
+			'<div class="cfmb-group__config" data-cfmb-config="%s" hidden></div>',
+			esc_attr( (string) wp_json_encode( $config ) )
 		);
 
 		printf(
@@ -217,7 +217,7 @@ class Group_Renderer {
 
 		printf(
 			'<div class="cfmb-group__root"><p class="cfmb-group__loading">%s</p></div>',
-			esc_html__( 'Loading fields…', 'custom-fields-meta-box' )
+			esc_html__( 'Loading fields…', 'cfmb-kit' )
 		);
 
 		echo '</div>';

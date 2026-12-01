@@ -32,7 +32,7 @@ class Oembed_Field extends Url_Field {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'oEmbed', 'custom-fields-meta-box' );
+		return __( 'oEmbed', 'cfmb-kit' );
 	}
 
 	/**
@@ -53,18 +53,18 @@ class Oembed_Field extends Url_Field {
 		return array(
 			$this->setting(
 				'return_format',
-				__( 'Template value', 'custom-fields-meta-box' ),
+				__( 'Template value', 'cfmb-kit' ),
 				'select',
 				'html',
 				array(
 					'options' => array(
-						'html' => __( 'Embed HTML', 'custom-fields-meta-box' ),
-						'url'  => __( 'URL', 'custom-fields-meta-box' ),
+						'html' => __( 'Embed HTML', 'cfmb-kit' ),
+						'url'  => __( 'URL', 'cfmb-kit' ),
 					),
 				)
 			),
-			$this->setting( 'width', __( 'Embed width', 'custom-fields-meta-box' ), 'number', '', array( 'advanced' => true ) ),
-			$this->setting( 'height', __( 'Embed height', 'custom-fields-meta-box' ), 'number', '', array( 'advanced' => true ) ),
+			$this->setting( 'width', __( 'Embed width', 'cfmb-kit' ), 'number', '', array( 'advanced' => true ) ),
+			$this->setting( 'height', __( 'Embed height', 'cfmb-kit' ), 'number', '', array( 'advanced' => true ) ),
 		);
 	}
 
@@ -96,7 +96,8 @@ class Oembed_Field extends Url_Field {
 	}
 
 	/**
-	 * Embed HTML. Providers' HTML is filtered by WordPress before it is cached.
+	 * Embed HTML, escaped with cfmb_kses(). A formatted value that is already
+	 * HTML (return format "Embed HTML", or changed by a filter) is escaped too.
 	 *
 	 * @param mixed $formatted Formatted value.
 	 * @param Field $field     Field definition.
@@ -107,12 +108,13 @@ class Oembed_Field extends Url_Field {
 			return '';
 		}
 
-		return 0 === strpos( $formatted, 'http' ) ? $this->embed( $formatted, $field ) : $formatted;
+		return cfmb_kses( 0 === strpos( $formatted, 'http' ) ? $this->embed( $formatted, $field ) : $formatted );
 	}
 
 	/**
 	 * Embed through WP_Embed, which caches results (in post meta inside the
-	 * loop, otherwise in the oembed_cache post type).
+	 * loop, otherwise in the oembed_cache post type). The HTML is escaped
+	 * with cfmb_kses(), which allows embed iframes.
 	 *
 	 * @param string $url   URL.
 	 * @param Field  $field Field definition.
@@ -131,11 +133,11 @@ class Oembed_Field extends Url_Field {
 		if ( $wp_embed instanceof \WP_Embed ) {
 			$html = $wp_embed->shortcode( $attributes, $url );
 
-			return is_string( $html ) ? $html : '';
+			return is_string( $html ) ? cfmb_kses( $html ) : '';
 		}
 
 		$html = wp_oembed_get( $url, $attributes );
 
-		return is_string( $html ) ? $html : sprintf( '<a href="%1$s">%2$s</a>', esc_url( $url ), esc_html( $url ) );
+		return is_string( $html ) ? cfmb_kses( $html ) : sprintf( '<a href="%1$s">%2$s</a>', esc_url( $url ), esc_html( $url ) );
 	}
 }

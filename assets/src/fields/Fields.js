@@ -180,11 +180,11 @@ export default function Fields( { fields, values, onChange, path = '' } ) {
 						{ field.type === 'preset'
 							? __(
 									"This preset's field group no longer exists. Edit the field group to choose another one.",
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  )
 							: __(
 									'This field type is not available. The plugin that adds it may be inactive.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 							  ) }
 					</p>
 				</div>

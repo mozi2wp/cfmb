@@ -329,7 +329,7 @@ class Switch_Assistant {
 
 		if ( $source->active() && ! empty( $run['activate'] ) ) {
 			/* translators: %s: plugin name */
-			$run['notes'][] = sprintf( __( '%s is still active, so the imported field groups are off for now. Deactivate it, then convert the values here; the groups turn on when that is done.', 'custom-fields-meta-box' ), $source->label() );
+			$run['notes'][] = sprintf( __( '%s is still active, so the imported field groups are off for now. Deactivate it, then convert the values here; the groups turn on when that is done.', 'cfmb-kit' ), $source->label() );
 		}
 
 		$this->save_run( $run );
@@ -409,7 +409,7 @@ class Switch_Assistant {
 
 			if ( $this->groups->find( (string) $mapped['group']['key'] ) ) {
 				/* translators: %s: field group title */
-				$run['notes'][] = sprintf( __( '%s was imported before, so it was left as it is.', 'custom-fields-meta-box' ), $title );
+				$run['notes'][] = sprintf( __( '%s was imported before, so it was left as it is.', 'cfmb-kit' ), $title );
 				continue;
 			}
 
@@ -424,7 +424,7 @@ class Switch_Assistant {
 
 			if ( is_wp_error( $saved ) ) {
 				/* translators: 1: field group title, 2: error message */
-				$run['notes'][] = sprintf( __( '%1$s could not be imported: %2$s', 'custom-fields-meta-box' ), $title, $saved->get_error_message() );
+				$run['notes'][] = sprintf( __( '%1$s could not be imported: %2$s', 'cfmb-kit' ), $title, $saved->get_error_message() );
 				continue;
 			}
 
@@ -445,7 +445,7 @@ class Switch_Assistant {
 		$this->remember_option_ids( (array) $run['options'] );
 
 		if ( $active && $run['activate'] ) {
-			$run['notes'][] = __( 'ACF or SCF is still active, so the imported field groups are off for now. Deactivate it, then convert the values here; the groups turn on when that is done.', 'custom-fields-meta-box' );
+			$run['notes'][] = __( 'ACF or SCF is still active, so the imported field groups are off for now. Deactivate it, then convert the values here; the groups turn on when that is done.', 'cfmb-kit' );
 		}
 
 		$this->save_run( $run );
@@ -477,8 +477,8 @@ class Switch_Assistant {
 				'cfmb_switch_source_active',
 				$source
 					/* translators: %s: plugin name */
-					? sprintf( __( 'Deactivate %s first. While it is active it would keep saving values in its own format.', 'custom-fields-meta-box' ), $source->label() )
-					: __( 'Deactivate ACF or SCF first. While it is active it would keep saving values in its own format.', 'custom-fields-meta-box' ),
+					? sprintf( __( 'Deactivate %s first. While it is active it would keep saving values in its own format.', 'cfmb-kit' ), $source->label() )
+					: __( 'Deactivate ACF or SCF first. While it is active it would keep saving values in its own format.', 'cfmb-kit' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -639,7 +639,7 @@ class Switch_Assistant {
 
 			if ( $repo->find( (string) $raw['key'] ) || in_array( $name, $repo->names_taken(), true ) ) {
 				/* translators: %s: post type or taxonomy label */
-				$run['notes'][] = sprintf( __( '%s was imported before, so it was left as it is.', 'custom-fields-meta-box' ), $label );
+				$run['notes'][] = sprintf( __( '%s was imported before, so it was left as it is.', 'cfmb-kit' ), $label );
 				continue;
 			}
 
@@ -647,7 +647,7 @@ class Switch_Assistant {
 
 			if ( $active && $exists ) {
 				/* translators: %s: post type or taxonomy label */
-				$run['notes'][] = sprintf( __( '%s is still registered by ACF or SCF. Deactivate it and run the import again to bring it over.', 'custom-fields-meta-box' ), $label );
+				$run['notes'][] = sprintf( __( '%s is still registered by ACF or SCF. Deactivate it and run the import again to bring it over.', 'cfmb-kit' ), $label );
 				continue;
 			}
 
@@ -656,7 +656,7 @@ class Switch_Assistant {
 
 			if ( is_wp_error( $saved ) ) {
 				/* translators: 1: post type or taxonomy label, 2: error message */
-				$run['notes'][] = sprintf( __( '%1$s could not be imported: %2$s', 'custom-fields-meta-box' ), $label, $saved->get_error_message() );
+				$run['notes'][] = sprintf( __( '%1$s could not be imported: %2$s', 'cfmb-kit' ), $label, $saved->get_error_message() );
 				continue;
 			}
 
@@ -697,7 +697,7 @@ class Switch_Assistant {
 
 			if ( is_wp_error( $saved ) ) {
 				/* translators: 1: options page title, 2: error message */
-				$run['notes'][] = sprintf( __( 'The options page %1$s could not be imported: %2$s', 'custom-fields-meta-box' ), (string) $raw['title'], $saved->get_error_message() );
+				$run['notes'][] = sprintf( __( 'The options page %1$s could not be imported: %2$s', 'cfmb-kit' ), (string) $raw['title'], $saved->get_error_message() );
 				continue;
 			}
 
@@ -882,7 +882,7 @@ class Switch_Assistant {
 			return null;
 		}
 
-		return $this->source( $id ) ?? new WP_Error( 'cfmb_switch_source_missing', __( 'The plugin that made this import is not active, so it can\'t continue. Activate CFMB Pro again.', 'custom-fields-meta-box' ), array( 'status' => 409 ) );
+		return $this->source( $id ) ?? new WP_Error( 'cfmb_switch_source_missing', __( 'The plugin that made this import is not active, so it can\'t continue. Activate CFMB Kit Pro again.', 'cfmb-kit' ), array( 'status' => 409 ) );
 	}
 
 	/**
@@ -901,7 +901,7 @@ class Switch_Assistant {
 	 * @return WP_Error
 	 */
 	private static function unknown_source(): WP_Error {
-		return new WP_Error( 'cfmb_switch_source', __( 'That plugin can\'t be switched from here. Reload the page.', 'custom-fields-meta-box' ), array( 'status' => 404 ) );
+		return new WP_Error( 'cfmb_switch_source', __( 'That plugin can\'t be switched from here. Reload the page.', 'cfmb-kit' ), array( 'status' => 404 ) );
 	}
 
 	/**
@@ -910,6 +910,6 @@ class Switch_Assistant {
 	 * @return WP_Error
 	 */
 	private static function missing(): WP_Error {
-		return new WP_Error( 'cfmb_switch_run', __( 'That import was not found. Reload the page.', 'custom-fields-meta-box' ), array( 'status' => 404 ) );
+		return new WP_Error( 'cfmb_switch_run', __( 'That import was not found. Reload the page.', 'cfmb-kit' ), array( 'status' => 404 ) );
 	}
 }

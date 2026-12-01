@@ -81,8 +81,8 @@ class Group_Repository {
 			self::POST_TYPE,
 			array(
 				'labels'          => array(
-					'name'          => __( 'Field Groups', 'custom-fields-meta-box' ),
-					'singular_name' => __( 'Field Group', 'custom-fields-meta-box' ),
+					'name'          => __( 'Field Groups', 'cfmb-kit' ),
+					'singular_name' => __( 'Field Group', 'cfmb-kit' ),
 				),
 				'public'          => false,
 				'show_ui'         => false,
@@ -260,7 +260,7 @@ class Group_Repository {
 		$saved = get_post( $post_id );
 
 		if ( ! $saved instanceof WP_Post ) {
-			return new WP_Error( 'cfmb_group_not_saved', __( 'The field group could not be saved. Please try again.', 'custom-fields-meta-box' ) );
+			return new WP_Error( 'cfmb_group_not_saved', __( 'The field group could not be saved. Please try again.', 'cfmb-kit' ) );
 		}
 
 		$stored = new Group( $this->hydrate( $saved ) );
@@ -356,7 +356,7 @@ class Group_Repository {
 		$source = $this->find( $key );
 
 		if ( ! $source ) {
-			return new WP_Error( 'cfmb_group_missing', __( 'That field group no longer exists.', 'custom-fields-meta-box' ) );
+			return new WP_Error( 'cfmb_group_missing', __( 'That field group no longer exists.', 'cfmb-kit' ) );
 		}
 
 		$copy        = $source->to_array();
@@ -365,7 +365,7 @@ class Group_Repository {
 
 		$copy['title'] = sprintf(
 			/* translators: %s: original field group title */
-			__( '%s (copy)', 'custom-fields-meta-box' ),
+			__( '%s (copy)', 'cfmb-kit' ),
 			$source->title()
 		);
 		$copy['active'] = false;

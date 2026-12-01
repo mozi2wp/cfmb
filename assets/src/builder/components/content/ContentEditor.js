@@ -26,14 +26,14 @@ import { uiIcon } from '../../../shared/ui-icons';
 const common = { __nextHasNoMarginBottom: true };
 
 const SECTIONS = {
-	labels: __( 'Labels', 'custom-fields-meta-box' ),
-	visibility: __( 'Visibility', 'custom-fields-meta-box' ),
-	urls: __( 'URLs', 'custom-fields-meta-box' ),
-	terms: __( 'Terms', 'custom-fields-meta-box' ),
-	permissions: __( 'Permissions', 'custom-fields-meta-box' ),
-	rest: __( 'REST API', 'custom-fields-meta-box' ),
-	menu: __( 'Menu', 'custom-fields-meta-box' ),
-	display: __( 'Display', 'custom-fields-meta-box' ),
+	labels: __( 'Labels', 'cfmb-kit' ),
+	visibility: __( 'Visibility', 'cfmb-kit' ),
+	urls: __( 'URLs', 'cfmb-kit' ),
+	terms: __( 'Terms', 'cfmb-kit' ),
+	permissions: __( 'Permissions', 'cfmb-kit' ),
+	rest: __( 'REST API', 'cfmb-kit' ),
+	menu: __( 'Menu', 'cfmb-kit' ),
+	display: __( 'Display', 'cfmb-kit' ),
 };
 
 const randomHex = () => {
@@ -106,7 +106,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 					failure.message ||
 						__(
 							'This could not be loaded.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						)
 				)
 			);
@@ -168,18 +168,18 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 						/* translators: %d: number of posts or terms */
 						__(
 							'Saved. %d items moved to the new key.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						result.moved
 					)
 				);
 			} else if ( kind.kind === 'connection' ) {
-				snackbar( __( 'Saved.', 'custom-fields-meta-box' ) );
+				snackbar( __( 'Saved.', 'cfmb-kit' ) );
 			} else {
 				snackbar(
 					__(
 						'Saved. Reload other admin pages to see the change in menus.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 				);
 			}
@@ -193,7 +193,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 				failure.message ||
 					__(
 						'That could not be saved. Please try again.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 			);
 		} finally {
@@ -250,13 +250,13 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 			snackbar(
 				__(
 					'Imported. You can edit it here now.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				)
 			);
 		} catch ( failure ) {
 			setError(
 				failure.message ||
-					__( 'It could not be imported.', 'custom-fields-meta-box' )
+					__( 'It could not be imported.', 'cfmb-kit' )
 			);
 		} finally {
 			setSaving( false );
@@ -272,7 +272,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 					{ loadError }
 				</Notice>
 				<Button variant="link" onClick={ () => navigate( '' ) }>
-					{ __( 'Back to the list', 'custom-fields-meta-box' ) }
+					{ __( 'Back to the list', 'cfmb-kit' ) }
 				</Button>
 			</div>
 		);
@@ -281,7 +281,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 	if ( ! item ) {
 		return (
 			<div className="cfmb-editor cfmb-editor--loading">
-				<Spinner /> { __( 'Loading…', 'custom-fields-meta-box' ) }
+				<Spinner /> { __( 'Loading…', 'cfmb-kit' ) }
 			</div>
 		);
 	}
@@ -338,7 +338,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 				>
 					{ sprintf(
 						/* translators: %s: plural kind name, e.g. Post Types */
-						__( 'All %s', 'custom-fields-meta-box' ),
+						__( 'All %s', 'cfmb-kit' ),
 						names.plural
 					) }
 				</Button>
@@ -347,7 +347,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 						<span className="cfmb-editor__dirty">
 							{ __(
 								'Unsaved changes',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</span>
 					) }
@@ -359,7 +359,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 						aria-disabled={ saving }
 						onClick={ importToEdit }
 					>
-						{ __( 'Import to edit', 'custom-fields-meta-box' ) }
+						{ __( 'Import to edit', 'cfmb-kit' ) }
 					</Button>
 				) : (
 					<Button
@@ -369,8 +369,8 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 						onClick={ save }
 					>
 						{ saving
-							? __( 'Saving…', 'custom-fields-meta-box' )
-							: __( 'Save', 'custom-fields-meta-box' ) }
+							? __( 'Saving…', 'cfmb-kit' )
+							: __( 'Save', 'cfmb-kit' ) }
 					</Button>
 				) }
 			</div>
@@ -384,11 +384,11 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 					{ item.source === 'code'
 						? __(
 								"This is registered in code, so changes here can't be saved. Import it to edit it here; then remove it from your code.",
-								'custom-fields-meta-box'
+								'cfmb-kit'
 						  )
 						: __(
 								'This comes from a sync file and is not in the database yet. Import it to edit it here.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 						  ) }
 				</Notice>
 			) }
@@ -411,12 +411,12 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 				>
 					{ __(
 						'Add fields to it with a field group.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }{ ' ' }
 					<a href={ groupLink || optionsLink }>
 						{ __(
 							'Create a field group',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 					</a>
 				</Notice>
@@ -467,7 +467,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 					<Card className="cfmb-editor__card">
 						<CardHeader>
 							<h2 className="cfmb-editor__card-title">
-								{ __( 'Settings', 'custom-fields-meta-box' ) }
+								{ __( 'Settings', 'cfmb-kit' ) }
 							</h2>
 						</CardHeader>
 						<CardBody className="cfmb-content-editor__settings">
@@ -478,7 +478,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 					<Card className="cfmb-editor__card cfmb-content-editor__advanced">
 						<CardHeader>
 							<h2 className="cfmb-editor__card-title">
-								{ __( 'Advanced', 'custom-fields-meta-box' ) }
+								{ __( 'Advanced', 'cfmb-kit' ) }
 							</h2>
 						</CardHeader>
 						{ sections.map( ( section ) => (
@@ -506,11 +506,11 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 								{ ...common }
 								label={ __(
 									'Active',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 								help={ __(
 									'Inactive items are kept but not registered with WordPress. Their content stays in the database.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 								checked={ !! item.active }
 								onChange={ ( active ) =>
@@ -521,7 +521,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 								}
 							/>
 							<p className="cfmb-field-settings__key">
-								{ __( 'Key:', 'custom-fields-meta-box' ) }{ ' ' }
+								{ __( 'Key:', 'cfmb-kit' ) }{ ' ' }
 								<code>{ item.key }</code>
 							</p>
 						</CardBody>
@@ -533,9 +533,9 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 				<ConfirmModal
 					title={ __(
 						'Leave without saving?',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
-					confirmLabel={ __( 'Leave', 'custom-fields-meta-box' ) }
+					confirmLabel={ __( 'Leave', 'cfmb-kit' ) }
 					isDestructive
 					onConfirm={ () => {
 						setLeaving( false );
@@ -546,7 +546,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 					<p>
 						{ __(
 							'Your changes have not been saved.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						) }
 					</p>
 				</ConfirmModal>
@@ -558,12 +558,12 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 						/* translators: 1: old key, 2: new key */
 						__(
 							'Change the key from "%1$s" to "%2$s"?',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						),
 						storedName,
 						item.name
 					) }
-					confirmLabel={ __( 'Save', 'custom-fields-meta-box' ) }
+					confirmLabel={ __( 'Save', 'cfmb-kit' ) }
 					onConfirm={ () => {
 						const move = renaming.move;
 						setRenaming( null );
@@ -575,7 +575,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 						<p>
 							{ __(
 								'Location rules that point at the old ID are updated. Values already saved stay under the old ID; copy them over if you need them.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</p>
 					) }
@@ -584,7 +584,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 							<p>
 								{ __(
 									'Code that uses the old ID stops finding these links. Update your templates after saving.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							</p>
 							<CheckboxControl
@@ -601,7 +601,7 @@ export default function ContentEditor( { kind, itemKey, navigate } ) {
 							<p>
 								{ __(
 									'Content saved under the old key would no longer show in the admin. Location rules that point at the old key are updated either way.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							</p>
 							<CheckboxControl

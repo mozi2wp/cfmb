@@ -33,7 +33,7 @@ function groupPlaces( group ) {
 	const label = sprintf(
 		/* translators: %s: block name */ __(
 			'Field Block cfmb/%s',
-			'custom-fields-meta-box'
+			'cfmb-kit'
 		),
 		block.name
 	);
@@ -60,7 +60,7 @@ export default function GroupList( { navigate } ) {
 					error.message ||
 						__(
 							'Field groups could not be loaded.',
-							'custom-fields-meta-box'
+							'cfmb-kit'
 						)
 				)
 			);
@@ -80,7 +80,7 @@ export default function GroupList( { navigate } ) {
 				error.message ||
 					__(
 						'That did not work. Please try again.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					)
 			);
 		} finally {
@@ -102,11 +102,11 @@ export default function GroupList( { navigate } ) {
 			snackbar(
 				saved.active
 					? /* translators: %s: field group title */ sprintf(
-							__( '"%s" is active.', 'custom-fields-meta-box' ),
+							__( '"%s" is active.', 'cfmb-kit' ),
 							saved.title
 					  )
 					: /* translators: %s: field group title */ sprintf(
-							__( '"%s" is inactive.', 'custom-fields-meta-box' ),
+							__( '"%s" is inactive.', 'cfmb-kit' ),
 							saved.title
 					  )
 			);
@@ -119,7 +119,7 @@ export default function GroupList( { navigate } ) {
 			snackbar(
 				__(
 					'Copy created. It stays inactive until you turn it on.',
-					'custom-fields-meta-box'
+					'cfmb-kit'
 				)
 			);
 		} );
@@ -135,13 +135,13 @@ export default function GroupList( { navigate } ) {
 				sprintf(
 					/* translators: %s: group title */ __(
 						'"%s" moved to the trash.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					group.title
 				),
 				[
 					{
-						label: __( 'Undo', 'custom-fields-meta-box' ),
+						label: __( 'Undo', 'cfmb-kit' ),
 						onClick: () =>
 							run( group.key, async () => {
 								await restoreGroup( group.key );
@@ -163,7 +163,7 @@ export default function GroupList( { navigate } ) {
 				sprintf(
 					/* translators: %s: group title */ __(
 						'"%s" restored.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					group.title
 				)
@@ -184,7 +184,7 @@ export default function GroupList( { navigate } ) {
 				sprintf(
 					/* translators: %s: group title */ __(
 						'"%s" imported. You can edit it here now.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					group.title
 				)
@@ -203,7 +203,7 @@ export default function GroupList( { navigate } ) {
 				sprintf(
 					/* translators: %s: group title */ __(
 						'"%s" deleted.',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					),
 					group.title
 				)
@@ -217,10 +217,10 @@ export default function GroupList( { navigate } ) {
 		<div className="cfmb-list">
 			<div className="cfmb-list__header">
 				<h1 className="wp-heading-inline">
-					{ __( 'Field Groups', 'custom-fields-meta-box' ) }
+					{ __( 'Field Groups', 'cfmb-kit' ) }
 				</h1>
 				<Button variant="primary" onClick={ () => navigate( 'new' ) }>
-					{ __( 'Add field group', 'custom-fields-meta-box' ) }
+					{ __( 'Add field group', 'cfmb-kit' ) }
 				</Button>
 			</div>
 
@@ -232,7 +232,7 @@ export default function GroupList( { navigate } ) {
 						aria-current={ view === 'any' ? 'page' : undefined }
 						onClick={ () => setView( 'any' ) }
 					>
-						{ __( 'All', 'custom-fields-meta-box' ) }
+						{ __( 'All', 'cfmb-kit' ) }
 					</Button>
 					{ ' | ' }
 				</li>
@@ -243,7 +243,7 @@ export default function GroupList( { navigate } ) {
 						aria-current={ view === 'trash' ? 'page' : undefined }
 						onClick={ () => setView( 'trash' ) }
 					>
-						{ __( 'Trash', 'custom-fields-meta-box' ) }
+						{ __( 'Trash', 'cfmb-kit' ) }
 					</Button>
 				</li>
 			</ul>
@@ -254,7 +254,7 @@ export default function GroupList( { navigate } ) {
 					isDismissible={ false }
 					actions={ [
 						{
-							label: __( 'Try again', 'custom-fields-meta-box' ),
+							label: __( 'Try again', 'cfmb-kit' ),
 							onClick: load,
 						},
 					] }
@@ -266,7 +266,7 @@ export default function GroupList( { navigate } ) {
 			{ ! groups && ! loadError && (
 				<div className="cfmb-list__loading">
 					<Spinner />{ ' ' }
-					{ __( 'Loading field groups…', 'custom-fields-meta-box' ) }
+					{ __( 'Loading field groups…', 'cfmb-kit' ) }
 				</div>
 			) }
 
@@ -276,7 +276,7 @@ export default function GroupList( { navigate } ) {
 						<p>
 							{ __(
 								'The trash is empty.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							) }
 						</p>
 					) : (
@@ -290,13 +290,13 @@ export default function GroupList( { navigate } ) {
 							<h2>
 								{ __(
 									'Create your first field group',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							</h2>
 							<p>
 								{ __(
 									'A field group is a set of fields, like Price and Gallery, shown on the screens you choose, such as every Product or the Contact page.',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							</p>
 							<Button
@@ -305,7 +305,7 @@ export default function GroupList( { navigate } ) {
 							>
 								{ __(
 									'Add field group',
-									'custom-fields-meta-box'
+									'cfmb-kit'
 								) }
 							</Button>
 						</>
@@ -318,17 +318,17 @@ export default function GroupList( { navigate } ) {
 					<thead>
 						<tr>
 							<th scope="col" className="column-primary">
-								{ __( 'Title', 'custom-fields-meta-box' ) }
+								{ __( 'Title', 'cfmb-kit' ) }
 							</th>
 							<th scope="col">
-								{ __( 'Shown on', 'custom-fields-meta-box' ) }
+								{ __( 'Shown on', 'cfmb-kit' ) }
 							</th>
 							<th scope="col" className="cfmb-list__narrow">
-								{ __( 'Fields', 'custom-fields-meta-box' ) }
+								{ __( 'Fields', 'cfmb-kit' ) }
 							</th>
 							{ view !== 'trash' && (
 								<th scope="col" className="cfmb-list__narrow">
-									{ __( 'Active', 'custom-fields-meta-box' ) }
+									{ __( 'Active', 'cfmb-kit' ) }
 								</th>
 							) }
 						</tr>
@@ -362,7 +362,7 @@ export default function GroupList( { navigate } ) {
 										<span className="cfmb-badge">
 											{ __(
 												'Preset',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 											) }
 										</span>
 									) }
@@ -378,7 +378,7 @@ export default function GroupList( { navigate } ) {
 												>
 													{ __(
 														'Restore',
-														'custom-fields-meta-box'
+														'cfmb-kit'
 													) }
 												</Button>
 												<Button
@@ -392,7 +392,7 @@ export default function GroupList( { navigate } ) {
 												>
 													{ __(
 														'Delete permanently',
-														'custom-fields-meta-box'
+														'cfmb-kit'
 													) }
 												</Button>
 											</>
@@ -408,11 +408,11 @@ export default function GroupList( { navigate } ) {
 													group.source !== 'db'
 														? __(
 																'View',
-																'custom-fields-meta-box'
+																'cfmb-kit'
 														  )
 														: __(
 																'Edit',
-																'custom-fields-meta-box'
+																'cfmb-kit'
 														  ) }
 												</Button>
 												{ group.source &&
@@ -427,7 +427,7 @@ export default function GroupList( { navigate } ) {
 														>
 															{ __(
 																'Import to edit',
-																'custom-fields-meta-box'
+																'cfmb-kit'
 															) }
 														</Button>
 													) }
@@ -439,7 +439,7 @@ export default function GroupList( { navigate } ) {
 												>
 													{ __(
 														'Duplicate',
-														'custom-fields-meta-box'
+														'cfmb-kit'
 													) }
 												</Button>
 												{ ( ! group.source ||
@@ -453,7 +453,7 @@ export default function GroupList( { navigate } ) {
 													>
 														{ __(
 															'Trash',
-															'custom-fields-meta-box'
+															'cfmb-kit'
 														) }
 													</Button>
 												) }
@@ -465,7 +465,7 @@ export default function GroupList( { navigate } ) {
 									{ group.settings?.preset_only
 										? __(
 												'Inserted into other groups',
-												'custom-fields-meta-box'
+												'cfmb-kit'
 										  )
 										: groupPlaces( group ) }
 								</td>
@@ -476,7 +476,7 @@ export default function GroupList( { navigate } ) {
 											'%d field',
 											'%d fields',
 											fieldCount( group ),
-											'custom-fields-meta-box'
+											'cfmb-kit'
 										),
 										fieldCount( group )
 									) }
@@ -495,7 +495,7 @@ export default function GroupList( { navigate } ) {
 												sprintf(
 													/* translators: %s: group title */ __(
 														'Show "%s" on edit screens',
-														'custom-fields-meta-box'
+														'cfmb-kit'
 													),
 													group.title
 												)
@@ -516,11 +516,11 @@ export default function GroupList( { navigate } ) {
 				<ConfirmModal
 					title={ __(
 						'Delete this field group?',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					confirmLabel={ __(
 						'Delete permanently',
-						'custom-fields-meta-box'
+						'cfmb-kit'
 					) }
 					isDestructive
 					onConfirm={ () => deleteForever( confirmDelete ) }
@@ -531,7 +531,7 @@ export default function GroupList( { navigate } ) {
 							/* translators: %s: field group title */
 							__(
 								'"%s" will be deleted for good. Values already saved on your content stay in the database.',
-								'custom-fields-meta-box'
+								'cfmb-kit'
 							),
 							confirmDelete.title
 						) }

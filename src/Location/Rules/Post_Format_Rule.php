@@ -33,7 +33,7 @@ class Post_Format_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function label(): string {
-		return __( 'Post format', 'custom-fields-meta-box' );
+		return __( 'Post format', 'cfmb-kit' );
 	}
 
 	/**
@@ -42,7 +42,7 @@ class Post_Format_Rule extends Abstract_Rule {
 	 * @return string
 	 */
 	public function category(): string {
-		return __( 'Post', 'custom-fields-meta-box' );
+		return __( 'Post', 'cfmb-kit' );
 	}
 
 	/**
